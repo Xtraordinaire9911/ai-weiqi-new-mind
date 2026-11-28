@@ -64,6 +64,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### 修复 / Fixed
 
+- 设置 `WEIQI_RETRY_REJECTED=1` 重试时，以前会删除旧的拒绝记录（`*.rej.json`）；现在只是忽略它，拒绝原因保留在磁盘上，再次被拒绝时由对应阶段覆盖。
+
+  A retry with `WEIQI_RETRY_REJECTED=1` used to delete the old rejection records (`*.rej.json`). It now only ignores them, so the reasons stay on disk, and a stage that rejects the video again overwrites them.
+
 - 云端批处理（`remote/`）落后于加固后的本机流水线：输出没有 `_meta`（树指纹、视角、完整标记），请求一次性全部写给引擎，也没有检查点。现在 `analyze_remote.py` 对每个分组直接调用 `pipeline/analyze2.py`，笔记本把它和 `treesync.py`、`wqutil.py` 一起写进工作目录，结果可以原样放进本机工作文件夹，不需要 `wq.py stamp`。新增 `remote/pack_inputs.py` 打包变化树（只含变化树，不含讲解文字），`setup_katago.py` 用发布页公布的 sha256 校验下载，笔记本核对权重文件的 sha256。测试在 `tests/test_remote_batch.py`。
 
   The cloud batch (`remote/`) had fallen behind the hardened local pipeline: its output had no `_meta` (tree fingerprint, perspective, complete flag), it wrote all requests to the engine at once and had no checkpoint. `analyze_remote.py` now calls `pipeline/analyze2.py` for every group, the notebook writes it into the working directory together with `treesync.py` and `wqutil.py`, and the results can be dropped into the local work folder as they are, no `wq.py stamp` needed. New `remote/pack_inputs.py` packs the variation trees (trees only, no commentary), `setup_katago.py` checks its download against the sha256 published on the release page, and the notebook checks the sha256 of the weights file. The tests are in `tests/test_remote_batch.py`.
