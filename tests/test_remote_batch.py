@@ -182,10 +182,11 @@ def test_a_setup_node_is_analysed_for_the_side_the_teacher_plays_next(tmp_path, 
     for k, a in A.items():
         if re.fullmatch(r"\d+", k) and N[int(k)]["mv"]:
             assert a["turn"] != N[int(k)]["mv"][1], "nodes with moves: the opposite of the last mover, as before"
-    reqs = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()]
-    setup = [r for r in reqs if r["moves"] == 0]
+    # the fake engine logs whole requests; the self test position has no moves either, so leave it out
+    reqs = [r for r in (json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()) if r["id"] != "selftest"]
+    setup = [r for r in reqs if not r["moves"]]
     assert sorted(r["id"] for r in setup) == ["1", "1_0"] and all(r["initialPlayer"] == first for r in setup), "the request itself says who plays"
-    assert all(r["initialPlayer"] is None for r in reqs if r["moves"] > 0), "requests with moves are unchanged"
+    assert all(r.get("initialPlayer") is None for r in reqs if r["moves"]), "requests with moves are unchanged"
     if first == "W":
         # the bug as it was: without the fix the same tree is analysed for Black at the setup node
         os.environ["WEIQI_KATAGO_CMD"] = json.dumps([sys.executable, FAKE])

@@ -5,9 +5,13 @@ No GPU, no network. Behaviour is steered with env vars so the tests can reproduc
   FAKE_CRASH_AFTER=n                exit abruptly after n answers
   FAKE_STALL_AFTER=n                keep reading but stop answering after n answers
   FAKE_QUERY_LOG=path               append every received query id to this file
-  FAKE_REQUEST_LOG=path             append one json line per request (id, number of moves, initialPlayer) except the self test
+  FAKE_REQUEST_LOG=path             append every received request as one json line (to check what was really sent)
   FAKE_DELAY=seconds                wait this long before every answer except the self test (slow engine, lets a test kill a run midway)
   FAKE_START_DELAY=seconds          wait this long before reading the first request (cold start of a cloud GPU)
+
+Who moves: like the real engine, the side after the last move of `moves` is the opposite of that move's colour; with no
+moves it is `initialPlayer`, and WITHOUT initialPlayer the engine guesses Black (the real one does that for a position
+set up from stones, which is incident 12). So a request that forgets initialPlayer is answered for Black here too.
 """
 import json
 import os
@@ -28,7 +32,7 @@ def answer(req):
     stones = {p: c for c, p in req.get("initialStones", [])}
     stones.update({p: c for c, p in req.get("moves", [])})
     moves = req.get("moves", [])
-    turn = ("W" if moves[-1][0] == "B" else "B") if moves else req.get("initialPlayer", "B")
+    turn = ("W" if moves[-1][0] == "B" else "B") if moves else req.get("initialPlayer", "B")   # no moves and no initialPlayer: the engine guesses Black
     allow = req["allowMoves"][0]["moves"] if "allowMoves" in req else [L[c] + str(r) for c in range(19) for r in range(1, 20)]
     free = [m for m in allow if m not in stones][:6]
     selftest = req["id"] == "selftest"
@@ -59,9 +63,9 @@ def main():
         if QUERY_LOG:
             with open(QUERY_LOG, "a", encoding="utf-8") as f:
                 f.write(req["id"] + "\n")
-        if REQUEST_LOG and req["id"] != "selftest":
+        if REQUEST_LOG:
             with open(REQUEST_LOG, "a", encoding="utf-8") as f:
-                f.write(json.dumps({"id": req["id"], "moves": len(req.get("moves", [])), "initialPlayer": req.get("initialPlayer")}) + "\n")
+                f.write(json.dumps(req) + "\n")
         if STALL_AFTER and answered >= STALL_AFTER:
             continue                                          # silent engine
         if DELAY and req["id"] != "selftest":

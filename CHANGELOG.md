@@ -32,7 +32,19 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
   The docs are bilingual, a Chinese paragraph followed by its English counterpart.
 
+- `pipeline/layout.py`:棋盘识别现在对每个视频单独量出网格的位置(19 条格线的偏移和格距,精确到亚像素),不再只认 1134x720 的那一组常量。套路研究(1152 到 1158 宽)和避雷(1028 到 1174 宽)两个系列的视频因此可以识别。烧录进视频的字幕盖住棋盘最下面一行时,字幕的笔画不会再被读成棋子(一颗棋子周围的一圈必须几乎全是棋子的颜色);最后一手的标记是圆圈时也不会漏读棋子。
+
+  `pipeline/layout.py`: board recognition now measures the position of the grid on every video (offset and pitch of the 19 grid lines, to a fraction of a pixel) instead of relying on the one set of constants for 1134x720. The videos of the series 套路研究 (1152 to 1158 px wide) and 避雷 (1028 to 1174 px wide) can be read this way. When a burned in subtitle covers the bottom line of the board, the strokes of the text are no longer read as stones (the band around a stone has to be almost completely stone coloured), and a last move marker shaped like a ring no longer hides the stone.
+
+- `python wq.py fix-setup-turns [--work DIR] [--dry-run | --apply]`：列出每个分组里记错行棋方的起手局面；加 `--apply` 才会用 KataGo 只重新分析这些节点，并把改正后的条目写回 `a2.json`（先备份，保留树指纹）。`wq.py check` 也会报告这种情况。
+
+  `python wq.py fix-setup-turns [--work DIR] [--dry-run | --apply]` lists, for every group, the set-up positions recorded for the wrong side; only with `--apply` does it ask KataGo again about just those nodes and write the corrected entries back into `a2.json` (backup first, tree fingerprint kept). `wq.py check` reports them too.
+
 ### 变更 / Changed
+
+- `pipeline/board.py` 不再因为视频尺寸不是 1134x720 而拒绝它。1134x720 且符合第一种版式的视频照旧使用原来的常量,`b.json` 逐字节不变;其他视频先量出网格再识别。棋盘找不到、不是木色或在画面之间移动的视频仍然会被拒绝并写明原因。
+
+  `pipeline/board.py` no longer rejects a video because its size is not 1134x720. Videos of 1134x720 that fit the first layout keep their old constants and their `b.json` stays byte for byte the same; all other videos get their grid measured first and are read afterwards. A video whose board is not found, not wood coloured or moves between frames is still rejected with a reason.
 
 - `.gitignore` 现在还涵盖视频、音频、网络权重和凭据文件。新增的 `.gitattributes` 让 SGF 文件和 `data/library.js` 保持 LF 换行。
 
@@ -51,6 +63,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - `tools/build.ps1` 写出的占位 SGF 文件,文字里带有未转义的 `]`(就是 "C[]" 这几个字),所以不是合法的 SGF。现在改了文字,并且对分组名、来源名和视频标题做了转义。仓库里已有的 90 个占位文件没有动,等对应分组填充内容时会被替换,`tools/check_repo.py` 把它们汇总成一条警告。
 
   The placeholder SGF files written by `tools/build.ps1` contained an unescaped `]` in their text (the words "C[]"), so they were not valid SGF. The text is changed and group names, source names and video titles are now escaped. The 90 placeholders already in the repo are untouched, they get replaced when a group is filled in, and `tools/check_repo.py` reports them as one warning.
+
+- 起手局面（视频开头直接摆在棋盘上、没有着法的局面）的分析请求没有带 `initialPlayer`，KataGo 自己猜先手，几乎总是黑棋，所以老师接下来走白棋的起手局面是按黑棋分析的，候选点、排序和训练题都在错误的一方。现在 `analyze2.query` 在没有着法时发送 `side_to_move()` 算出的颜色，续跑时旧检查点里记错的条目会被丢弃，合并时发现记错的条目会给出警告。不带区域外棋子的对照分析如果与主分析的行棋方不同，就不再拿它们的最优点作比较。详见 `docs/PREMORTEM.md` 的事件 12。
+
+  The analysis request for a position set up from stones (no moves, as at the start of a video) carried no `initialPlayer`, so KataGo guessed who moves first, nearly always Black. A set-up position where the teacher plays White next was therefore analysed for Black, and its candidates, ranking and quiz questions were on the wrong side. `analyze2.query` now sends the colour from `side_to_move()` when there are no moves, a resumed run drops wrongly recorded entries from an old checkpoint, and the merge warns about them. The control run without the outside stones is no longer compared with the main run when the two are for different sides. See incident 12 in `docs/PREMORTEM.md`.
 
 ## [0.1] - 2026-11-01
 
