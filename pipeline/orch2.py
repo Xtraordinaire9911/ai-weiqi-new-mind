@@ -76,10 +76,10 @@ def child(stage,args):
     if r.returncode:raise StageError(stage,'exit code %d: %s'%(r.returncode,tail(r.stderr)))
 def rejected(p):
     """Reason when a stage already rejected this video (<name>.rej.json), so the heavy work is not repeated for the same verdict.
-    WEIQI_RETRY_REJECTED=1 forgets old verdicts (after fixing the recogniser, say)."""
+    WEIQI_RETRY_REJECTED=1 ignores old verdicts (after fixing the recogniser, say)."""
     rj=os.path.splitext(p)[0]+'.rej.json'
     if not os.path.exists(rj):return ''
-    if os.environ.get('WEIQI_RETRY_REJECTED'):os.remove(rj);return ''
+    if os.environ.get('WEIQI_RETRY_REJECTED'):return ''   # ignore, never delete: the old reasons stay readable; a stage that rejects again overwrites them
     return '; '.join(read_json(rj,default={}).get('reasons',['rejected']))
 def stageA(i):
     if not FF:raise StageError('setup','ffmpeg not found (set FFMPEG=path)')
