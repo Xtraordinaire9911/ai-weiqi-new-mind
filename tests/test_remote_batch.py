@@ -188,12 +188,12 @@ def test_a_setup_node_is_analysed_for_the_side_the_teacher_plays_next(tmp_path, 
     assert sorted(r["id"] for r in setup) == ["1", "1_0"] and all(r["initialPlayer"] == first for r in setup), "the request itself says who plays"
     assert all(r.get("initialPlayer") is None for r in reqs if r["moves"]), "requests with moves are unchanged"
     if first == "W":
-        # the bug as it was: without the fix the same tree is analysed for Black at the setup node
+        # pipeline/analyze2.py names the side of a set-up position itself now, so the cloud wrapper must not be needed
         os.environ["WEIQI_KATAGO_CMD"] = json.dumps([sys.executable, FAKE])
         os.environ["WEIQI_WINDOW"] = "2"
-        an.query = an._wq_orig_query   # undo the fix, as pipeline/analyze2.py in this branch still behaves
-        assert an.analyze(N, str(tmp_path / "old.a2.json"), 220, 100) == 0
-        assert read_json(str(tmp_path / "old.a2.json"))["1"]["turn"] == "B", "unpatched analyze2 analyses the white-to-move setup node for Black"
+        an.query = an._wq_orig_query   # take the wrapper off and run the plain analyze2
+        assert an.analyze(N, str(tmp_path / "plain.a2.json"), 220, 100) == 0
+        assert read_json(str(tmp_path / "plain.a2.json"))["1"]["turn"] == "W", "analyze2 alone analyses the setup node for White"
 
 
 def test_the_fix_does_not_stack_and_yields_to_an_analyze2_that_sets_the_player():
