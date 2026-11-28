@@ -6,6 +6,8 @@ No GPU, no network. Behaviour is steered with env vars so the tests can reproduc
   FAKE_STALL_AFTER=n                keep reading but stop answering after n answers
   FAKE_QUERY_LOG=path               append every received query id to this file
   FAKE_REQUEST_LOG=path             append every received request as one json line (to check what was really sent)
+  FAKE_DELAY=seconds                wait this long before every answer except the self test (slow engine, lets a test kill a run midway)
+  FAKE_START_DELAY=seconds          wait this long before reading the first request (cold start of a cloud GPU)
 
 Who moves: like the real engine, the side after the last move of `moves` is the opposite of that move's colour; with no
 moves it is `initialPlayer`, and WITHOUT initialPlayer the engine guesses Black (the real one does that for a position
@@ -21,6 +23,8 @@ REPORT_AS = os.environ.get("FAKE_REPORT_AS", "BLACK")
 CRASH_AFTER = int(os.environ.get("FAKE_CRASH_AFTER", "0"))
 STALL_AFTER = int(os.environ.get("FAKE_STALL_AFTER", "0"))
 QUERY_LOG = os.environ.get("FAKE_QUERY_LOG")
+DELAY = float(os.environ.get("FAKE_DELAY", "0"))
+START_DELAY = float(os.environ.get("FAKE_START_DELAY", "0"))
 REQUEST_LOG = os.environ.get("FAKE_REQUEST_LOG")
 
 
@@ -49,6 +53,8 @@ def answer(req):
 
 def main():
     answered = 0
+    if START_DELAY:
+        time.sleep(START_DELAY)
     for line in sys.stdin:
         line = line.strip()
         if not line:
@@ -62,6 +68,8 @@ def main():
                 f.write(json.dumps(req) + "\n")
         if STALL_AFTER and answered >= STALL_AFTER:
             continue                                          # silent engine
+        if DELAY and req["id"] != "selftest":
+            time.sleep(DELAY)
         sys.stdout.write(json.dumps(answer(req)) + "\n")
         sys.stdout.flush()
         answered += 1
