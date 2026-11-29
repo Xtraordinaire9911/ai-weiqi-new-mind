@@ -155,6 +155,20 @@ def mm(vi,t):return '@%d|%d:%02d'%(vi,t//60,t%60)
 def esc(s):return s.replace('\\','\\\\').replace(']','\\]')
 def clean_cands(cs):   # keep candidates whose move is a board coordinate; 'pass' or garbage would put an invalid entry into AN[]
     return [dict(m,pv=[x for x in m['pv'] if sgfcheck.GTP.fullmatch(x)]) for m in cs if sgfcheck.GTP.fullmatch(m['m'])]
+def drop_other_colour(cands,kids,turn):
+    """Forced entries stand for teacher moves, in the order of `kids` ((point, colour) of the live children). A teacher move of
+    the side NOT to move (one side played elsewhere) was evaluated with the sign of the wrong side: drop those entries.
+    analyze2.py no longer searches such moves, so a point can have fewer forced entries than children (both colours play
+    there in different variations): the entries then belong to the children of the side to move."""
+    cols={}
+    for p,col in kids:cols.setdefault(gtp(p),[]).append(col)
+    forced=Counter(m['m'] for m in cands if m.get('f'))
+    owner={p:(c if len(c)<=forced[p] else [x for x in c if x==turn]) for p,c in cols.items()}   # colours of the forced entries, per point
+    out=[]
+    for m in cands:
+        if m.get('f') and owner.get(m['m']) and owner[m['m']].pop(0)!=turn:continue
+        out.append(m)
+    return out
 DUMP=[]
 # Credit header for every generated SGF root: AP (application), CP (copyright and license line) and SO (source), so the credit travels with the file. Keep the wording in sync with NOTICE.md and tools/build.ps1.
 REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind'
@@ -188,8 +202,9 @@ def merge(N,A,vids,name,summ='',KP={}):
     def ai(k):
         a=A.get('%d'%k)
         if not a or 'cand' not in a:return '',''
-        c0=clean_cands(a['cand'])
+        c0=drop_other_colour(clean_cands(a['cand']),[N[x]['mv'] for x in N[k]['ch'] if not N[x]['dead'] and N[x]['mv']],a['turn'])
         if not c0:return '',''
+        forced={m['m'] for m in c0 if m.get('f')};c0=[m for m in c0 if m.get('f') or m['m'] not in forced]   # one entry per point: the forced search of the teacher's move replaces the few-visit one, else board and list showed different losses
         srch=[m for m in c0 if not m.get('f')];tv=max([m['v'] for m in srch] or [1])
         c=[m for m in c0 if m.get('f') or m['v']>=max(5,.08*tv)] or c0[:1]
         best=max(c,key=lambda m:m['s']);c=sorted(c,key=lambda m:-m['s']);ls=[]
@@ -199,6 +214,7 @@ def merge(N,A,vids,name,summ='',KP={}):
         for ch in live(k):
             if N[ch]['mv'] is None:continue
             m=gtp(N[ch]['mv'][0]);cm=next((x for x in c if x['m']==m),None)
+            if N[ch]['mv'][1]!=a['turn']:ls.append('视频变化⟨%s⟩:这是%s棋的着法,这里按%s先分析,未评估'%(m,CN[N[ch]['mv'][1]],CN[a['turn']]));continue
             ls.append('视频变化⟨%s⟩:'%m+(("就是AI局部最优" if cm is best else "比局部最优差%.1f目"%(best['s']-cm['s'])) if cm else "区域外着法(脱先/他处),未评估"))
         b=A.get('%d_0'%k)
         if b and 'cand' in b and b['cand'] and b.get('turn')==a['turn']:   # the control run drops moves outside the region, so it can be for the other side; its best move is then not comparable

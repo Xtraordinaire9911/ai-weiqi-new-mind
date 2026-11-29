@@ -137,8 +137,9 @@ class Engine:
     """KataGo analysis engine behind a reader thread, so waiting for an answer can time out."""
 
     def __init__(self, cmd, errfile, stall=900):
+        # errors='replace': a broken byte in a crash dump must not end the reader thread, nobody would ever hear of the exit
         self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errfile, text=True,
-                                  encoding='utf-8', env=utf8_env())
+                                  encoding='utf-8', errors='replace', env=utf8_env())
         self.q = queue.Queue()
         self.stall = stall
         threading.Thread(target=self._read, daemon=True).start()
@@ -166,9 +167,12 @@ class Engine:
             self.q.put(None)
             raise EngineError('KataGo exited (code %s)' % self.p.poll())
         try:
-            return json.loads(line)
+            d = json.loads(line)
         except ValueError:
-            return {'_raw': line.strip()[:200]}
+            d = None
+        # A crashing KataGo prints board diagrams on stdout, and a bare number or string in them parses as json. Only an object
+        # can be an answer, everything else is noise (callers use .get, a number would end the run with an AttributeError).
+        return d if isinstance(d, dict) else {'_raw': line.strip()[:200]}
 
     def get_for(self, qid, timeout):
         while True:
@@ -397,8 +401,9 @@ def run_queries(eng, reqs, done, convert_fn, save, prog, window, node_of, every=
 
 
 def search_nodes(eng, N, R, allow, nodes, VB, VF, conv, done, save, prog, window):
-    """The two search phases for `nodes`. Returns {request id: record}: '<id>' (main search, the teacher's moves attached as
-    forced candidates) and '<id>_0' (the control run without the stones outside the region, when there are such stones).
+    """The two search phases for `nodes`. Returns {request id: record}: '<id>' (main search, the teacher's moves of the side to
+    move attached as forced candidates) and '<id>_0' (the control run without the stones outside the region, when there are
+    such stones).
 
     `done` holds answers already known (a checkpoint) and receives the new ones. analyze() runs this for every branch
     node, fixturns.py (wq.py fix-setup-turns) for the few nodes whose entries have to be redone.
@@ -424,6 +429,8 @@ def search_nodes(eng, N, R, allow, nodes, VB, VF, conv, done, save, prog, window
         for ch in live_children(N, i):
             if N[ch]['mv'] is None:
                 continue
+            if N[ch]['mv'][1] != a['turn']:
+                continue  # a teacher move of the side not to move cannot be scored for this side (the sign would be wrong)
             m = gtp(N[ch]['mv'][0] % C, N[ch]['mv'][0] // C)
             cm = next((x for x in a['cand'] if x['m'] == m), None)
             if cm and cm['v'] >= max(10, .1 * tv):
