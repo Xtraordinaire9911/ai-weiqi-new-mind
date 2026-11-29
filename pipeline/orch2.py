@@ -357,19 +357,39 @@ def _pos_play(pos,p,col):
                 for u in g:del bd[u]
     if not libs(p)[1]:return None
     return ''.join(sorted('%s%d'%(c,q) for q,c in bd.items()))
-def apply_treefix(N,name):
+def apply_treefix(N,name,idxs):
     """Corrections found by checking the SGF against the video (W/treefix_<group>.json), applied to the tree build_tree made.
-    Every op names a node id and the pos key that node had when the op was written, so an op whose node changed (new board
-    data, new build code) is skipped with a warning instead of hitting another node. Ops:
+    Every op names a node id and the pos key that node had when the op was written. The pos key decides: a position is
+    one node of the tree, so when the id now holds another position (the group got other videos, other build code) the
+    op goes to the node with that pos key, and an op whose position is gone is skipped with a warning. Ops:
       dead     the node and everything below it is not part of the lesson (junk start position, misread branch)
       move     the move of the node is wrong: mv=[point, colour]; the positions below it are replayed
-      text_to  the teacher text that lands on node id belongs to node 'to' (returned for merge)"""
+      text_to  the teacher text that lands on node id belongs to node 'to' (returned for merge)
+      append   moves the board reader missed after node id: moves=[[point, colour, video idx (index.json), seconds], ...]
+      graft    node id (a start position the reader set up by mistake, e.g. two stones placed between two frames) is
+               really the position after node 'under' plus the optional moves: its continuation is hung there.
+               Only done when the positions are equal; video spans of node id move along, so its teacher text follows.
+    Ops are applied in file order; append/graft add nodes at the end of N, so earlier ids never change."""
     F=read_json(os.path.join(W,'treefix_'+safe_name(name)+'.json'),default=None)
     if not isinstance(F,dict):return {}
+    pk={}
+    for n in N:
+        if not n['dead']:pk.setdefault(pos_key(n),n['id'])
+    def where(i,g):   # node id for (id, guard): the id itself while it still holds that position, else the node that does
+        if isinstance(i,int) and 0<=i<len(N) and not N[i]['dead'] and pos_key(N[i])==g:return i
+        return pk.get(g)
     good=[]
     for o in F.get('ops',[]):
-        k=o.get('id') if isinstance(o,dict) else None
-        if not isinstance(k,int) or not 0<k<len(N) or pos_key(N[k])!=o.get('guard') or o.get('op') not in ('dead','move','text_to'):
+        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft'):
+            log('B WARN',name,'treefix op unknown, skipped:',o);continue
+        o=dict(o,id=where(o.get('id'),o.get('guard')))
+        if o['op']=='graft':o['under']=where(o.get('under'),o.get('guard_under'))
+        if o['op']=='text_to':o['to']=where(o.get('to'),o.get('guard_to'))
+        if o['op'] in ('append','graft'):
+            if any(m[2] not in idxs for m in o.get('moves',[])):
+                log('B WARN',name,'treefix op names a video that is not in this group, skipped:',o);continue
+            o['moves']=[[m[0],m[1],idxs.index(m[2]),m[3]] for m in o.get('moves',[])]
+        if not o['id'] or (o['op']=='graft' and o['under'] is None) or (o['op']=='text_to' and o['to'] is None):
             log('B WARN',name,'treefix op does not fit the tree, skipped:',o);continue
         good.append(o)
     tm={}
@@ -377,11 +397,29 @@ def apply_treefix(N,name):
         st,out=[k],[]
         while st:u=st.pop();out.append(u);st.extend(N[u]['ch'])
         return out
+    def extend(par,moves):   # play moves after par, reusing a child that already has the move; None if a move is illegal
+        for p,col,vi,t in moves:
+            nxt=next((c for c in N[par]['ch'] if not N[c]['dead'] and N[c]['mv'] and list(N[c]['mv'])==[p,col]),None)
+            if nxt is None:
+                pos=_pos_play(N[par]['pos'],p,col)
+                if pos is None:return None
+                nxt=len(N);N.append({'id':nxt,'par':par,'mv':[p,col],'v':[[t,t+DT,vi]],'ch':[],'dead':False,'setup':False,'n':len(re.findall(r'[BW]',pos)),'pos':pos})
+                N[par]['ch'].append(nxt)
+            par=nxt
+        return par
     for o in good:
         k=o['id']
         if o['op']=='dead':
             for u in below(k):N[u]['dead']=True   # the whole subtree: region() and branch_nodes() look at each node's own flag
         elif o['op']=='text_to':tm[k]=o['to']
+        elif o['op']=='append':
+            if extend(k,o.get('moves',[])) is None:log('B WARN',name,'treefix append after node',k,'has an illegal move, stopped there')
+        elif o['op']=='graft':
+            last=extend(o['under'],o.get('moves',[]))
+            if last is None or N[last]['pos']!=N[k]['pos']:
+                log('B WARN',name,'treefix graft of node',k,'under',o['under'],'skipped: the positions differ');continue
+            for c in N[k]['ch']:N[c]['par']=last;N[last]['ch'].append(c)
+            N[last]['v']=sorted(N[last]['v']+N[k]['v']);N[k]['ch']=[];N[k]['v']=[];N[k]['dead']=True
         else:
             N[k]['mv']=[int(o['mv'][0]),o['mv'][1]]
             for u in below(k):
@@ -401,7 +439,7 @@ def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
     rep={'group':name,'videos':list(idxs),'time':time.strftime('%Y-%m-%d %H:%M:%S')}   # one status record per group: status_<group>.json
     if planned and set(planned)-set(idxs):   # some videos of the group failed: the SGF is built from the rest and rebuilt when they arrive
         rep['missing_videos']=sorted(set(planned)-set(idxs));log('B WARN',name,'is partial, missing videos',rep['missing_videos'])
-    N=build_tree(idxs);tmove=apply_treefix(N,name);fp=tree_fingerprint(N);put(atomic_write_json,base+'.n.json',N)
+    N=build_tree(idxs);tmove=apply_treefix(N,name,list(idxs));fp=tree_fingerprint(N);put(atomic_write_json,base+'.n.json',N)
     rep.update(tree_fp=fp,nodes=sum(1 for n in N if not n['dead']))
     # --- analysis: it must belong to exactly this tree, otherwise redo it (or leave the AI part out); never merge a mismatch
     a2=base+'.a2.json'
