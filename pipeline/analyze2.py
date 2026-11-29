@@ -397,8 +397,9 @@ def run_queries(eng, reqs, done, convert_fn, save, prog, window, node_of, every=
 
 
 def search_nodes(eng, N, R, allow, nodes, VB, VF, conv, done, save, prog, window):
-    """The two search phases for `nodes`. Returns {request id: record}: '<id>' (main search, the teacher's moves attached as
-    forced candidates) and '<id>_0' (the control run without the stones outside the region, when there are such stones).
+    """The two search phases for `nodes`. Returns {request id: record}: '<id>' (main search, the teacher's moves of the side to
+    move attached as forced candidates) and '<id>_0' (the control run without the stones outside the region, when there are
+    such stones).
 
     `done` holds answers already known (a checkpoint) and receives the new ones. analyze() runs this for every branch
     node, fixturns.py (wq.py fix-setup-turns) for the few nodes whose entries have to be redone.
@@ -424,6 +425,8 @@ def search_nodes(eng, N, R, allow, nodes, VB, VF, conv, done, save, prog, window
         for ch in live_children(N, i):
             if N[ch]['mv'] is None:
                 continue
+            if N[ch]['mv'][1] != a['turn']:
+                continue  # a teacher move of the side not to move cannot be scored for this side (the sign would be wrong)
             m = gtp(N[ch]['mv'][0] % C, N[ch]['mv'][0] // C)
             cm = next((x for x in a['cand'] if x['m'] == m), None)
             if cm and cm['v'] >= max(10, .1 * tv):
