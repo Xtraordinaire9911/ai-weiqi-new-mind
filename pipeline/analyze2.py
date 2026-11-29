@@ -137,8 +137,9 @@ class Engine:
     """KataGo analysis engine behind a reader thread, so waiting for an answer can time out."""
 
     def __init__(self, cmd, errfile, stall=900):
+        # errors='replace': a broken byte in a crash dump must not end the reader thread, nobody would ever hear of the exit
         self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errfile, text=True,
-                                  encoding='utf-8', env=utf8_env())
+                                  encoding='utf-8', errors='replace', env=utf8_env())
         self.q = queue.Queue()
         self.stall = stall
         threading.Thread(target=self._read, daemon=True).start()
@@ -166,9 +167,12 @@ class Engine:
             self.q.put(None)
             raise EngineError('KataGo exited (code %s)' % self.p.poll())
         try:
-            return json.loads(line)
+            d = json.loads(line)
         except ValueError:
-            return {'_raw': line.strip()[:200]}
+            d = None
+        # A crashing KataGo prints board diagrams on stdout, and a bare number or string in them parses as json. Only an object
+        # can be an answer, everything else is noise (callers use .get, a number would end the run with an AttributeError).
+        return d if isinstance(d, dict) else {'_raw': line.strip()[:200]}
 
     def get_for(self, qid, timeout):
         while True:
