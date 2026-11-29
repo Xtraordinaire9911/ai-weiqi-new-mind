@@ -124,6 +124,7 @@ function ladderDemo(){const{b,num}=replay(cur),cand=[];const seen=new Set();
 function draw(){panel(drawBoard())}
 function anOf(n){const l=window.RC&&RC.live(n);return l?l.an:(n.c.length?(n.p.AN||[''])[0]:'')} // candidate-point data: live results from the compute switch take priority, otherwise use the cached AN
 function nextCol(n){const lv=window.RC&&RC.live(n);if(lv)return lv.pl=='B'?1:2;const pl=(n.p.PL||[''])[0];if(pl)return pl=='B'?1:2;for(let x=n;x;x=x.up)if(x.p.B||x.p.W)return x.p.B?2:1;return 1} // live analysis knows the side to move (pl), so prefer it over inferring from the tree
+const sameSide=(col,n)=>col===nextCol(n); // col 1 black, 2 white. anOf(n) holds losses of the side to move of n only: a variation that starts with the other colour (one side played elsewhere) has no loss of its own, even when its point is in the list
 // ---- Hover preview of the teacher's branches ----
 // Rules: only children of cur (level-1 blue circles, numbered) can be hovered. While X is hovered, only X's preview is shown: X's single chain (numbered from 1, up to the next fork or the end; color = each node's own B/W)
 // + a purple dotted circle with a full-name pill (e.g. 3-a) for each fork one level below the chain end (display only, not hoverable/clickable); all other level-1 circles, AI candidate points and the AI preview are hidden meanwhile.
@@ -219,7 +220,7 @@ function panel(k){const co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
   box.insertAdjacentHTML('beforeend',`<div class="card ${cls}">${h?`<h5>${h}</h5>`:''}${body}</div>`)});
  if(cur.c.length>=2&&!anOf(cur))box.insertAdjacentHTML('beforeend','<div class="card ai"><h5>AI局部评估</h5>本分组的 AI 分析正在用修正后的方法重新生成(旧结果因分数视角错误已撤下),完成后这里会显示候选点与老师着法的目数对比。</div>');
  // 变化列表
- const vs=$('vars');vs.innerHTML='';cur.c.forEach((c,i)=>{const bt=document.createElement('button'),mv=c.p.B||c.p.W,q=mv&&pt(mv[0]),an=anOf(cur).split(';').find(s=>s.startsWith(mv?mv[0]+':':'#'));
+ const vs=$('vars');vs.innerHTML='';cur.c.forEach((c,i)=>{const bt=document.createElement('button'),mv=c.p.B||c.p.W,q=mv&&pt(mv[0]),an=sameSide(c.p.B?1:2,cur)?anOf(cur).split(';').find(s=>s.startsWith(mv?mv[0]+':':'#')):null;
   const kp=((c.p.C||[''])[0].match(/【要点与考量】([^\n]*)/)||[])[1]||'',al=an?+an.split(':')[1]:null;
   bt.textContent=`${i+1}. ${c.p.B?'●':'○'} ${q&&q[0]<N?gtp(q):'脱先/他处'}${al===null?'':al>-0.05?'  AI最优':'  AI '+al.toFixed(1)+'目'}${kp?'  '+kp.slice(0,22):''}`;bt.onclick=()=>go(c);if(i==sel)bt.classList.add('on');vs.appendChild(bt)});
  // 手顺
@@ -255,7 +256,7 @@ function hlVar(i){const bs=$('vars').children;for(let k=0;k<bs.length;k++){const
 function setHover(n){if(n===hoverB)return false;hoverB=n;tipFor=null;hlVar(n?cur.c.indexOf(n):-1);return true} // the only entry point that changes hoverB (also keeps the list highlight in sync)
 function clearHover(){tip.style.display='none';if(hoverG.length||hoverB){hoverG=[];setHover(null);drawBoard()}} // synchronous clear: shared by mouseleave/mouseout/blur/visibilitychange
 function tipB(e,i,s){
- if(tipFor!==hoverB){const f=s.mv[0],V=Vnow,cd=candPts.find(c=>c.q[0]==f.q[0]&&c.q[1]==f.q[1]),
+ if(tipFor!==hoverB){const f=s.mv[0],V=Vnow,cd=sameSide(f.col,cur)?candPts.find(c=>c.q[0]==f.q[0]&&c.q[1]==f.q[1]):null, // same rule as the variation list: the candidate on this point belongs to the side to move
   out=s.mv.filter(m=>m.q&&!inVw(m.q,V)).length,ps=s.mv.filter(m=>!m.q).length,kv=s.kids.filter(k=>inVw(k.q,V)&&!s.b[k.q[0]][k.q[1]]);
   let h=`${chip(0)}<b>分支 ${lvLabel([i])}</b> · 老师走的着法 <b>${gtp(f.q)}</b> ${f.col==1?'●':'○'}`;
   if(cd)h+=`<br>AI(只搜局部): ${cd.loss>-0.05?'局部最优':'比局部最优差 '+(-cd.loss).toFixed(1)+' 目'}${cd.p<0?'(老师走的着法,已单独评估)':' · 先验 '+Math.round(cd.p*100)+'%'} · 搜索${cd.vis}次`;
