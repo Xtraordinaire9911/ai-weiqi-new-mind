@@ -243,6 +243,7 @@ def merge(N,A,vids,name,summ='',KP={},textmove=None):
         aitxt,an=ai(k) if k else ('','')   # node 0 is the empty board: a local search there only compares empty corners (目外 showed "R15 best"), so no AI text
         aa=A.get('%d'%k)
         if k and aa and 'turn' in aa:s+='PL[%s]'%aa['turn']
+        if n.get('label'):s+='N[%s]'%esc(n['label'])
         if not n['mv'] and k and n['par']==0:
             stt=re.findall(r'([BW])(\d+)',n['pos']);txt+='【起手局面】'+' '.join(('黑' if c=='B' else '白')+gtp(int(q)) for c,q in stt)+chr(10)
         if t and len(t)>=60:
@@ -257,6 +258,7 @@ def merge(N,A,vids,name,summ='',KP={},textmove=None):
         if KP.get(str(k)):txt+='【要点与考量】'+fix(KP[str(k)])+chr(10)
         return s,txt,aitxt,an
     def start_desc(c):   # one start of the group, for the overview on the empty root
+        if N[c].get('label'):return N[c]['label']
         if N[c]['mv']:return '空棋盘起 %s%s'%(CN[N[c]['mv'][1]],gtp(N[c]['mv'][0]))
         stt=re.findall(r'([BW])\d+',N[c]['pos']);nb=stt.count('B')
         return '摆好的局面(黑%d子 白%d子)'%(nb,len(stt)-nb)
@@ -369,6 +371,7 @@ def apply_treefix(N,name,idxs):
       graft    node id (a start position the reader set up by mistake, e.g. two stones placed between two frames) is
                really the position after node 'under' plus the optional moves: its continuation is hung there.
                Only done when the positions are equal; video spans of node id move along, so its teacher text follows.
+      label    name of the variation that starts at node id (text), written as SGF N[] and listed by the viewer
     Ops are applied in file order; append/graft add nodes at the end of N, so earlier ids never change."""
     F=read_json(os.path.join(W,'treefix_'+safe_name(name)+'.json'),default=None)
     if not isinstance(F,dict):return {}
@@ -380,7 +383,7 @@ def apply_treefix(N,name,idxs):
         return pk.get(g)
     good=[]
     for o in F.get('ops',[]):
-        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft'):
+        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft','label'):
             log('B WARN',name,'treefix op unknown, skipped:',o);continue
         o=dict(o,id=where(o.get('id'),o.get('guard')))
         if o['op']=='graft':o['under']=where(o.get('under'),o.get('guard_under'))
@@ -412,6 +415,7 @@ def apply_treefix(N,name,idxs):
         if o['op']=='dead':
             for u in below(k):N[u]['dead']=True   # the whole subtree: region() and branch_nodes() look at each node's own flag
         elif o['op']=='text_to':tm[k]=o['to']
+        elif o['op']=='label':N[k]['label']=str(o.get('text',''))[:24]   # name of the variation (SGF N[]); not part of the fingerprint, so no new analysis
         elif o['op']=='append':
             if extend(k,o.get('moves',[])) is None:log('B WARN',name,'treefix append after node',k,'has an illegal move, stopped there')
         elif o['op']=='graft':

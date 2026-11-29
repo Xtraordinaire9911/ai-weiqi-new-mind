@@ -225,10 +225,12 @@ function panel(k){const co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
  const vs=$('vars');vs.innerHTML='';cur.c.forEach((c,i)=>{const bt=document.createElement('button'),mv=c.p.B||c.p.W,q=mv&&pt(mv[0]),an=sameSide(c.p.B?1:2,cur)?anOf(cur).split(';').find(s=>s.startsWith(mv?mv[0]+':':'#')):null;
   const kp=((c.p.C||[''])[0].match(/【要点与考量】([^\n]*)/)||[])[1]||'',al=an?+an.split(':')[1]:null;
   const su=!mv&&isSetup(c); // a start position (stones set up, no move) used to be listed as "○ 脱先/他处"
-  bt.textContent=`${i+1}. ${su?'◇ '+setupDesc(c):`${c.p.B?'●':'○'} ${q&&q[0]<N?gtp(q):'脱先/他处'}`}${al===null?'':al>-0.05?'  AI最优':'  AI '+al.toFixed(1)+'目'}${kp?'  '+kp.slice(0,22):''}`;bt.onclick=()=>go(c);if(i==sel)bt.classList.add('on');vs.appendChild(bt)});
+  const nm=(c.p.N||[''])[0]; // name of the variation from the review (SGF N[]): shown first, instead of the start of the key point note
+  bt.textContent=`${i+1}. ${nm?'【'+nm+'】':''}${su?'◇ '+setupDesc(c):`${c.p.B?'●':'○'} ${q&&q[0]<N?gtp(q):'脱先/他处'}`}${al===null?'':al>-0.05?'  AI最优':'  AI '+al.toFixed(1)+'目'}${kp&&!nm?'  '+kp.slice(0,22):''}`;bt.onclick=()=>go(c);if(i==sel)bt.classList.add('on');vs.appendChild(bt)});
  // 手顺
  const ns=[];for(let n=cur;n;n=n.up)ns.unshift(n);$('path').innerHTML='';ns.forEach((n,i)=>{const mv=n.p.B||n.p.W;if(!mv)return;const s=document.createElement('span'),q=pt(mv[0]);s.textContent=`${i}.${n.p.B?'●':'○'}${gtp(q)}`;if(n===cur)s.className='cur';s.onclick=()=>go(n);$('path').appendChild(s)});$('path').scrollTop=$('path').scrollHeight; // keep the current move (the last chip) in view
- $('info').textContent=`第${k}手 · ${cur.c.length?cur.c.length+'个后续':'终点'}`}
+ const names=ns.map(n=>(n.p.N||[''])[0]).filter(Boolean); // the named variations on the way to this node, e.g. 点三三 › 芈氏飞刀
+ $('info').textContent=`${names.length?names.join(' › ')+' · ':''}第${k}手 · ${cur.c.length?cur.c.length+'个后续':'终点'}`}
 function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];tipFor=null;ladderMsg='';draw();window.RC&&RC.onGo();window.EnginePanel&&EnginePanel.onGo()} // let the compute switch auto-analyze the new node; the engine panel cancels a running search
 // ---- 交互 ----
 $('cm').onclick=e=>{const t=e.target;if(t.dataset.t!==undefined){open(`https://www.bilibili.com/video/${col.vb[+t.dataset.v]||col.vb[0]}?t=${t.dataset.t}`)}
