@@ -40,7 +40,7 @@ def answer(req):
     turn = ("W" if moves[-1][0] == "B" else "B") if moves else req.get("initialPlayer", "B")   # no moves and no initialPlayer: the engine guesses Black
     allow = req["allowMoves"][0]["moves"] if "allowMoves" in req else [L[c] + str(r) for c in range(19) for r in range(1, 20)]
     free = [m for m in allow if m not in stones][:6]
-    selftest = req["id"] == "selftest"
+    selftest = req["id"].endswith("selftest")   # run_queue.py puts a client prefix in front of every id
     infos = []
     for j, m in enumerate(free):
         lead_stm = (-30.0 if selftest else 5.0) - j          # best candidate first, as for the real engine
@@ -73,7 +73,7 @@ def main():
                 f.write(json.dumps(req) + "\n")
         if STALL_AFTER and answered >= STALL_AFTER:
             continue                                          # silent engine
-        if DELAY and req["id"] != "selftest":
+        if DELAY and not req["id"].endswith("selftest"):
             time.sleep(DELAY)
         if NOISE:
             sys.stdout.buffer.write(b"\n".join(NOISE_LINES) + b"\n")
