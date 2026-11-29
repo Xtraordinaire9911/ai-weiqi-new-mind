@@ -8,6 +8,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### 新增 / Added
 
+- `pipeline/run_queue.py`:下载、识谱、转写和 KataGo 分析各排各的队列,一个常驻引擎同时处理几个分组,视频先齐的分组先做。`pipeline/analyse_only.py` 只跑分析,不动 SGF。`pipeline/board_photo.py` 识别俯拍的实物木棋盘(手工摆子),需要单独运行,输出格式与 `board.py` 相同(只存 18 列)。
+
+  `pipeline/run_queue.py` keeps separate queues for download, board reading, transcription and KataGo, with one engine that stays loaded and works on several groups at once, and whichever group has its videos first goes first. `pipeline/analyse_only.py` runs the analysis only and leaves the SGF files alone. `pipeline/board_photo.py` reads a photographed wooden board on which stones are placed by hand; it is run by hand and writes the same format as `board.py` (18 columns only).
+
+- `pipeline/fixdict.json` 新增 77 条语音转写错字规则(共 380 条)。
+
+  77 more transcription typo rules in `pipeline/fixdict.json` (380 in total).
+
 - 分支模型:`main` 放已发布的版本,`develop` 做集成,另有 `feature/<topic>`、`fix/<topic>`、`data/<batch>`、`release/<version>` 和 `hotfix/<topic>`。步骤和命令见 `docs/WORKFLOW.md`。
 
   Branching model: `main` for released versions, `develop` for integration, `feature/<topic>`, `fix/<topic>`, `data/<batch>`, `release/<version>` and `hotfix/<topic>`. Steps and commands are in `docs/WORKFLOW.md`.
@@ -83,6 +91,22 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - 起手局面（视频开头直接摆在棋盘上、没有着法的局面）的分析请求没有带 `initialPlayer`，KataGo 自己猜先手，几乎总是黑棋，所以老师接下来走白棋的起手局面是按黑棋分析的，候选点、排序和训练题都在错误的一方。现在 `analyze2.query` 在没有着法时发送 `side_to_move()` 算出的颜色，续跑时旧检查点里记错的条目会被丢弃，合并时发现记错的条目会给出警告。不带区域外棋子的对照分析如果与主分析的行棋方不同，就不再拿它们的最优点作比较。详见 `docs/PREMORTEM.md` 的事件 12。
 
   The analysis request for a position set up from stones (no moves, as at the start of a video) carried no `initialPlayer`, so KataGo guessed who moves first, nearly always Black. A set-up position where the teacher plays White next was therefore analysed for Black, and its candidates, ranking and quiz questions were on the wrong side. `analyze2.query` now sends the colour from `side_to_move()` when there are no moves, a resumed run drops wrongly recorded entries from an old checkpoint, and the merge warns about them. The control run without the outside stones is no longer compared with the main run when the two are for different sides. See incident 12 in `docs/PREMORTEM.md`.
+
+- 候选列表里同一个点可能出现两次、目差还不一样。现在老师着法的强制评估顶替主搜索里访问数很少的那一条,每个点只写一条。
+
+  A candidate list could name the same point twice with two different losses. The forced evaluation of the teacher's move now replaces the few visit entry of the main search, one entry per point.
+
+- 老师的某个变化由另一方先走(一方脱先)时,以前仍按行棋方做强制评估,正负号是错的。现在 `analyze2.py` 不再评估这种着法,合并时丢弃旧分析文件里的这类条目并在注释里写明未评估;查看器的变化列表和分支提示框只在子节点颜色等于行棋方时显示目差。
+
+  A variation of the teacher that starts with the other colour (one side played elsewhere) was still force evaluated for the side to move, with the wrong sign. `analyze2.py` no longer searches such a move, the merge drops these entries from older analysis files and says in the comment that the move was not evaluated, and the variation list and the branch tooltip of the viewer show a loss only when the colour of the child is the side to move.
+
+- 引擎崩溃时打到标准输出的内容现在按噪声处理:能按 JSON 解析但不是对象的行(例如单独一个数字)和非 UTF-8 字节,不会再让分析出错或让整个队列卡住。
+
+  What a crashing engine prints on stdout is now treated as noise: a line that parses as JSON without being an object (a bare number, say) and bytes that are not UTF-8 no longer break the analysis or hang the queue.
+
+- 在本机(`localhost`、`127.0.0.1`)打开页面时,`data/library.js` 改为先从服务器取,取不到才用缓存,重新打包后第一次刷新就是新数据;其他域名行为不变。界面版本 4.9。
+
+  When the page is served from the local machine (`localhost`, `127.0.0.1`), `data/library.js` is now fetched from the server first, with the cache as fallback, so the first reload after a repack shows the new data. Other hosts behave as before. Interface version 4.9.
 
 ## [0.1] - 2026-11-01
 
