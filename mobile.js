@@ -192,7 +192,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function closeAll() { document.body.classList.remove('mdraw', 'mmore'); }
   addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
-  function sync() { if (mq.matches) build(); else unbuild(); }
+  function sync() { if (mq.matches) build(); else unbuild(); engineNote(); } // engineNote also removes the phone notice when a narrow window becomes wide
 
   // ---------------------------------------------------------------- engine card notice (https and phones)
   function engineNote() {
