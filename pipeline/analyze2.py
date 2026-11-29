@@ -310,7 +310,7 @@ def wrong_turns(N, entries):
 
 def branch_nodes(N):
     """Nodes worth analysing: branch points (leaves and single chains mean nothing) and the first node after a setup."""
-    todo = [i for i in range(len(N)) if not N[i]['dead'] and len(live_children(N, i)) >= 2]
+    todo = [i for i in range(1, len(N)) if not N[i]['dead'] and len(live_children(N, i)) >= 2]   # not node 0: the empty board, its result was never shown
     rootkids = [i for i in range(len(N)) if not N[i]['dead'] and N[i]['setup'] and len(live_children(N, i)) == 1 and N[i]['par'] == 0]
     return sorted(set(todo + rootkids))
 
