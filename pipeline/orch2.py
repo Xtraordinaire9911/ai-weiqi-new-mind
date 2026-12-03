@@ -1,7 +1,7 @@
 # 无人值守流水线: 视频(下载->转写->识谱) -> 按SGF分组合并树 -> KataGo局部分析 -> 合成带解析SGF
 import os,sys,subprocess,re,threading,time,traceback
 from concurrent.futures import ThreadPoolExecutor
-from treesync import tree_fingerprint,check_analysis,check_kp,kp_ident,USABLE
+from treesync import tree_fingerprint,check_analysis,check_kp,kp_ident,pos_key,USABLE
 from analyze2 import wrong_turns
 import sgfcheck,fixtext
 from collections import Counter
@@ -177,9 +177,16 @@ def credit_props():
     try:ver=open(os.path.join(PROJ,'VERSION'),encoding='utf-8').read().strip()
     except OSError:ver='unknown'
     return 'AP[%s]CP[%s]SO[%s]'%(esc('ai-weiqi-new-mind:'+ver),esc(CREDIT_CP),esc(REPO_URL))
-def merge(N,A,vids,name,summ='',KP={}):
+def merge(N,A,vids,name,summ='',KP={},textmove=None):
     DUMP.clear();FIRED.clear()   # a failed merge of an earlier group must not leak its nodes into this group's kpin dump
     T=[read_json(os.path.join(D(i),'t.json')) for i in vids]
+    TF=[]   # per video: True when a reviewed transcript (t_fix.json, same segments and times as t.json) replaces the raw one; the typo dictionary is not run on it
+    for vi,i in enumerate(vids):
+        tf=read_json(os.path.join(D(i),'t_fix.json'),default=None)
+        ok=isinstance(tf,list) and len(tf)==len(T[vi]) and all(isinstance(a,dict) and abs(a.get('s',-1)-b['s'])<1e-6 and isinstance(a.get('t'),str) for a,b in zip(tf,T[vi]))
+        if tf is not None and not ok:log('B WARN',name,'t_fix.json of video',i,'does not match its t.json (segments or times differ), raw transcript used')
+        if ok:T[vi]=tf
+        TF.append(ok)
     IV=sorted((a,b,k,vi) for k,n in enumerate(N) if not n['dead'] for a,b,vi in n['v'])
     SEG={}
     for vi,tt in enumerate(T):
@@ -190,6 +197,8 @@ def merge(N,A,vids,name,summ='',KP={}):
                 if a<=t:best=k
                 else:break
             SEG.setdefault(best,[]).append((vi,q))
+    for a,b in (textmove or {}).items():   # reviewed: this text was said about another node (apply_treefix)
+        if a in SEG:SEG[b]=sorted(SEG.get(b,[])+SEG.pop(a))
     live=lambda k:sorted([c for c in N[k]['ch'] if not N[c]['dead']],key=lambda c:min(a for a,_,v in N[c]['v']))
     def teacher(k):
         sg_l=SEG.get(k,[]);
@@ -197,8 +206,9 @@ def merge(N,A,vids,name,summ='',KP={}):
         txt=[];first=None
         for vi,q in sg_l:
             if first is None:first=(vi,T[vi][q]['s'])
-            txt.append(T[vi][q]['t'].strip())
-        return fix(''.join(txt)),first
+            txt.append((TF[vi],T[vi][q]['t'].strip()))
+        if not any(f for f,_ in txt):return fix(''.join(t for _,t in txt)),first   # raw transcripts only: as before, the dictionary runs on the joined text
+        return ''.join(t if f else fix(t) for f,t in txt),first
     def ai(k):
         a=A.get('%d'%k)
         if not a or 'cand' not in a:return '',''
@@ -221,16 +231,19 @@ def merge(N,A,vids,name,summ='',KP={}):
             bc=[m for m in b['cand'] if m['v']>=max(5,.08*max(x['v'] for x in b['cand']))] or b['cand'][:1];nb=max(bc,key=lambda m:m['s'])
             ls.append("【周边子力影响】去掉区域外的子力后,局部最优为⟨%s⟩;带着外围子力时为⟨%s⟩"%(nb['m'],best['m'])+(" → 结论一致,外围影响小" if nb['m']==best['m'] else " → 外围子力改变了选择,需结合周边配置判断"))
         return chr(10).join(ls),';'.join("%s:%.1f:%.2f:%d:%d:%s"%(sg_(m['m']),m['s']-best['s'],m['p'],round(m['wr']*100),m['v'],' '.join(m['pv'])) for m in c[:10])
-    def node(k):
+    def body(k):
+        """Properties of node k without the leading ';' and without children: (move or setup + PL, text, AI text, AN)."""
         n=N[k];s=''
-        if n['mv']:s+=';%s[%s]'%(n['mv'][1],sg(n['mv'][0]))
+        if n['mv']:s+='%s[%s]'%(n['mv'][1],sg(n['mv'][0]))
         elif k:
             st={'B':[],'W':[]}
             for t_ in re.findall(r'[BW]\d+',n['pos']):st[t_[0]].append(sg(int(t_[1:])))
-            s+=';'+''.join('A%s'%c+''.join('[%s]'%p for p in v) for c,v in st.items() if v)
-        t,f=teacher(k);aitxt,an=ai(k);txt=''
+            s+=''.join('A%s'%c+''.join('[%s]'%p for p in v) for c,v in st.items() if v)
+        t,f=teacher(k);txt=''
+        aitxt,an=ai(k) if k else ('','')   # node 0 is the empty board: a local search there only compares empty corners (目外 showed "R15 best"), so no AI text
         aa=A.get('%d'%k)
-        if aa and 'turn' in aa:s+='PL[%s]'%aa['turn']
+        if k and aa and 'turn' in aa:s+='PL[%s]'%aa['turn']
+        if n.get('label'):s+='N[%s]'%esc(n['label'])
         if not n['mv'] and k and n['par']==0:
             stt=re.findall(r'([BW])(\d+)',n['pos']);txt+='【起手局面】'+' '.join(('黑' if c=='B' else '白')+gtp(int(q)) for c,q in stt)+chr(10)
         if t and len(t)>=60:
@@ -243,13 +256,30 @@ def merge(N,A,vids,name,summ='',KP={}):
         if t:txt+='【老师讲解 %s】%s\n'%(mm(*f),t)
         elif n['mv'] and n['v']:txt+=mm(n['v'][0][2],n['v'][0][0])+'\n'
         if KP.get(str(k)):txt+='【要点与考量】'+fix(KP[str(k)])+chr(10)
+        return s,txt,aitxt,an
+    def start_desc(c):   # one start of the group, for the overview on the empty root
+        if N[c].get('label'):return N[c]['label']
+        if N[c]['mv']:return '空棋盘起 %s%s'%(CN[N[c]['mv'][1]],gtp(N[c]['mv'][0]))
+        stt=re.findall(r'([BW])\d+',N[c]['pos']);nb=stt.count('B')
+        return '摆好的局面(黑%d子 白%d子)'%(nb,len(stt)-nb)
+    def node(k,head=False,pre=''):
+        s,txt,aitxt,an=body(k)
+        if pre:   # text of the empty root folded into its only child: after the start position line, before the child's own text
+            i=txt.find('\n')+1 if txt.startswith('【起手局面】') else 0
+            txt=txt[:i]+pre+txt[i:]
+        ch=live(k)
+        if k==0 and len(ch)>=2:txt+='【本组起手】视频里有%d个起手,在右侧"变化"列表里选择进入: '%len(ch)+' / '.join('%d. %s'%(i+1,start_desc(c)) for i,c in enumerate(ch))+'\n'
         txt+=aitxt
+        s=('' if head else ';')+s
         if txt.strip():s+='C[%s]'%esc(txt.strip())
         if an:s+='AN[%s]'%an
-        ch=live(k)
         if len(ch)==1:return s+node(ch[0])
         return s+''.join('('+node(c)+')' for c in ch)
-    return '(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[%s]PC[%s]%s%s)'%(esc(name),esc((PLAN.get('name') or SOURCE)+' '+' '.join(vid[i]['bvid'] for i in vids)),credit_props(),node(0))   # GN/PC are escaped like every other text value; credit_props() escapes its own values
+    ch0=live(0)
+    if len(ch0)==1 and not N[ch0[0]]['mv']:   # a single start position goes into the root node itself, so a viewer opens on it instead of on an empty board whose only "move" is a setup
+        top=node(ch0[0],head=True,pre=body(0)[1])
+    else:top=node(0,head=True)
+    return '(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[%s]PC[%s]%s%s)'%(esc(name),esc((PLAN.get('name') or SOURCE)+' '+' '.join(vid[i]['bvid'] for i in vids)),credit_props(),top)   # GN/PC are escaped like every other text value; credit_props() escapes its own values
 # ---- 阶段B: 分组 ----
 def sgf_path(name):   # data/sgf/<uploader>/<series>/<group>.sgf; the series folder name comes from plan.json
     return os.path.join(PROJ,'data','sgf',SOURCE,PLAN['series'][str(SEASON)],name+'.sgf')
@@ -308,6 +338,104 @@ def run_analysis(base,a2,safe):
     except subprocess.TimeoutExpired:log('B WARN analyze2 timed out after',ANALYZE_TIMEOUT,'s, the checkpoint is kept and the next run continues')
     except OSError as e:log('B WARN cannot run analyze2:',e)
 def safe_name(name):return re.sub(r'[\\/:*?"<>|]','',name)   # group name -> file name part
+def _pos_play(pos,p,col):
+    """Position string (as in the tree) after col plays point p, captures included. None for an occupied point or a suicide."""
+    bd={int(t[1:]):t[0] for t in re.findall(r'[BW]\d+',pos)}
+    if p in bd:return None
+    bd[p]=col
+    nbs=lambda q:[a+b*C for a,b in ((q%C+1,q//C),(q%C-1,q//C),(q%C,q//C+1),(q%C,q//C-1)) if 0<=a<C and 0<=b<C]
+    def libs(q):
+        c,seen,st,lib=bd[q],{q},[q],False
+        while st:
+            u=st.pop()
+            for v in nbs(u):
+                if v not in bd:lib=True
+                elif bd[v]==c and v not in seen:seen.add(v);st.append(v)
+        return seen,lib
+    for v in nbs(p):
+        if bd.get(v) not in (None,col):
+            g,l=libs(v)
+            if not l:
+                for u in g:del bd[u]
+    if not libs(p)[1]:return None
+    return ''.join(sorted('%s%d'%(c,q) for q,c in bd.items()))
+def apply_treefix(N,name,idxs):
+    """Corrections found by checking the SGF against the video (W/treefix_<group>.json), applied to the tree build_tree made.
+    Every op names a node id and the pos key that node had when the op was written. The pos key decides: a position is
+    one node of the tree, so when the id now holds another position (the group got other videos, other build code) the
+    op goes to the node with that pos key, and an op whose position is gone is skipped with a warning. Ops:
+      dead     the node and everything below it is not part of the lesson (junk start position, misread branch)
+      move     the move of the node is wrong: mv=[point, colour]; the positions below it are replayed
+      text_to  the teacher text that lands on node id belongs to node 'to' (returned for merge)
+      append   moves the board reader missed after node id: moves=[[point, colour, video idx (index.json), seconds], ...]
+      graft    node id (a start position the reader set up by mistake, e.g. two stones placed between two frames) is
+               really the position after node 'under' plus the optional moves: its continuation is hung there.
+               Only done when the positions are equal; video spans of node id move along, so its teacher text follows.
+      label    name of the variation that starts at node id (text), written as SGF N[] and listed by the viewer
+    Ops are applied in file order; append/graft add nodes at the end of N, so earlier ids never change."""
+    F=read_json(os.path.join(W,'treefix_'+safe_name(name)+'.json'),default=None)
+    if not isinstance(F,dict):return {}
+    pk={}
+    for n in N:
+        if not n['dead']:pk.setdefault(pos_key(n),n['id'])
+    def where(i,g):   # node id for (id, guard): the id itself while it still holds that position, else the node that does
+        if isinstance(i,int) and 0<=i<len(N) and not N[i]['dead'] and pos_key(N[i])==g:return i
+        return pk.get(g)
+    good=[]
+    for o in F.get('ops',[]):
+        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft','label'):
+            log('B WARN',name,'treefix op unknown, skipped:',o);continue
+        o=dict(o,id=where(o.get('id'),o.get('guard')))
+        if o['op']=='graft':o['under']=where(o.get('under'),o.get('guard_under'))
+        if o['op']=='text_to':o['to']=where(o.get('to'),o.get('guard_to'))
+        if o['op'] in ('append','graft'):
+            if any(m[2] not in idxs for m in o.get('moves',[])):
+                log('B WARN',name,'treefix op names a video that is not in this group, skipped:',o);continue
+            o['moves']=[[m[0],m[1],idxs.index(m[2]),m[3]] for m in o.get('moves',[])]
+        if not o['id'] or (o['op']=='graft' and o['under'] is None) or (o['op']=='text_to' and o['to'] is None):
+            log('B WARN',name,'treefix op does not fit the tree, skipped:',o);continue
+        good.append(o)
+    tm={}
+    def below(k):
+        st,out=[k],[]
+        while st:u=st.pop();out.append(u);st.extend(N[u]['ch'])
+        return out
+    def extend(par,moves):   # play moves after par, reusing a child that already has the move; None if a move is illegal
+        for p,col,vi,t in moves:
+            nxt=next((c for c in N[par]['ch'] if not N[c]['dead'] and N[c]['mv'] and list(N[c]['mv'])==[p,col]),None)
+            if nxt is None:
+                pos=_pos_play(N[par]['pos'],p,col)
+                if pos is None:return None
+                nxt=len(N);N.append({'id':nxt,'par':par,'mv':[p,col],'v':[[t,t+DT,vi]],'ch':[],'dead':False,'setup':False,'n':len(re.findall(r'[BW]',pos)),'pos':pos})
+                N[par]['ch'].append(nxt)
+            par=nxt
+        return par
+    for o in good:
+        k=o['id']
+        if o['op']=='dead':
+            for u in below(k):N[u]['dead']=True   # the whole subtree: region() and branch_nodes() look at each node's own flag
+        elif o['op']=='text_to':tm[k]=o['to']
+        elif o['op']=='label':N[k]['label']=str(o.get('text',''))[:24]   # name of the variation (SGF N[]); not part of the fingerprint, so no new analysis
+        elif o['op']=='append':
+            if extend(k,o.get('moves',[])) is None:log('B WARN',name,'treefix append after node',k,'has an illegal move, stopped there')
+        elif o['op']=='graft':
+            last=extend(o['under'],o.get('moves',[]))
+            if last is None or N[last]['pos']!=N[k]['pos']:
+                log('B WARN',name,'treefix graft of node',k,'under',o['under'],'skipped: the positions differ');continue
+            for c in N[k]['ch']:N[c]['par']=last;N[last]['ch'].append(c)
+            N[last]['v']=sorted(N[last]['v']+N[k]['v']);N[k]['ch']=[];N[k]['v']=[];N[k]['dead']=True
+        else:
+            N[k]['mv']=[int(o['mv'][0]),o['mv'][1]]
+            for u in below(k):
+                if N[u]['dead'] or not N[u]['mv']:continue
+                np_=_pos_play(N[N[u]['par']]['pos'],*N[u]['mv'])
+                if np_ is None:
+                    log('B WARN',name,'treefix: the move of node',u,'is illegal after the correction, its subtree is dropped')
+                    for w in below(u):N[w]['dead']=True
+                    continue
+                N[u]['pos']=np_
+    if good:log('B',name,'treefix applied:',len(good),'of',len(F.get('ops',[])),'ops')
+    return tm
 def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
     """Build one group. dry=True does everything in memory and writes nothing (not even caches): it only says what would happen to the SGF."""
     safe=safe_name(name);base=os.path.join(W,'g_'+safe)
@@ -315,7 +443,7 @@ def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
     rep={'group':name,'videos':list(idxs),'time':time.strftime('%Y-%m-%d %H:%M:%S')}   # one status record per group: status_<group>.json
     if planned and set(planned)-set(idxs):   # some videos of the group failed: the SGF is built from the rest and rebuilt when they arrive
         rep['missing_videos']=sorted(set(planned)-set(idxs));log('B WARN',name,'is partial, missing videos',rep['missing_videos'])
-    N=build_tree(idxs);fp=tree_fingerprint(N);put(atomic_write_json,base+'.n.json',N)
+    N=build_tree(idxs);tmove=apply_treefix(N,name,list(idxs));fp=tree_fingerprint(N);put(atomic_write_json,base+'.n.json',N)
     rep.update(tree_fp=fp,nodes=sum(1 for n in N if not n['dead']))
     # --- analysis: it must belong to exactly this tree, otherwise redo it (or leave the AI part out); never merge a mismatch
     a2=base+'.a2.json'
@@ -341,7 +469,7 @@ def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
     if kst not in ('ok','missing'):log('B WARN',name,'key points:',kst,kmsg)
     rep['key_points']={'status':kst,'message':kmsg,'notes':len(KP)}
     if not os.path.exists(os.path.join(W,'fixdict.json')):log('B WARN',name,'no fixdict.json in',W,'- only the built in typo rules are used')
-    sgf=merge(N,A,idxs,name,summ,KP)
+    sgf=merge(N,A,idxs,name,summ,KP,tmove)
     rep['key_points']['wanted']=len(DUMP)   # nodes with enough teacher text to deserve a note (the kpin dump)
     if len(DUMP) and len(KP)<0.5*len(DUMP):log('B WARN',name,'only',len(KP),'key point notes for',len(DUMP),'nodes that have teacher text - was the kp file written?')
     if isinstance(A.get('_meta'),dict) and A['_meta'].get('errors'):rep['analysis']['errors']=A['_meta']['errors'];log('B WARN',name,A['_meta']['errors'],'analysis queries returned an error')
