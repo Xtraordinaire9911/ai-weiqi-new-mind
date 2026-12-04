@@ -1,161 +1,126 @@
 # ai-weiqi-new-mind
 
-**ai-weiqi-new-mind**：围棋定式、套路和避雷的学习库，每一手都配有老师讲解、要点和 KataGo 局部评估。
+围棋定式、套路和避雷的学习库：把老师的视频课整理成可以一步步走的 SGF 变化树，每一手配上要点和 KataGo 局部评估，离线打开就能学。
 
-**ai-weiqi-new-mind**: a study library of Go joseki, trick openings and trap avoidance, with the teacher's commentary, key points and a local KataGo evaluation on every move.
+A study library of Go joseki, trick openings and trap avoidance: a teacher's video lessons turned into SGF variation trees you can step through, with key points and a local KataGo evaluation on every move. It opens offline.
 
-## 署名与引用 / Credit and citation
+<p align="center"><img src="docs/img/browse.gif" width="820" alt="按名字进入变化并逐手播放 / Entering a named variation and stepping through it"></p>
 
-本项目允许出于非商业目的使用、修改和分享，前提是署名。分享或发布本项目、修改后的版本，或基于它做出的作品时，请使用下面的署名行。完整说明见 [NOTICE.md](NOTICE.md)。
+## 一眼看懂 / At a glance
 
-You may use, change and share this project for noncommercial purposes, as long as you credit it. When you share or publish this project, a modified version or anything built from it, please use the credit line below. The full details are in [NOTICE.md](NOTICE.md).
-
-```
-基于 Xtraordinaire9911 的 ai-weiqi-new-mind（https://github.com/Xtraordinaire9911/ai-weiqi-new-mind），代码采用 PolyForm Noncommercial 1.0.0 许可，数据与文档采用 CC BY-NC-SA 4.0 许可
-```
-
-```
-Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs)
-```
-
-老师的讲解文字不在本项目的许可范围内，署名归原作者陈林涛。
-
-The teacher's commentary text is not licensed by this project, and its credit goes to the original author, 陈林涛.
-
-### 如何引用 / How to cite
-
-在文章、视频简介或网页里引用本项目时，可以这样写：
-
-If you cite this project in an article, a video description or a web page, you can write:
-
-```
-Xtraordinaire9911. ai-weiqi-new-mind, v0.1. https://github.com/Xtraordinaire9911/ai-weiqi-new-mind. Code under PolyForm Noncommercial 1.0.0, data and docs under CC BY-NC-SA 4.0.
-```
-
-## 简介 / Overview
-
-围棋定式、套路和避雷的“AI + 老师讲解”学习库。把围棋老师的视频讲解整理成 **SGF 变化树**，每一手配上：
-
-A study library of Go joseki, trick openings and trap avoidance, built from a teacher's video lessons plus KataGo analysis. Each lesson becomes an **SGF variation tree**, and every move carries:
-
-- **老师讲解**：视频语音的转写，按时间点可以跳回视频。
-
-  **Teacher's commentary**: the speech of the video, transcribed, with timestamps that jump back to the video.
-
-- **要点与考量**：从口述里提炼出的取舍理由、周边条件和避雷要点。
-
-  **Key points and reasoning**: the trade-offs, surrounding conditions and traps, distilled from the spoken explanation.
-
-- **AI 局部评估**：KataGo 只在该定式涉及的区域内搜索，给出每个候选点比局部最优差几目；老师走的每一手都会单独评估。
-
-  **Local AI evaluation**: KataGo searches only inside the area the joseki involves and reports how many points each candidate is worse than the local best. Every move the teacher plays is evaluated separately.
-
-- **周边子力影响**：去掉区域外的子力之后，结论是否会变化。
-
-  **Influence of surrounding stones**: whether the conclusion changes once the stones outside the area are removed.
-
-它要解决的痛点是：KataGo 只会看全局胜率，想只研究局部定式、又想知道周边子力或征子如何影响选择，并不方便。
-
-The problem it tries to solve: KataGo only shows the whole-board winrate, which is awkward when you want to study one local joseki and still see how the surrounding stones or a ladder (征子) change the choice.
-
-> 当前版本 **v0.1**（见 [CHANGELOG.md](CHANGELOG.md)）。这是第一个快照，内容仍在持续生成。
->
-> Current version **v0.1** (see [CHANGELOG.md](CHANGELOG.md)). This is the first snapshot, and content is still being generated.
-
-## v0.1 现状 / Status at v0.1
-
-下表描述的是 v0.1 快照时仓库的状态。系列名和分组名沿用视频里的中文名称，不做翻译。
-
-The table describes the repository at the v0.1 snapshot. Series and group names are the Chinese names used in the videos, so they are kept as they are.
-
-| 项目 / Item | 状态 / State |
+| | |
 |---|---|
-| 陈林涛《定式大全》（B 站 1500387） / 陈林涛 (Chen Lintao) 《定式大全》 (Bilibili 1500387) | 已生成 4 个 SGF：星位-点三三、星位-小飞挂-小飞守角与托角连扳、星位-小飞挂-一间低夹、小目-小飞挂-二间高夹；该系列其余 27 个分组仍是空壳，后台流水线继续生成 / 4 SGFs are filled: 星位-点三三, 星位-小飞挂-小飞守角与托角连扳, 星位-小飞挂-一间低夹, 小目-小飞挂-二间高夹. The other 27 groups of the series are empty placeholders, and the background pipeline keeps generating them |
-| AI 局部评估 / Local AI evaluation | 只有 小目-小飞挂-二间高夹 带有新版评估；其余 3 个暂时没有（旧结果因分数视角错误已撤下，正在重新分析） / Only 小目-小飞挂-二间高夹 has the new evaluation. The other 3 have none for now: the old results were withdrawn because of a score perspective error, and re-analysis is in progress |
-| 套路研究、避雷两个系列，高目，江维杰《AI围棋定式大全》 / The 套路研究 and 避雷 series, 高目, and 江维杰 《AI围棋定式大全》 | 尚未开始；前两个系列目前只有空的占位文件 / Not done yet; the first two series only have empty placeholder files |
-| 语音转写错字 / Typos in the speech transcripts | 已用词典批量修正（`pipeline/fixdict.json`），仍有残留 / Fixed in bulk with a dictionary (`pipeline/fixdict.json`), some remain |
+| <img src="docs/img/branches.gif" width="400" alt="老师变化预览 / Teacher branch preview"> | <img src="docs/img/ai.gif" width="400" alt="AI 局部候选 / Local AI candidates"> |
+| **老师的变化**：蓝色虚线圈和序号是老师在视频里走过的分支，悬停即可预览整条分支，不用先点进去。<br><br>**Teacher's lines**: blue dashed rings with numbers are the branches the teacher plays in the video. Hover one to preview the whole branch without entering it. | **AI 局部候选**：半透明棋子是 KataGo 在这个角里的候选，数字表示比局部最优差几目，悬停查看它的变化图。<br><br>**Local AI candidates**: translucent stones are KataGo's candidates in this corner, and the number says how many points each is behind the local best. Hover one to see its line. |
+| <img src="docs/img/quiz.gif" width="400" alt="训练模式 / Training mode"> | <img src="docs/img/phone.png" width="190" alt="手机布局 / Phone layout"> |
+| **训练模式**：从库里按定式出题，你在棋盘上落子，答完可以对照老师和 AI 的下法，错题按间隔重复安排复习。<br><br>**Training mode**: problems drawn from the library, you place the move, and reviews follow spaced repetition. | **手机也能用**：窄屏自动换成手机布局，长按棋盘等于悬停。<br><br>**Works on a phone**: a narrow screen switches to the phone layout, and a long press on the board acts as hover. |
 
-## 即将到来 / Upcoming
+## 内容 / What is inside
 
-有两处查看器改动和一个工具目录还在各自的 PR 里等待合并，它们还不在 `develop` 中，下文描述的查看器也还没有这些功能。第一个是在棋盘上悬停老师变化分支的圈时预览该分支；第二个是可选的算力开关，默认使用缓存数据，也可以连接你自己运行的 KataGo 做实时分析；第三个是 `remote/`，一组用来在显卡更强的机器上批量运行 KataGo 分析的脚本。合并之前，请把这三项都当作计划。
+| 系列 / Series | 分组 / Groups | 说明 / Notes |
+|---|---|---|
+| 陈林涛《定式大全》 | 31 | 星位、小目、高目各类挂角与夹击；变化按名字列出，例如“点三三”“芈氏飞刀:小尖” / Star point, 3-4 point and high point approaches and pincers; variations are listed by name |
+| 陈林涛《套路研究》 | 18 | AI 时代的新下法与应对，一个视频一个 SGF / New AI-era moves and answers, one SGF per video |
+| 陈林涛《避雷》 | 45 | 骗招与无理手的简明应对，一个视频一个 SGF / Simple answers to traps and overplays, one SGF per video |
 
-Two viewer changes and one tool folder are waiting in separate open pull requests. They are not in `develop` yet, and the viewer described below does not have them. The first is a preview of a teacher's branch when you hover its circle on the board. The second is an optional compute switch that stays on the cached data by default and can connect to a KataGo that you run yourself for live analysis. The third is `remote/`, a set of scripts for running the KataGo batch analysis on a machine with a better GPU. Until they are merged, treat all three as plans.
+每个 SGF 都和视频逐帧核对过：每个起手局面和每条变化的终点都对照视频截图检查，由两个独立的审查各看一遍，再由第三方裁决。
+
+Every SGF was checked against its video: each start position and the end of each line were compared with frames from the video by two independent reviews, and a third pass decided between them.
+
+## 每一手有什么 / What each move carries
+
+```mermaid
+flowchart LR
+  M["一手棋 / a move"] --> T["老师讲解<br/>teacher's words<br/>(点时间跳回视频 / time links to the video)"]
+  M --> K["要点与考量<br/>key points"]
+  M --> A["AI 局部评估<br/>local AI evaluation"]
+  M --> P["周边子力影响<br/>effect of outside stones"]
+```
+
+- **老师讲解**：视频语音逐句校对后的文字，带时间点，点一下回到视频那一秒。
+
+  **Teacher's words**: the speech of the video, corrected sentence by sentence, with time links back to that second of the video.
+
+- **要点与考量**：从讲解里提炼的取舍理由和避雷点。
+
+  **Key points**: the trade-offs and traps, distilled from the explanation.
+
+- **AI 局部评估**：KataGo 只在这个定式涉及的区域里搜索，给出比局部最优差几目；老师走的每一手都会单独评估。
+
+  **Local AI evaluation**: KataGo searches only the area the joseki uses and reports points behind the local best. Every teacher move is evaluated on its own.
+
+- **周边子力影响**：去掉区域外的子之后，结论是否改变（比如征子）。
+
+  **Effect of outside stones**: whether the conclusion changes once the stones outside the area are removed, for example for a ladder.
+
+## 怎么做出来的 / How it is made
+
+```mermaid
+flowchart LR
+  V["视频<br/>video"] --> S["语音转写<br/>speech to text"]
+  V --> B["逐帧识谱<br/>board from frames"]
+  B --> G["变化树<br/>variation tree"]
+  S --> R
+  G --> K["KataGo 局部分析<br/>local analysis"]
+  G --> R["对照视频审查<br/>review against the video"]
+  R --> F["修正与命名<br/>fixes and names"]
+  K --> O["SGF"]
+  F --> O
+  O --> W["查看器<br/>viewer"]
+```
+
+流水线在 `pipeline/`：`orch2.py` 负责下载、转写、识谱、建树和合成 SGF，`analyze2.py` 运行 KataGo。审查得到的修正写在每组的 `treefix_<组>.json` 和 `t_fix.json` 里，重建时自动套用，所以修正不会因为重新生成而丢失。
+
+The pipeline lives in `pipeline/`: `orch2.py` downloads, transcribes, reads the board, builds the tree and writes the SGF, and `analyze2.py` runs KataGo. Fixes from the review are kept per group in `treefix_<group>.json` and `t_fix.json` and are applied on every rebuild, so a regeneration never loses them.
+
+## 看棋盘 / Reading the board
+
+| 标记 / Mark | 意思 / Meaning |
+|---|---|
+| 红圈 / red ring | 最后一手 / the last move |
+| 蓝色虚线圈 + 序号 / blue dashed ring + number | 老师走的变化，对应右侧列表 / a teacher's variation, same number as the list on the right |
+| 半透明棋子 / translucent stone | AI 候选，颜色是行棋方 / AI candidate, colored as the side to move |
+| 圈色与数字 / ring color and number | 比局部最优差几目，绿色在 0.3 目以内 / points behind the local best, green within 0.3 |
+| 【名字】 / 【name】 | 变化名，例如“点三三” / variation name, for example 点三三 |
+
+键盘：←→ 前进后退，↑↓ 选择变化。左上角显示界面版本和数据时间。
+
+Keyboard: ←→ step, ↑↓ choose a variation. The top left shows the interface version and the data time.
 
 ## 使用 / Usage
 
-双击 `index.html` 即可使用（离线，数据在 `data/library.js`）。如果浏览器限制了 `file://`，可以运行 `python pipeline/serve.py`，它是一个不带缓存的本地服务，端口 8765。它所服务的目录写死在脚本开头，换机器时需要修改。
+双击 `index.html` 即可离线使用，数据在 `data/library.js`。如果浏览器限制 `file://`，运行 `python pipeline/serve.py`，然后打开 http://localhost:8765 。SGF 在 `data/sgf/` 下，也可以用 Sabaki、Lizzie 等软件打开。
 
-Double-click `index.html` (offline, the data is in `data/library.js`). If your browser restricts `file://`, run `python pipeline/serve.py`, a local server without caching on port 8765. The folder it serves is hard-coded at the top of the script, so edit it for your machine.
-
-方向键 ←→ 步进，↑↓ 选择变化。棋盘上，**半透明棋子是 AI 候选点**（颜色为行棋方），**圈的颜色和数字表示这一手比局部最优差几目**，**蓝色虚线圈加序号是老师在视频里走的变化**。悬停在候选点上可以查看 AI 的变化图，点击则固定。页面左上角显示界面版本和数据时间。
-
-Use ←→ to step and ↑↓ to choose a variation. On the board, a **translucent stone is an AI candidate** (its color is the side to move), the **ring color and number show how many points worse than the local best** the move is, and a **blue dashed ring with a number is a variation the teacher played in the video**. Hover a candidate to see the AI variation, click to pin it. The top left of the page shows the interface version and the data time.
-
-## 目录 / Layout
+Double-click `index.html` to use it offline; the data is in `data/library.js`. If your browser restricts `file://`, run `python pipeline/serve.py` and open http://localhost:8765 . The SGF files under `data/sgf/` also open in Sabaki, Lizzie and similar programs.
 
 | 路径 / Path | 说明 / What it is |
 |---|---|
-| `index.html` | 单文件查看器 / Single-file viewer |
-| `data/sgf/…` | 生成的 SGF，标准 SGF 格式，可用 Lizzie、KataGo GUI、Sabaki 打开（`PL`、`AN` 属性按本项目自己的约定使用） / Generated SGF files, standard SGF that opens in Lizzie, KataGo GUI and Sabaki (`PL` and `AN` are used in a project-specific way) |
-| `data/sources/…` | 视频清单与合并计划，`plan.json` 决定哪些视频合成一个 SGF / Video lists and merge plans; `plan.json` decides which videos are merged into one SGF |
-| `data/library.js` | 打包文件，由 `tools/build.ps1` 生成 / Bundle generated by `tools/build.ps1` |
-| `tools/` | `build.ps1` 打包数据，`fetch_playlists.ps1` 抓取播放列表，`sync_pipeline.ps1` 同步流水线脚本，`local_analyze.ps1` 在限定的矩形区域内运行 KataGo 搜索 / `build.ps1` bundles the data, `fetch_playlists.ps1` fetches the playlists, `sync_pipeline.ps1` syncs the pipeline scripts, `local_analyze.ps1` runs a KataGo search restricted to a rectangle |
-| `pipeline/` | 无人值守的流水线：下载、转写、识谱、变化树、KataGo、SGF / The unattended pipeline: download, transcription, board recognition, variation tree, KataGo, SGF |
-| `engine-config/` | KataGo 配置（不含程序和权重） / KataGo configuration (no binaries, no weights) |
-| `docs/usage.md` | 命名规则、SGF 约定、如何新增 UP 主 / Naming rules, SGF conventions, how to add a new uploader |
-| `LICENSE`, `LICENSE-DATA.txt`, `NOTICE.md` | 许可证文本和署名说明 / License texts and credit instructions |
-| `CHANGELOG.md`, `VERSION` | 版本记录与当前版本号 / Release notes and the current version number |
-
-## 流水线（`pipeline/`） / Pipeline (`pipeline/`)
-
-`orch2.py` 全自动运行：yt-dlp 下载，然后依次是 `tr.py`（faster-whisper）、`board.py`（OpenCV 识谱）、变化树、`analyze2.py`（KataGo 分析），最后合成 SGF。`regen.py` 用缓存重新生成 SGF，改完错字词典后使用，设置 `NOAN=1` 可以跳过分析。脚本里的路径是写死的 Windows 路径（`D:\tmp\work` 等），换机器需要修改。
-
-`orch2.py` runs everything unattended: yt-dlp download, then `tr.py` (faster-whisper), then `board.py` (OpenCV board recognition), then the variation tree, then `analyze2.py` (KataGo analysis), then the SGF. `regen.py` regenerates the SGF files from the cache; use it after editing the typo dictionary, and set `NOAN=1` to skip the analysis. The paths in the scripts are hard-coded Windows paths (`D:\tmp\work` and so on), so they need editing on another machine.
-
-要点摘要 `kp_*.json`（节点号对应要点）由大模型根据口述提炼。
-
-The key point summaries `kp_*.json` (node number to key point) are written by a large language model from the spoken explanation.
-
-### 关键正确性约定（踩过的坑，见 CHANGELOG） / Correctness rules (learned the hard way, see CHANGELOG)
-
-- KataGo 配置了 `reportAnalysisWinratesAs=BLACK`，所有分数都是黑方视角，排序前**必须换算成行棋方视角**。
-
-  KataGo runs with `reportAnalysisWinratesAs=BLACK`, so every score is from Black's perspective and **must be converted to the side to move's perspective** before sorting.
-
-- 只搜局部区域时，不展示全盘胜率，只展示比局部最优差几目。
-
-  When only a local area is searched, do not show the whole-board winrate. Show only how many points worse than the local best.
-
-- 行棋方由 SGF 的 `PL[]` 属性给出；变化预览里的棋子颜色从行棋方开始交替。
-
-  The side to move comes from the SGF `PL[]` property, and the stone colors of a variation preview alternate starting from the side to move.
-
-- 老师走的着法不一定在 KataGo 的前几选里，必须单独评估，并在棋盘上标出。
-
-  The teacher's move is not always among KataGo's top choices, so it has to be evaluated separately and marked on the board.
+| `index.html` | 查看器 / the viewer |
+| `data/sgf/` | 生成的 SGF / generated SGF files |
+| `data/sources/` | 视频清单与分组计划 / video lists and grouping plans |
+| `pipeline/` | 流水线脚本 / pipeline scripts |
+| `tools/` | 打包、录制 README 动图等工具 / bundling, README recording and other tools |
+| `docs/` | 架构、引擎设置、手机与托管等说明 / architecture, engine setup, phone and hosting notes |
 
 ## 内容来源与版权 / Content sources and copyright
 
-- 老师讲解文字来自 B 站 UP 主 **陈林涛** 公开视频语音的自动转写与整理。视频和讲解内容的版权归原作者所有，讲解文字不在本仓库任何许可证的覆盖范围内；本项目对这部分文字仅用于个人学习研究。**如原作者或权利人提出要求，将立即移除相关内容。**
+老师讲解来自 B 站 UP 主 **陈林涛** 公开视频的语音转写。视频和讲解的版权归原作者，讲解文字不在本仓库任何许可证的范围内，仅用于个人学习研究；**原作者或权利人提出要求时会立即移除**。README 里的动图隐藏了讲解文字。仓库不含视频、KataGo 程序和权重。
 
-  The teacher's commentary text is an automatic transcription and cleanup of the speech in the public videos of the Bilibili uploader **陈林涛** (Chen Lintao). The copyright of the videos and of the commentary belongs to the original author. The commentary text is not covered by any license of this repository, and the project uses that text for personal study and research only. **If the original author or rights holder asks, the content will be removed right away.**
+The teacher's words come from transcribing the public videos of the Bilibili uploader **陈林涛** (Chen Lintao). The copyright of the videos and the commentary stays with the author; the commentary text is outside every license of this repository and is used for personal study only. **It will be removed at once if the author or rights holder asks.** The animations in this README hide the commentary. No videos, KataGo program or weights are included.
 
-- 不包含视频文件、KataGo 程序和神经网络权重，请自行从官方渠道获取，例如 KataGo 官方发布页。
+## 许可证与署名 / License and credit
 
-  No video files, KataGo program or neural network weights are included. Please get them from the official sources, for example the KataGo releases page.
+代码采用 PolyForm Noncommercial 1.0.0，为本项目编写的数据和文档采用 CC BY-NC-SA 4.0：可以非商业使用、修改和分享，但必须署名。商业使用请另行联系。完整说明见 [NOTICE.md](NOTICE.md)。
 
-## 许可证 / License
+The code is under PolyForm Noncommercial 1.0.0 and the data and documents written for this project are under CC BY-NC-SA 4.0: noncommercial use, changes and sharing are allowed with credit. For commercial use, please ask. The full details are in [NOTICE.md](NOTICE.md).
 
-代码采用 PolyForm Noncommercial License 1.0.0 许可。为本项目编写的数据和文档采用 CC BY-NC-SA 4.0 许可。两者都允许非商业使用、修改和非商业再分发，但必须署名，署名写法见上面的“署名与引用”和 [NOTICE.md](NOTICE.md)。数据和文档的改编版本必须沿用同样的 CC BY-NC-SA 4.0 许可。
+```
+基于 Xtraordinaire9911 的 ai-weiqi-new-mind（https://github.com/Xtraordinaire9911/ai-weiqi-new-mind），代码采用 PolyForm Noncommercial 1.0.0 许可，数据与文档采用 CC BY-NC-SA 4.0 许可
+Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs)
+```
 
-The code is licensed under the PolyForm Noncommercial License 1.0.0. The data and documents written for this project are licensed under CC BY-NC-SA 4.0. Both allow noncommercial use, modification and noncommercial redistribution, but credit is mandatory. The wording is in "Credit and citation" above and in [NOTICE.md](NOTICE.md). Adapted versions of the data and documents must keep the same CC BY-NC-SA 4.0 license.
+## 版本 / Versions
 
-老师的讲解文字不在这两份许可的范围内：它不受任何一份许可覆盖，署名归原作者陈林涛，之后会迁移到私有仓库。商业使用需要另行取得书面许可，请通过 issue 或本仓库所有者的 GitHub 账号询问。v0.1 及更早的副本发布时没有附带许可证。
+`v0.x` 阶段只在一大批内容完成后升版本，记录见 [CHANGELOG.md](CHANGELOG.md)。全部视频处理完、经过使用者测试并稳定之后才发布 `v1.0`。
 
-The teacher's commentary text is excluded from both licenses: it is not covered by either one, its credit goes to the original author 陈林涛, and it will be moved to a private repository. Commercial use needs a separate written permission, so please ask through an issue or through the GitHub account of the repository owner. The v0.1 snapshot and earlier copies were published without a license.
-
-## 版本策略 / Version policy
-
-在 `v0.x` 阶段，只有一大批新视频处理完毕并入库之后才会升版本号，所以不会频繁发版。等陈林涛的全部视频都处理完、查看器和 SGF 也打磨好之后，再考虑 `v1.x`。
-
-While the project is on `v0.x`, the version is bumped only when a big batch of new videos has been processed and added, so releases are rare. `v1.x` is considered after all of 陈林涛's videos are finished and the viewer and the SGF files are polished.
+On `v0.x` the version goes up only after a large batch of content is done; see [CHANGELOG.md](CHANGELOG.md). `v1.0` comes after all videos are finished, tested by users and stable.
