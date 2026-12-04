@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### 新增 / Added
 
+- 私有数据方案:`tools/sync_private_data.ps1` 把生成的数据复制到私有数据仓库的本地克隆并提交,`tools/strip_commentary.py` 生成去掉老师讲解文字的副本,`docs/PRIVATE-DATA.md` 记录流程、待决事项和流水线切换说明。没有改动任何公开数据。
+
+  Private data plan: `tools/sync_private_data.ps1` copies the generated data into the local clone of the private data repository and commits there, `tools/strip_commentary.py` makes a copy without the teacher commentary text, and `docs/PRIVATE-DATA.md` records the flow, the open decisions and the pipeline cutover notes. No public data is changed.
+
 - `pipeline/run_queue.py`:下载、识谱、转写和 KataGo 分析各排各的队列,一个常驻引擎同时处理几个分组,视频先齐的分组先做。`pipeline/analyse_only.py` 只跑分析,不动 SGF。`pipeline/board_photo.py` 识别俯拍的实物木棋盘(手工摆子),需要单独运行,输出格式与 `board.py` 相同(只存 18 列)。
 
   `pipeline/run_queue.py` keeps separate queues for download, board reading, transcription and KataGo, with one engine that stays loaded and works on several groups at once, and whichever group has its videos first goes first. `pipeline/analyse_only.py` runs the analysis only and leaves the SGF files alone. `pipeline/board_photo.py` reads a photographed wooden board on which stones are placed by hand; it is run by hand and writes the same format as `board.py` (18 columns only).
