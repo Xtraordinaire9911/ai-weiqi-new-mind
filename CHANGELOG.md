@@ -12,6 +12,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
   Private data plan: `tools/sync_private_data.ps1` copies the generated data into the local clone of the private data repository and commits there, `tools/strip_commentary.py` makes a copy without the teacher commentary text, and `docs/PRIVATE-DATA.md` records the flow, the open decisions and the pipeline cutover notes. No public data is changed.
 
+- `pipeline/run_queue.py`:下载、识谱、转写和 KataGo 分析各排各的队列,一个常驻引擎同时处理几个分组,视频先齐的分组先做。`pipeline/analyse_only.py` 只跑分析,不动 SGF。`pipeline/board_photo.py` 识别俯拍的实物木棋盘(手工摆子),需要单独运行,输出格式与 `board.py` 相同(只存 18 列)。
+
+  `pipeline/run_queue.py` keeps separate queues for download, board reading, transcription and KataGo, with one engine that stays loaded and works on several groups at once, and whichever group has its videos first goes first. `pipeline/analyse_only.py` runs the analysis only and leaves the SGF files alone. `pipeline/board_photo.py` reads a photographed wooden board on which stones are placed by hand; it is run by hand and writes the same format as `board.py` (18 columns only).
+
+- `pipeline/fixdict.json` 新增 77 条语音转写错字规则(共 380 条)。
+
+  77 more transcription typo rules in `pipeline/fixdict.json` (380 in total).
+
 - 分支模型:`main` 放已发布的版本,`develop` 做集成,另有 `feature/<topic>`、`fix/<topic>`、`data/<batch>`、`release/<version>` 和 `hotfix/<topic>`。步骤和命令见 `docs/WORKFLOW.md`。
 
   Branching model: `main` for released versions, `develop` for integration, `feature/<topic>`, `fix/<topic>`, `data/<batch>`, `release/<version>` and `hotfix/<topic>`. Steps and commands are in `docs/WORKFLOW.md`.
@@ -36,17 +44,73 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
   The docs are bilingual, a Chinese paragraph followed by its English counterpart.
 
+- `pipeline/layout.py`:棋盘识别现在对每个视频单独量出网格的位置(19 条格线的偏移和格距,精确到亚像素),不再只认 1134x720 的那一组常量。套路研究(1152 到 1158 宽)和避雷(1028 到 1174 宽)两个系列的视频因此可以识别。烧录进视频的字幕盖住棋盘最下面一行时,字幕的笔画不会再被读成棋子(一颗棋子周围的一圈必须几乎全是棋子的颜色);最后一手的标记是圆圈时也不会漏读棋子。
+
+  `pipeline/layout.py`: board recognition now measures the position of the grid on every video (offset and pitch of the 19 grid lines, to a fraction of a pixel) instead of relying on the one set of constants for 1134x720. The videos of the series 套路研究 (1152 to 1158 px wide) and 避雷 (1028 to 1174 px wide) can be read this way. When a burned in subtitle covers the bottom line of the board, the strokes of the text are no longer read as stones (the band around a stone has to be almost completely stone coloured), and a last move marker shaped like a ring no longer hides the stone.
+
+- `python wq.py fix-setup-turns [--work DIR] [--dry-run | --apply]`：列出每个分组里记错行棋方的起手局面；加 `--apply` 才会用 KataGo 只重新分析这些节点，并把改正后的条目写回 `a2.json`（先备份，保留树指纹）。`wq.py check` 也会报告这种情况。
+
+  `python wq.py fix-setup-turns [--work DIR] [--dry-run | --apply]` lists, for every group, the set-up positions recorded for the wrong side; only with `--apply` does it ask KataGo again about just those nodes and write the corrected entries back into `a2.json` (backup first, tree fingerprint kept). `wq.py check` reports them too.
+
 ### 变更 / Changed
+
+- `pipeline/board.py` 不再因为视频尺寸不是 1134x720 而拒绝它。1134x720 且符合第一种版式的视频照旧使用原来的常量,`b.json` 逐字节不变;其他视频先量出网格再识别。棋盘找不到、不是木色或在画面之间移动的视频仍然会被拒绝并写明原因。
+
+  `pipeline/board.py` no longer rejects a video because its size is not 1134x720. Videos of 1134x720 that fit the first layout keep their old constants and their `b.json` stays byte for byte the same; all other videos get their grid measured first and are read afterwards. A video whose board is not found, not wood coloured or moves between frames is still rejected with a reason.
 
 - `.gitignore` 现在还涵盖视频、音频、网络权重和凭据文件。新增的 `.gitattributes` 让 SGF 文件和 `data/library.js` 保持 LF 换行。
 
   `.gitignore` now also covers video, audio, network weights and credential files. New `.gitattributes` keeps SGF files and `data/library.js` on LF line endings.
 
+- 查看器的视野改为完全由用户控制:去掉了「视角:自动」(它会在讲解提到征子、外势等词时自己切到全盘)。现在有「聚焦 / 扩大 / 全盘」三档,用棋盘下方的「－」「＋」逐档缩放,选择会记在浏览器里,换手、换棋谱集合都不变。聚焦范围仍按每个棋谱集合的棋子算一次。讲解提到的外围子如果在当前范围之外,提示条会写出来并带「显示全盘」按钮,由你决定要不要看。
+
+  The viewer's zoom is now controlled by the user only. The "视角:自动" mode is gone: it switched to the full board by itself when the commentary mentioned things like 征子 or 外势. There are three steps (聚焦 focus / 扩大 wider / 全盘 full board), changed with the "－" and "＋" buttons under the board, remembered in the browser and unchanged when you step or switch collection. The focus crop is still computed once per collection from its stones. If outer stones mentioned in the commentary are outside the current view, the hint line says so and offers a "显示全盘" button, so you decide whether to look.
+
+- 控制栏改成固定几何:每个按钮宽度固定,按钮位置不随手数、缩放、讲解或棋谱集合变化(「演示征子」不再隐藏,只是变灰),缩放按钮和步进按钮之间有空档和分隔线,说明条和手顺栏的空间是预留的,棋盘列在出现滚动条时也不会变窄。手机和平板上是 6 列 2 行的网格。
+
+  The control bar now has a fixed geometry. Every button has a fixed width and keeps its place whatever the move, zoom, commentary or collection is (the ladder demo button is dimmed instead of hidden), the zoom buttons are set apart from the step buttons by a gap and a rule, the caption strip and the path bar have reserved space, and the board column keeps its width when a scrollbar appears. On phones and tablets the bar is a grid of 6 columns and 2 rows.
+
+- 新增快进和快退:⏪ 后退 5 手,⏩ 前进 5 手(沿右侧列表选中的变化走,到终点为止),键盘用 PageUp、PageDown 或 Shift+左右方向键。「上一手」不再走到根节点之前的空棋盘上。
+
+  Added fast rewind and fast forward: ⏪ back 5 moves, ⏩ forward 5 moves (along the variation selected in the right-hand list, up to the end of the line), with PageUp, PageDown or Shift with the left and right arrows on the keyboard. The previous button no longer steps past the first node onto an empty board.
+
 ### 修复 / Fixed
+
+- 设置 `WEIQI_RETRY_REJECTED=1` 重试时，以前会删除旧的拒绝记录（`*.rej.json`）；现在只是忽略它，拒绝原因保留在磁盘上，再次被拒绝时由对应阶段覆盖。
+
+  A retry with `WEIQI_RETRY_REJECTED=1` used to delete the old rejection records (`*.rej.json`). It now only ignores them, so the reasons stay on disk, and a stage that rejects the video again overwrites them.
+
+- 云端批处理（`remote/`）落后于加固后的本机流水线：输出没有 `_meta`（树指纹、视角、完整标记），请求一次性全部写给引擎，也没有检查点。现在 `analyze_remote.py` 对每个分组直接调用 `pipeline/analyze2.py`，笔记本把它和 `treesync.py`、`wqutil.py` 一起写进工作目录，结果可以原样放进本机工作文件夹，不需要 `wq.py stamp`。新增 `remote/pack_inputs.py` 打包变化树（只含变化树，不含讲解文字），`setup_katago.py` 用发布页公布的 sha256 校验下载，笔记本核对权重文件的 sha256。测试在 `tests/test_remote_batch.py`。
+
+  The cloud batch (`remote/`) had fallen behind the hardened local pipeline: its output had no `_meta` (tree fingerprint, perspective, complete flag), it wrote all requests to the engine at once and had no checkpoint. `analyze_remote.py` now calls `pipeline/analyze2.py` for every group, the notebook writes it into the working directory together with `treesync.py` and `wqutil.py`, and the results can be dropped into the local work folder as they are, no `wq.py stamp` needed. New `remote/pack_inputs.py` packs the variation trees (trees only, no commentary), `setup_katago.py` checks its download against the sha256 published on the release page, and the notebook checks the sha256 of the weights file. The tests are in `tests/test_remote_batch.py`.
+
+  云端脚本还给没有着法的请求（摆子局面的节点）显式写入 `initialPlayer`：以前 KataGo 默认黑棋先走，老师接着走白棋的摆子局面按错误的一方分析了。规则与本机 `analyze2.py` 里的修复相同，测试在 `tests/test_remote_batch.py`。
+
+  The cloud script also states `initialPlayer` explicitly for requests without moves (nodes of a position set up from stones): KataGo used to assume Black to move, so a set-up position where the teacher continues with White was analysed for the wrong side. The rule is the same as the fix in the local `analyze2.py`; the tests are in `tests/test_remote_batch.py`.
 
 - `tools/build.ps1` 写出的占位 SGF 文件,文字里带有未转义的 `]`(就是 "C[]" 这几个字),所以不是合法的 SGF。现在改了文字,并且对分组名、来源名和视频标题做了转义。仓库里已有的 90 个占位文件没有动,等对应分组填充内容时会被替换,`tools/check_repo.py` 把它们汇总成一条警告。
 
   The placeholder SGF files written by `tools/build.ps1` contained an unescaped `]` in their text (the words "C[]"), so they were not valid SGF. The text is changed and group names, source names and video titles are now escaped. The 90 placeholders already in the repo are untouched, they get replaced when a group is filled in, and `tools/check_repo.py` reports them as one warning.
+
+- 起手局面（视频开头直接摆在棋盘上、没有着法的局面）的分析请求没有带 `initialPlayer`，KataGo 自己猜先手，几乎总是黑棋，所以老师接下来走白棋的起手局面是按黑棋分析的，候选点、排序和训练题都在错误的一方。现在 `analyze2.query` 在没有着法时发送 `side_to_move()` 算出的颜色，续跑时旧检查点里记错的条目会被丢弃，合并时发现记错的条目会给出警告。不带区域外棋子的对照分析如果与主分析的行棋方不同，就不再拿它们的最优点作比较。详见 `docs/PREMORTEM.md` 的事件 12。
+
+  The analysis request for a position set up from stones (no moves, as at the start of a video) carried no `initialPlayer`, so KataGo guessed who moves first, nearly always Black. A set-up position where the teacher plays White next was therefore analysed for Black, and its candidates, ranking and quiz questions were on the wrong side. `analyze2.query` now sends the colour from `side_to_move()` when there are no moves, a resumed run drops wrongly recorded entries from an old checkpoint, and the merge warns about them. The control run without the outside stones is no longer compared with the main run when the two are for different sides. See incident 12 in `docs/PREMORTEM.md`.
+
+- 候选列表里同一个点可能出现两次、目差还不一样。现在老师着法的强制评估顶替主搜索里访问数很少的那一条,每个点只写一条。
+
+  A candidate list could name the same point twice with two different losses. The forced evaluation of the teacher's move now replaces the few visit entry of the main search, one entry per point.
+
+- 老师的某个变化由另一方先走(一方脱先)时,以前仍按行棋方做强制评估,正负号是错的。现在 `analyze2.py` 不再评估这种着法,合并时丢弃旧分析文件里的这类条目并在注释里写明未评估;查看器的变化列表和分支提示框只在子节点颜色等于行棋方时显示目差。
+
+  A variation of the teacher that starts with the other colour (one side played elsewhere) was still force evaluated for the side to move, with the wrong sign. `analyze2.py` no longer searches such a move, the merge drops these entries from older analysis files and says in the comment that the move was not evaluated, and the variation list and the branch tooltip of the viewer show a loss only when the colour of the child is the side to move.
+
+- 引擎崩溃时打到标准输出的内容现在按噪声处理:能按 JSON 解析但不是对象的行(例如单独一个数字)和非 UTF-8 字节,不会再让分析出错或让整个队列卡住。
+
+  What a crashing engine prints on stdout is now treated as noise: a line that parses as JSON without being an object (a bare number, say) and bytes that are not UTF-8 no longer break the analysis or hang the queue.
+
+- 在本机(`localhost`、`127.0.0.1`)打开页面时,`data/library.js` 改为先从服务器取,取不到才用缓存,重新打包后第一次刷新就是新数据;其他域名行为不变。界面版本 4.9。
+
+  When the page is served from the local machine (`localhost`, `127.0.0.1`), `data/library.js` is now fetched from the server first, with the cache as fallback, so the first reload after a repack shows the new data. Other hosts behave as before. Interface version 4.9.
 
 ## [0.1] - 2026-11-01
 
