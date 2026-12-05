@@ -159,7 +159,7 @@
         const broke = (l.out === 'escape' && near(l.br)) || (l.out === 'counter' && near(end));
         const rl = l.path.filter(p => p[2] === l.pc);
         const shape = rl.length >= 3 && l.path.filter(p => p[2] === l.cc).length >= 3 && noRepeat(l) && stairs(rl);
-        const shown = broke && shape && l0.out === 'capture' && noRepeat(l0) && l0.path.length > l.path.length ? l : null; // without the stone the ladder must work (capture), else the stone decides nothing
+        const shown = broke && shape && (l0.out === 'capture' || (l0.out === 'counter' && l0.path.length > l.path.length + 2)) && noRepeat(l0) && l0.path.length > l.path.length ? l : null; // without the stone the ladder must work, or at least run clearly past the point where the stone saves the runner (a capture much later is a different fight)
         if (shown && shown.out === 'counter') { shown.out = 'escape'; shown.br = last; } // described as escaping at the new stone
         if (shown) { shown.key = keyOf(shown); shown.start = shown.path[0]; shown.by = last; shown.grp = grpKey(r.g); out.push(shown); }
       }
