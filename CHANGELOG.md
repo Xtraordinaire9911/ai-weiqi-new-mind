@@ -6,6 +6,32 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## 未发布 / [Unreleased]
 
+## [0.2] - 2026-12-05
+
+### 新增 / Added
+
+- 内容：陈林涛三个系列共 97 组全部生成，每组都与视频逐帧对照审查过（每个起手局面和每条变化的终点，两次独立审查加一次裁决），讲解转写全文校对，变化按名字列出（如“点三三”“芈氏飞刀:小尖”）。公开数据不含老师讲解文字，完整数据在私有仓库。
+
+  Content: all 97 groups of the three 陈林涛 series, each reviewed against its video (every start position and the end of every line, two independent reviews and an adjudication), transcripts corrected in full, variations listed by name (for example 点三三, 芈氏飞刀:小尖). The public data has no teacher commentary; the full data is in the private repository.
+
+- 对照视频审查工具 `tools/review/`，以及流水线读取审查结果的入口：`t_fix.json`（校对后的转写）和 `treefix_<组>.json`（dead、move、text_to、append、graft、label，按局面指纹定位）。
+
+  The review against the video in `tools/review/`, and the pipeline inputs for its results: `t_fix.json` (corrected transcripts) and `treefix_<group>.json` (dead, move, text_to, append, graft, label, found by position key).
+
+- README 改为真实查看器的动图和图示，由 `tools/capture_readme.py` 录制。
+
+  The README shows animations and diagrams of the real viewer, recorded by `tools/capture_readme.py`.
+
+### 修复 / Fixed
+
+- 只有一个起手局面的组，打开时是空棋盘、起手被列成“脱先/他处”，空棋盘还做了无意义的 AI 分析。现在起手局面写进根节点，空根节点不再分析，查看器把起手列为“◇ 起手局面”（界面 4.10）。
+
+  A group with one start position opened on an empty board with the start listed as "脱先/他处", and the empty board got a meaningless AI analysis. The start position now goes into the root, the empty root is no longer analysed, and the viewer lists starts as "◇ 起手局面" (interface 4.10).
+
+- 按标题关键词分组放错的视频：45、46 号（小目守角）和 48 号（三三定式）单独成组，6 个组改为与内容相符的名字。
+
+  Videos misplaced by title keywords: 45 and 46 (小目守角) and 48 (三三定式) have their own groups, and six groups are renamed to what they teach.
+
 ### 新增 / Added
 
 - 私有数据方案:`tools/sync_private_data.ps1` 把生成的数据复制到私有数据仓库的本地克隆并提交,`tools/strip_commentary.py` 生成去掉老师讲解文字的副本,`docs/PRIVATE-DATA.md` 记录流程、待决事项和流水线切换说明。没有改动任何公开数据。
