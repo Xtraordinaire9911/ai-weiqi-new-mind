@@ -149,11 +149,18 @@
       if (Math.abs(x - last[0]) <= 2 && Math.abs(y - last[1]) <= 2) continue; // near the move: atPosition covers it
       for (const f of (r.libs.length === 2 ? [0, 1] : [0])) {
         const l0 = run(wo, x, y, f); // without the stone first: the stone can only matter when the chase passes next to it
-        if (!l0 || runs(l0) < MIN_RUNS || !l0.path.some(p => Math.abs(p[0] - last[0]) <= 1 && Math.abs(p[1] - last[1]) <= 1)) continue;
+        if (!l0 || runs(l0) < 3 || !l0.path.some(p => Math.abs(p[0] - last[0]) <= 1 && Math.abs(p[1] - last[1]) <= 1)) continue;
         const l = run(bd, x, y, f);
-        if (!l || l.out === l0.out) continue;
-        // only a real 引征: without the stone the ladder works, with it the runner escapes; a long chase, so the far away stone really matters
-        const shown = l0.out === 'capture' && (real(l0) || edgeLadder(l0)) && runs(l0) >= 6 && l.out === 'escape' && !!l.br && noRepeat(l) ? l : null; // the move itself is played, so the ladder it breaks only has to be a real one (edge ladders included)
+        if (!l) continue;
+        // 引征: with the stone the runner gets out right next to it (it connects to it, or takes a chaser stone that the new stone put in
+        // atari), without it the same chase runs on past that point. The chase up to there must be a short staircase (three ataris and three
+        // runner steps, no point played twice). The ladder without the stone may itself fail much later: the move still decides this part.
+        const near = q => !!q && Math.abs(q[0] - last[0]) <= 2 && Math.abs(q[1] - last[1]) <= 2, end = l.path[l.path.length - 1];
+        const broke = (l.out === 'escape' && near(l.br)) || (l.out === 'counter' && near(end));
+        const rl = l.path.filter(p => p[2] === l.pc);
+        const shape = rl.length >= 3 && l.path.filter(p => p[2] === l.cc).length >= 3 && noRepeat(l) && stairs(rl);
+        const shown = broke && shape && l0.out === 'capture' && noRepeat(l0) && l0.path.length > l.path.length ? l : null; // without the stone the ladder must work (capture), else the stone decides nothing
+        if (shown && shown.out === 'counter') { shown.out = 'escape'; shown.br = last; } // described as escaping at the new stone
         if (shown) { shown.key = keyOf(shown); shown.start = shown.path[0]; shown.by = last; shown.grp = grpKey(r.g); out.push(shown); }
       }
     }

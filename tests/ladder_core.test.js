@@ -98,3 +98,11 @@ test('a ladder along the second line counts only when it is played or taught', (
   assert.equal(LD.zigzag(l), false);
   assert.equal(LD.edgeLadder(l), true);
 });
+
+test('a breaking move counts only when the ladder without it works and the runner gets out right next to it', () => {
+  const b = base(); const [x, y] = g('Q16'); b[x][y] = 2;
+  const l = LD.changedBy(b, g('Q16')).find(l => l.out === 'escape');
+  assert.ok(l && Math.max(Math.abs(l.br[0] - x), Math.abs(l.br[1] - y)) <= 2);
+  const far = base(); const [u, v] = g('K18'); far[u][v] = 2; // a white stone off the ladder's path breaks nothing
+  assert.equal(LD.changedBy(far, g('K18')).length, 0);
+});
