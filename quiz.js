@@ -216,8 +216,8 @@ body.qzh #cv,body:not(.qz) #qzt,body:not(.qz) #qzb,body:not(.qz) #qzp{display:no
 
   // click -> point in displayed coordinates (null outside the visible board)
   function rawPoint(e) {
-    const r = cv.getBoundingClientRect(), V = Vnow, span = Math.max(V.x1 - V.x0, V.y1 - V.y0), m = r.width / (span + 1.6);
-    const x = Math.round((e.clientX - r.left - .8 * m) / m) + V.x0, y = Math.round((e.clientY - r.top - .8 * m) / m) + V.y0;
+    const r = cv.getBoundingClientRect(), V = Vnow, span = Math.max(V.x1 - V.x0, V.y1 - V.y0), m = r.width / (span + PADT);
+    const x = Math.round((e.clientX - r.left - PADO * m) / m) + V.x0, y = Math.round((e.clientY - r.top - PADO * m) / m) + V.y0;
     return x < V.x0 || x > V.x1 || y < V.y0 || y > V.y1 || x < 0 || y < 0 || x >= 19 || y >= 19 ? null : [x, y];
   }
   function pick(e) { const p = rawPoint(e); return p && !rpOf(cur).b[p[0]][p[1]] ? p : null; } // occupied points are ignored

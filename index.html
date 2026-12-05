@@ -166,11 +166,20 @@ function drawBV(bv,V,X,Y,m,disc){
  vk.forEach(k=>{const x=X(k.q[0]),y=Y(k.q[1]);g.save();g.setLineDash([1.5,5]);g.lineCap='round';g.strokeStyle=c2;g.lineWidth=2.6;g.beginPath();g.arc(x,y,m*.42,0,7);g.stroke();g.restore()});
  vk.forEach(k=>pill(X(k.q[0])+m*.3,Y(k.q[1])-m*.42,lvLabel([i0,k.ci]),c2,Math.max(m*.36,14)))}
 let lastPulse=0;function pulse(t){if(t-lastPulse<32){raf=requestAnimationFrame(pulse);return}lastPulse=t;drawBoard()} // halo pulse throttled to ~30fps; not scheduled during hover preview or when the page is hidden (see the end of drawBoard)
+// Board geometry in cell units: the first line sits PADO cells from the left/top edge of the canvas and the canvas is span+PADT cells wide. The left/top margin is wide
+// enough for the coordinate labels to stay clear of the stones on the first visible line (a stone reaches .47 cell from its line). Hit testing (here, quiz.js, mobile.js) uses the same two numbers.
+const PADO=1.1,PADT=1.9;
+// Coordinate labels (letters on top, numbers on the left): dark bold text with a thin light outline, readable on the wood and over line ends. The font is at least 10 CSS px
+// (sc = canvas pixels per CSS pixel) so it stays readable on a phone, and at most .46 cell so two digits still fit between the canvas edge and the first stone column.
+function coordLabels(g,V,m,X,Y,sc){const f=Math.min(m*.46,Math.max(m*.4,10*sc)),a=(PADO-.47)*m*.52;
+ g.save();g.font=`bold ${f}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=Math.max(2,f*.22);g.strokeStyle='rgba(255,255,255,.7)';g.fillStyle='#3a2a10';
+ const put=(t,x,y)=>{g.strokeText(t,x,y);g.fillText(t,x,y)};
+ for(let c=V.x0;c<=V.x1;c++)put(L[c],X(c),a);for(let r=V.y0;r<=V.y1;r++)put(String(N-r),a,Y(r));g.restore()}
 function drawBoard(){cancelAnimationFrame(raf);raf=0;const rp=rpOf(cur),{b,num,last,k}=rp,co=(cur.p.C||[''])[0],cx=rp.cx||(rp.cx=ctxInfo(b,co)),
  V=NC.zoomRect(viewMode,view);Vnow=V; // the visible region depends on the user's zoom only, never on the node or its commentary
  // Context marks (dashed regions, halos, dimmed corner stones) are drawn only for outer stones that lie inside the current view; the ones outside it are named in the hint line instead (see below)
  const vis=cx.emph?cx.stones.filter(q=>inVw(q,V)):[],emph=vis.length>0;
- const S=cv.width,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=S/(span+1.6),ox=m*.8,oy=m*.8;
+ const S=cv.width,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=S/(span+PADT),ox=m*PADO,oy=m*PADO;
  const X=c=>ox+(c-V.x0)*m,Y=r=>oy+(r-V.y0)*m;
  g.fillStyle='#e3b866';g.fillRect(0,0,S,S);g.strokeStyle='#333';
  if(emph)cx.regions.map(r=>NC.clipRect(r,V)).filter(Boolean).forEach(([a,c,d,e])=>{g.fillStyle='rgba(255,140,0,.18)';g.fillRect(X(a)-m/2,Y(c)-m/2,(d-a+1)*m,(e-c+1)*m);g.save();g.setLineDash([8,6]);g.strokeStyle='rgba(230,110,0,.8)';g.lineWidth=2;g.strokeRect(X(a)-m/2,Y(c)-m/2,(d-a+1)*m,(e-c+1)*m);g.restore()});
@@ -178,8 +187,7 @@ function drawBoard(){cancelAnimationFrame(raf);raf=0;const rp=rpOf(cur),{b,num,l
  for(let c=V.x0;c<=V.x1;c++){g.lineWidth=(c===0||c===18)?2.5:1;g.beginPath();g.moveTo(X(c),Y(V.y0)-(V.y0>0?m*.5:0));g.lineTo(X(c),Y(V.y1)+(V.y1<18?m*.5:0));g.stroke()}
  for(let r=V.y0;r<=V.y1;r++){g.lineWidth=(r===0||r===18)?2.5:1;g.beginPath();g.moveTo(X(V.x0)-(V.x0>0?m*.5:0),Y(r));g.lineTo(X(V.x1)+(V.x1<18?m*.5:0),Y(r));g.stroke()}
  g.fillStyle='#333';for(const a of[3,9,15])for(const c of[3,9,15])if(a>=V.x0&&a<=V.x1&&c>=V.y0&&c<=V.y1){g.beginPath();g.arc(X(a),Y(c),3.5,0,7);g.fill()}
- g.font=`${m*.32}px sans-serif`;g.fillStyle='#5a4';g.textAlign='center';g.textBaseline='middle'; // 坐标
- for(let c=V.x0;c<=V.x1;c++)g.fillText(L[c],X(c),m*.3);for(let r=V.y0;r<=V.y1;r++)g.fillText(N-r,m*.3,Y(r));
+ coordLabels(g,V,m,X,Y,S/(cv.clientWidth||S)); // coordinates
  const disc=(x,y,col_,a=1)=>{g.globalAlpha=a;g.beginPath();g.arc(X(x),Y(y),m*.47,0,7);g.fillStyle=col_==1?'#111':'#f4f4f4';g.fill();g.strokeStyle='#222';g.lineWidth=1;g.stroke();g.globalAlpha=1};
  if(hoverB&&hoverB.up!==cur){setHover(null);tip.style.display='none'}const bv=hoverB?bPlanC(hoverB):null,gl=bv?[]:hoverG.length?hoverG:ghost,nc=nextCol(cur);
  // AI line preview (hover on an AI candidate, or that line pinned by a click): like the teacher-branch preview, show ONLY that line: real stones + the numbered PV stones that are still standing after the PV
@@ -235,7 +243,7 @@ function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];tipFor=null;ladderMsg='';dr
 // ---- 交互 ----
 $('cm').onclick=e=>{const t=e.target;if(t.dataset.t!==undefined){open(`https://www.bilibili.com/video/${col.vb[+t.dataset.v]||col.vb[0]}?t=${t.dataset.t}`)}
  else if(t.dataset.pv){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('hot'));t.classList.add('hot');const ps=t.dataset.pv.split(' ').map(fromGtp).filter(Boolean);hot=[];ghost=[];ladderMsg='';if(ps.length>1)ghost=ps;else hot=ps;drawBoard()}};
-function bp(e){const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+1.6);return[Math.round((e.clientX-r.left-.8*m)/m)+V.x0,Math.round((e.clientY-r.top-.8*m)/m)+V.y0]}
+function bp(e){const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+PADT);return[Math.round((e.clientX-r.left-PADO*m)/m)+V.x0,Math.round((e.clientY-r.top-PADO*m)/m)+V.y0]}
 const tip=document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;display:none;background:rgba(14,14,14,.6);color:#fff;text-shadow:0 1px 2px #000,0 0 4px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.35);padding:6px 9px;border-radius:6px;font:12px/1.5 sans-serif;pointer-events:none;z-index:9;max-width:260px'}));
 // Tooltip look (shared by the branch tooltip and the AI-candidate tooltip): translucent dark panel (alpha .6) so the stones/circles under it stay recognisable, white text + dark text-shadow
 // keeps contrast >= WCAG AA (4.5:1) even over a white stone or the white/light page background (measured white-text contrast without the shadow: 5.07:1 on pure #fff, 5.41:1 on a white stone,
@@ -245,7 +253,7 @@ let tipFor=null,tipW=0,tipH=0,tipAv=[],tipSide=-1,tipKey=null; // the tooltip co
 // Smart placement: even though the tip is translucent it should not sit on what the hover is showing. Six candidate spots around the cursor are scored by overlap area (screen px^2)
 // with "important" boxes (preview/ghost stones and next-level pills: weight 1; every other stone on the board: weight .3). Least overlap wins (earlier candidate on ties); the previous
 // choice is kept unless another one is clearly better (hysteresis), so the tip does not jump while the mouse jitters on the same circle. Clamped to the window.
-const cvm=()=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+1.6);return{V,m,cx:c=>r.left+(.8+c-V.x0)*m,cy:c=>r.top+(.8+c-V.y0)*m}};
+const cvm=()=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+PADT);return{V,m,cx:c=>r.left+(PADO+c-V.x0)*m,cy:c=>r.top+(PADO+c-V.y0)*m}};
 function boxStones(b,k,A,skip){for(let x=k.V.x0;x<=k.V.x1;x++)for(let y=k.V.y0;y<=k.V.y1;y++)if(b[x][y]&&!(skip&&skip.has(x+','+y)))A.push([k.cx(x)-k.m/2,k.cy(y)-k.m/2,k.cx(x)+k.m/2,k.cy(y)+k.m/2,.3])}
 function avoidB(s){const k=cvm(),A=[];s.mv.forEach(m=>{if(s.st(m)&&inVw(m.q,k.V))A.push([k.cx(m.q[0])-k.m/2,k.cy(m.q[1])-k.m/2,k.cx(m.q[0])+k.m/2,k.cy(m.q[1])+k.m/2,1])});
  s.kids.forEach(q=>{if(inVw(q.q,k.V)&&!s.b[q.q[0]][q.q[1]]){const x=k.cx(q.q[0]),y=k.cy(q.q[1]);A.push([x-k.m*.5,y-k.m*.95,x+k.m*1.3,y+k.m*.5,1])}});boxStones(s.b,k,A,s.own);return A}
@@ -286,14 +294,14 @@ cv.onmousemove=e=>{if(hoverBranch(e))return;const[x,y]=bp(e),c0=candPts.find(c=>
   tip.style.display='block';placeTip(e,tipAv,nh.join())}else{tip.style.display='none';if(hoverG.length){hoverG=[];drawBoard()}}};
 cv.onmouseleave=cv.onmouseout=clearHover;addEventListener('blur',clearHover); // window blur / hidden tab also clear the hover synchronously; the pulse animation resumes when the page becomes visible again
 document.addEventListener('visibilitychange',()=>{clearHover();if(!document.hidden)drawBoard()});
-cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+1.6),x=Math.round((e.clientX-r.left-.8*m)/m)+V.x0,y=Math.round((e.clientY-r.top-.8*m)/m)+V.y0;
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+PADT),x=Math.round((e.clientX-r.left-PADO*m)/m)+V.x0,y=Math.round((e.clientY-r.top-PADO*m)/m)+V.y0;
  const c=cur.c.find(c=>{const q=pt((c.p.B||c.p.W||[''])[0]);return q&&q[0]==x&&q[1]==y});if(c){go(c);return}
  const cd=candPts.find(c=>c.q[0]==x&&c.q[1]==y);if(cd){const pg=cd.pv.map(fromGtp).filter(Boolean);if(ghost.length&&ghost===pinAI&&ghost.join()===pg.join()){ghost=[];pinAI=null}else{ghost=pg;pinAI=ghost}hot=[];drawBoard();return} // pinAI marks the pinned line as an AI line (shown alone, like the hover); clicking the same candidate again unpins it
  if(ghost.length&&ghost===pinAI){ghost=[];pinAI=null;drawBoard()} // a pinned AI line hides all dots, so a click anywhere else on the board must be able to release it
  const key=gtp([x,y]);document.querySelectorAll('.chip').forEach(c=>{const h=c.dataset.pv.split(' ').includes(key);c.classList.toggle('hot',h);if(h)c.scrollIntoView({block:'nearest'})});window.RC&&RC.click(x,y)}; // compute switch: trial move on an empty point
 // ---- Credit properties for "copy SGF" ----
 // The licenses make credit a condition of reuse, so a copied game record carries it too. AP, CP and SO are added to the root node, but only the ones the file does not have yet. The stored SGF text is never changed, only the copy.
-const VIEWER_VER='4.10',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
+const VIEWER_VER='4.11',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
 const CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.';
 const sgfEsc=v=>v.replace(/[\]\\]/g,'\\$&'); // inside a property value, ] and \ must be escaped
 function withCredit(sgf){

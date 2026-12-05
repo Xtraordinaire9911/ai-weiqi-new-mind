@@ -20,7 +20,7 @@ HIDE = '.card:not(.ai):not(.kp){display:none!important}'   # teacher text cards;
 # page helpers: client coordinates of a board point, and opening a group by name
 JS = r"""
 window.__pt = (c, r) => { const rc = cv.getBoundingClientRect(), V = Vnow, span = Math.max(V.x1 - V.x0, V.y1 - V.y0),
-  m = cv.width / (span + 1.6), k = rc.width / cv.width; return [rc.left + (m * .8 + (c - V.x0) * m) * k, rc.top + (m * .8 + (r - V.y0) * m) * k]; };
+  m = cv.width / (span + PADT), k = rc.width / cv.width; return [rc.left + (m * PADO + (c - V.x0) * m) * k, rc.top + (m * PADO + (r - V.y0) * m) * k]; };
 window.__open = n => { const c = LIB.find(c => c.name === n); if (!c) throw new Error('no group ' + n + ' of ' + LIB.length); open_(c); };
 true;
 """
