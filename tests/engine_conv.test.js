@@ -79,6 +79,6 @@ test('mkAN: best = 0.0, the others are points worse than the best; unreliable ca
   const cand = [{ m: 'Q3', v: 100, s: 2.0, wr: 0.55, p: 0.3, pv: ['Q3', 'D17'] }, { m: 'D3', v: 50, s: 1.5, wr: 0.5, p: 0.2, pv: ['D3'] },
     { m: 'R4', v: 3, s: 9.0, wr: 0.9, p: 0.01, pv: ['R4'] }, { m: 'C3', v: 100, s: -1, wr: 0.3, p: -1, pv: ['C3'], f: 1 }];
   const an = RC.mkAN(cand, 100);
-  assert.equal(an, 'pq:0.0:0.30:55:100:Q3 D17;dq:-0.5:0.20:50:50:D3;cq:-3.0:-1.00:30:100:C3');
+  assert.equal(an, 'pq:0.0:0.60:55:100:Q3 D17;dq:-0.5:0.40:50:50:D3;cq:-3.0:-1.00:30:100:C3');
   assert.ok(!an.includes('qp:'), 'the 3-visit candidate (R4 = qp) does not decide the best');
 });

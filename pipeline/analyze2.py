@@ -95,7 +95,8 @@ def convert(d, report_as):
     mi = sorted(d['moveInfos'], key=lambda m: m['order'])
     return {'turn': t, 'score': round(sg * r['scoreLead'], 1), 'wr': round(stm_winrate(r['winrate'], t, report_as), 3),
             'cand': [{'m': m['move'], 'v': m['visits'], 's': round(sg * m['scoreLead'], 1),
-                      'wr': round(stm_winrate(m['winrate'], t, report_as), 3), 'p': round(m['prior'], 3), 'pv': m['pv'][:8]}
+                      # priors keep 6 decimals: local moves on a board with open corners are often below 0.001 and rounded to 0
+                      'wr': round(stm_winrate(m['winrate'], t, report_as), 3), 'p': round(m['prior'], 6), 'pv': m['pv'][:8]}
                      for m in mi[:14]]}
 
 

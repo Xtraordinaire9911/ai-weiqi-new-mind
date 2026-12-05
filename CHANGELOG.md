@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### 修复 / Fixed
 
+- 分析节点上老师的下一手有 548 个（共 6211 个）不显示目差：强制评估其实做过，但写 SGF 时候选列表按目数只保留前 10 个，排得靠后的老师着法被截掉了。现在老师的着法总是保留。候选的先验原来是全盘策略的份额，四个空角还在时局部着法几乎都是 0%，现在显示为局部候选之间的份额（局部先验）。
+
+  548 of the 6211 teacher moves at analysed nodes showed no score: the forced evaluation had been done, but the SGF writer kept only the 10 best candidates by score and cut the teacher moves ranked lower. Teacher moves now always stay. The prior shown for a candidate was its share of the whole board policy, which is about 0% for every local move while corners are still empty; it is now the share among the local candidates (局部先验).
+
 - 棋盘上的列字母和行数字又小又淡（浅绿色、小字号），在木色棋盘上几乎看不清，手机上更小。现在改为深褐色粗体，字号约为一格的 0.4 倍（手机上不小于 10 像素），外加一圈浅色描边；棋盘左侧和上侧的边距加宽了 0.3 格，两位数的行号不会再压到第一条线上的棋子（界面 4.11）。
 
   The column letters and row numbers on the board were small and pale green, nearly unreadable on the wooden board and even smaller on a phone. They are now dark brown bold text about 0.4 cell high (at least 10 px on a phone) with a thin light outline, and the left and top margins are 0.3 cell wider so two digit row numbers no longer run into stones on the first visible line (interface 4.11).

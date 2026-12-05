@@ -220,9 +220,14 @@ def merge(N,A,vids,name,summ='',KP={},textmove=None):
         forced={m['m'] for m in c0 if m.get('f')};c0=[m for m in c0 if m.get('f') or m['m'] not in forced]   # one entry per point: the forced search of the teacher's move replaces the few-visit one, else board and list showed different losses
         srch=[m for m in c0 if not m.get('f')];tv=max([m['v'] for m in srch] or [1])
         c=[m for m in c0 if m.get('f') or m['v']>=max(5,.08*tv)] or c0[:1]
+        # Raw priors are shares of the whole board policy: with open corners elsewhere every local move had about 0 and the viewer showed 先验 0%. Store the share among the local candidates instead.
+        ps=sum(m['p'] for m in c if not m.get('f') and m['p']>0);c=[dict(m,p=m['p']/ps) if ps>0 and m['p']>=0 else m for m in c]
         best=max(c,key=lambda m:m['s']);c=sorted(c,key=lambda m:-m['s']);ls=[]
+        # The list used to be cut at the first 10 (6 in the text) by score, which dropped teacher moves ranked lower (548 of 6211 unscored). Teacher moves of the side to move always stay, forced or searched.
+        tm={gtp(N[x]['mv'][0]) for x in live(k) if N[x]['mv'] and N[x]['mv'][1]==a['turn']}
+        top=lambda n:c[:n]+[m for m in c[n:] if m.get('f') or m['m'] in tm]
         def cs(m):return "⟨%s⟩%s"%(m['m'],"最优" if m is best else "%+.1f目"%(m['s']-best['s']))+("(老师走的)" if m.get('f') else "")
-        ls.append("【AI局部评估】%s先。只在本定式涉及的区域内搜索,不看全盘胜率;数字=比局部最优差几目(0最优,越负越差)。局部最优⟨%s⟩;候选: "%(CN[a['turn']],best['m'])+' '.join(cs(m)+("/先验%d%%"%round(m['p']*100) if m['p']>=0 else "") for m in c[:6]))
+        ls.append("【AI局部评估】%s先。只在本定式涉及的区域内搜索,不看全盘胜率;数字=比局部最优差几目(0最优,越负越差)。局部最优⟨%s⟩;候选: "%(CN[a['turn']],best['m'])+' '.join(cs(m)+("/先验%d%%"%round(m['p']*100) if m['p']>=0 else "") for m in top(6)))
         ls.append('最优变化 ⟨'+' '.join(best['pv'])+'⟩')
         for ch in live(k):
             if N[ch]['mv'] is None:continue
@@ -233,7 +238,7 @@ def merge(N,A,vids,name,summ='',KP={},textmove=None):
         if b and 'cand' in b and b['cand'] and b.get('turn')==a['turn']:   # the control run drops moves outside the region, so it can be for the other side; its best move is then not comparable
             bc=[m for m in b['cand'] if m['v']>=max(5,.08*max(x['v'] for x in b['cand']))] or b['cand'][:1];nb=max(bc,key=lambda m:m['s'])
             ls.append("【周边子力影响】去掉区域外的子力后,局部最优为⟨%s⟩;带着外围子力时为⟨%s⟩"%(nb['m'],best['m'])+(" → 结论一致,外围影响小" if nb['m']==best['m'] else " → 外围子力改变了选择,需结合周边配置判断"))
-        return chr(10).join(ls),';'.join("%s:%.1f:%.2f:%d:%d:%s"%(sg_(m['m']),m['s']-best['s'],m['p'],round(m['wr']*100),m['v'],' '.join(m['pv'])) for m in c[:10])
+        return chr(10).join(ls),';'.join("%s:%.1f:%.2f:%d:%d:%s"%(sg_(m['m']),m['s']-best['s'],m['p'],round(m['wr']*100),m['v'],' '.join(m['pv'])) for m in top(10))
     def body(k):
         """Properties of node k without the leading ';' and without children: (move or setup + PL, text, AI text, AN)."""
         n=N[k];s=''

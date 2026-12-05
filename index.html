@@ -272,7 +272,7 @@ function tipB(e,i,s){
  if(tipFor!==hoverB){const f=s.mv[0],V=Vnow,cd=sameSide(f.col,cur)?candPts.find(c=>c.q[0]==f.q[0]&&c.q[1]==f.q[1]):null, // same rule as the variation list: the candidate on this point belongs to the side to move
   out=s.mv.filter(m=>m.q&&!inVw(m.q,V)).length,ps=s.mv.filter(m=>!m.q).length,kv=s.kids.filter(k=>inVw(k.q,V)&&!s.b[k.q[0]][k.q[1]]);
   let h=`${chip(0)}<b>分支 ${lvLabel([i])}</b> · 老师走的着法 <b>${gtp(f.q)}</b> ${f.col==1?'●':'○'}`;
-  if(cd)h+=`<br>AI(只搜局部): ${cd.loss>-0.05?'局部最优':'比局部最优差 '+(-cd.loss).toFixed(1)+' 目'}${cd.p<0?'(老师走的着法,已单独评估)':' · 先验 '+Math.round(cd.p*100)+'%'} · 搜索${cd.vis}次`;
+  if(cd)h+=`<br>AI(只搜局部): ${cd.loss>-0.05?'局部最优':'比局部最优差 '+(-cd.loss).toFixed(1)+' 目'}${cd.p<0?'(老师走的着法,已单独评估)':' · 局部先验 '+Math.round(cd.p*100)+'%'} · 搜索${cd.vis}次`;
   h+=`<br>后续: ${s.mv.length}手(含此手), `+(s.end==='fork'?`下一分叉: 有${s.nKids}个分支`:s.end==='leaf'?'之后没有后续(终点)':s.end==='setup'?'之后是新的摆放,不再预览':'链过长,已截断');
   if(out||ps)h+=`<br>含${out?'区域外着法'+out+'手':''}${out&&ps?'、':''}${ps?'虚着'+ps+'手':''}(未画出,仍计入手数)`;
   if(s.lost||s.gone)h+=`<br>链内提子: 提掉原有${s.lost}子`+(s.gone?`,预览子被提${s.gone}子(不显示)`:'');
@@ -290,7 +290,7 @@ function hoverBranch(e){const[x,y]=bp(e),h=hitP.find(h=>h.q[0]==x&&h.q[1]==y); /
 cv.onmousemove=e=>{if(hoverBranch(e))return;const[x,y]=bp(e),c0=candPts.find(c=>c.q[0]==x&&c.q[1]==y),
  c=c0&&!(pvNow&&pvNow.b[x][y]&&pvNow.own.has(x+','+y)&&!(pvNow.first[0]==x&&pvNow.first[1]==y))?c0:null; // AI hover = hit only while the mouse is on a candidate dot; if a PV stone of the shown line stands on that point (display priority) the dot is hidden/covered -> no hit (the first stone of the shown line itself still counts)
  if(c){const nh=c.pv.map(fromGtp).filter(Boolean),ak=gtp(c.q)+'|'+c.loss+'|'+nh.join();if(hoverG.join()!=nh.join()){hoverG=nh;drawBoard()}
-  if(tipFor!==ak){tip.style.left='0px';tip.style.top='0px';tip.innerHTML=`<b>${gtp(c.q)}</b> ${c.loss>-0.05?'局部最优':'比最优差 '+(-c.loss).toFixed(1)+' 目'}<br>(只搜局部,不显示全盘胜率)<br>${c.p<0?'老师走的着法,已单独评估':'AI先验 '+Math.round(c.p*100)+'%'} · 搜索${c.vis}次<br>变化: ${c.pv.join(' ')}${pvNow&&(pvNow.lost||pvNow.gone)?`<br>变化内提子: 提掉原有${pvNow.lost}子`+(pvNow.gone?`,变化中被提${pvNow.gone}子(不显示)`:''):''}`;tip.style.display='block';tipW=tip.offsetWidth;tipH=tip.offsetHeight;tipAv=avoidG();tipFor=ak} // rebuild/measure the tooltip only when the hovered candidate changes
+  if(tipFor!==ak){tip.style.left='0px';tip.style.top='0px';tip.innerHTML=`<b>${gtp(c.q)}</b> ${c.loss>-0.05?'局部最优':'比最优差 '+(-c.loss).toFixed(1)+' 目'}<br>(只搜局部,不显示全盘胜率)<br>${c.p<0?'老师走的着法,已单独评估':'AI局部先验 '+Math.round(c.p*100)+'%'} · 搜索${c.vis}次<br>变化: ${c.pv.join(' ')}${pvNow&&(pvNow.lost||pvNow.gone)?`<br>变化内提子: 提掉原有${pvNow.lost}子`+(pvNow.gone?`,变化中被提${pvNow.gone}子(不显示)`:''):''}`;tip.style.display='block';tipW=tip.offsetWidth;tipH=tip.offsetHeight;tipAv=avoidG();tipFor=ak} // rebuild/measure the tooltip only when the hovered candidate changes
   tip.style.display='block';placeTip(e,tipAv,nh.join())}else{tip.style.display='none';if(hoverG.length){hoverG=[];drawBoard()}}};
 cv.onmouseleave=cv.onmouseout=clearHover;addEventListener('blur',clearHover); // window blur / hidden tab also clear the hover synchronously; the pulse animation resumes when the page becomes visible again
 document.addEventListener('visibilitychange',()=>{clearHover();if(!document.hidden)drawBoard()});
@@ -301,7 +301,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0
  const key=gtp([x,y]);document.querySelectorAll('.chip').forEach(c=>{const h=c.dataset.pv.split(' ').includes(key);c.classList.toggle('hot',h);if(h)c.scrollIntoView({block:'nearest'})});window.RC&&RC.click(x,y)}; // compute switch: trial move on an empty point
 // ---- Credit properties for "copy SGF" ----
 // The licenses make credit a condition of reuse, so a copied game record carries it too. AP, CP and SO are added to the root node, but only the ones the file does not have yet. The stored SGF text is never changed, only the copy.
-const VIEWER_VER='4.12',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
+const VIEWER_VER='4.13',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
 const CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to the teacher named in PC and is not covered by these licenses.'; // a file without CP (all generated ones have it, naming their teacher)
 const sgfEsc=v=>v.replace(/[\]\\]/g,'\\$&'); // inside a property value, ] and \ must be escaped
 function withCredit(sgf){
@@ -392,8 +392,8 @@ window.RC=(()=>{
   const fr=[];let k=0;await Promise.all([0,1,2].map(async()=>{while(k<need.length){const[c,m]=need[k++];fr.push([m,conv(await call('/analyze',query(c,100,'f'),90000,sig))])}}));  // at most 3 concurrent requests, so the bridge is not overwhelmed
   fr.forEach(([m,f])=>cand.push({m,v:100,s:-f.score,wr:1-f.wr,p:-1,pv:[m].concat(f.cand[0].pv.slice(0,7)),f:1}))}
  // the candidate string the board draws: best = max side-to-move score among the reliable candidates (visits >= max(5, 8% of max)) and the forced-evaluated moves; the rest show "points worse than best"
- function mkAN(cand,tv){const rel=cand.filter(x=>x.f||x.v>=Math.max(5,.08*tv)),best=Math.max(...rel.map(x=>x.s));
-  return rel.map(x=>{const q=fromGtp(x.m);return q?String.fromCharCode(97+q[0],97+q[1])+':'+(x.s-best).toFixed(1)+':'+x.p.toFixed(2)+':'+Math.round(x.wr*100)+':'+x.v+':'+x.pv.join(' '):''}).filter(Boolean).join(';')}
+ function mkAN(cand,tv){const rel=cand.filter(x=>x.f||x.v>=Math.max(5,.08*tv)),best=Math.max(...rel.map(x=>x.s)),ps=rel.reduce((t,x)=>t+(!x.f&&x.p>0?x.p:0),0); // priors as share among the local candidates, as orch2.merge writes them (whole board priors were all about 0)
+  return rel.map(x=>{const q=fromGtp(x.m);return q?String.fromCharCode(97+q[0],97+q[1])+':'+(x.s-best).toFixed(1)+':'+(ps>0&&x.p>=0?x.p/ps:x.p).toFixed(2)+':'+Math.round(x.wr*100)+':'+x.v+':'+x.pv.join(' '):''}).filter(Boolean).join(';')}
  async function analyze(n,force){if(!on()||!st.ok||!n||(!force&&(live(n)||n.busy)))return;err='';
   if(ctl)ctl.abort();const my=ctl=new AbortController();n.busy=1;nbusy++;paint();const t0=performance.now();
   try{const d=await call('/analyze',query(n,220,'a'),90000,my.signal),P=conv(d),cand=P.cand.slice(),tv=Math.max(...cand.map(x=>x.v));
