@@ -9,7 +9,7 @@ again on every frame, because a hand placed board (or a camera) drifts by many p
 
 Output is the format of board.py: [[t_seconds, "<342 chars of . B W>" or null], ...] at 6 fps, index = row*18+col,
 row 0 = the top line of the picture, col 0 = the left line. The format has 18 columns, so the right hand line (T)
-cannot be stored. All 19 are read here and a stone seen on T is reported loudly.
+is appended after them (index 342 + row), as board.py does.
 
 A sample is null when a hand is over the board (a skin coloured patch on it, or any change on the wooden margin,
 which an arm has to cross), or when the reading did not stay the same for STABLE consecutive samples. One exception: a position seen without a hand on STABLE-1
@@ -38,11 +38,17 @@ RIM = 0.57                 # beyond this distance from the outer lines no stone 
 DISK = 0.30                # radius (grid steps) of the disk that decides a point
 STONE_MIN = 0.62           # share of the disk with stone colour
 DOUBT_MIN = 0.40           # between DOUBT_MIN and STONE_MIN the point is unclear and the frame is skipped
-BLACK_LUM = 60             # wood is about 150, black stones about 0
+BLACK_LUM = int(os.environ.get('WEIQI_PHOTO_BLACK_LUM', '60'))   # wood ~150, black ~0; glossy filmed stones need ~90
 WHITE_LUM, WHITE_SAT = 170, 45
 CHANGE = 70                # sum of |RGB - background| above this = not the bare margin
 SKIN_HUE = 38              # skin: (G-B) below this percent of (R-B). Bare wood is 47..59, hands about 20..35
 STABLE = 3                 # identical readings in a row needed (0.5 s)
+MARGIN = os.environ.get('WEIQI_PHOTO_MARGIN', '1') != '0'   # 0: skip the margin test (a margin band that reaches the table flickers with the camera drift); skin and STABLE still guard
+PARTIAL = os.environ.get('WEIQI_PHOTO_PARTIAL', '1') != '0'   # read the board around a hand that covers part of it
+PARTIAL_MAX = 0.35         # ... unless it covers more than this share of the points
+SLEEVE = int(os.environ.get('WEIQI_PHOTO_SLEEVE', '0'))   # >0: pixels this much bluer than red count as an arm (light blue sleeve)
+SUBTITLES = os.environ.get('WEIQI_PHOTO_SUBTITLES', '0') != '0'   # 1: burned-in yellow subtitles cross the board
+EDGE_DOUBT = os.environ.get('WEIQI_PHOTO_EDGE_DOUBT', '1') != '0'   # 0: an unclear point on the outer lines reads empty
 MAX_RMS_PX = 1.5           # grid fit
 MIN_LINE_SHARE = 0.60      # share of the line samples that must agree with the fitted grid
 
@@ -280,10 +286,13 @@ class Reader:
 
     @staticmethod
     def skin(v):
-        """Pixels with the colour of a hand (redder than wood, between black and white stones in brightness)."""
+        """Pixels with the colour of a hand (redder than wood, between black and white stones in brightness) or of a sleeve."""
         r, g, b = v[..., 0].astype(np.int32), v[..., 1].astype(np.int32), v[..., 2].astype(np.int32)
         total = r + g + b
-        return (r - b > 30) & (total > 3 * 55) & (total < 3 * 215) & (100 * (g - b) < SKIN_HUE * (r - b))
+        hand = (r - b > 30) & (total > 3 * 55) & (total < 3 * 215) & (100 * (g - b) < SKIN_HUE * (r - b))
+        if SLEEVE:   # a bright bluish sleeve: wood and stones are never bluer than red by this much
+            hand |= (b - r > SLEEVE) & (total > 3 * 120)
+        return hand
 
     def set_background(self, rectified):
         """Bare margin of the board per pixel: median over the rectified samples, skin coloured values left out."""
@@ -300,23 +309,53 @@ class Reader:
         # inside: a solid skin coloured patch (grid lines and stone shadows are thin, fingers are wide)
         if (box_sum(skin, 5) >= 20).any():
             return True
+        if not MARGIN:
+            return False
         # margin: stones cannot reach it, the arm has to cross it, so any change counts
         odd = np.zeros(skin.shape, bool)
         odd[self.rim] = skin[self.rim] | (self.known & (np.abs(v[self.rim] - self.bg).sum(-1) > CHANGE))
         return bool((box_sum(odd, 6) >= 10).any())
 
+    @staticmethod
+    def black_share(v):
+        """Share of each point's disk darker than BLACK_LUM."""
+        # black is decided on a 3x3 mean: otherwise the dark grid cross alone fills over a third of an empty disk
+        soft = box_sum(np.pad(v.sum(-1, dtype=np.int32), 1, mode='edge'), 3) / 27
+        return soft < BLACK_LUM
+
     def read(self, v):
         """19x19 characters and the number of unclear points."""
         lum, sat = self.colours(v)
-        # black is decided on a 3x3 mean: otherwise the dark grid cross alone fills over a third of an empty disk
-        soft = box_sum(np.pad(v.sum(-1, dtype=np.int32), 1, mode='edge'), 3) / 27
-        black = (soft < BLACK_LUM)[self.dy, self.dx].mean(-1)
+        black = self.black_share(v)[self.dy, self.dx].mean(-1)
         white = ((lum > WHITE_LUM) & (sat < WHITE_SAT))[self.dy, self.dx].mean(-1)
         g = np.full((N, N), '.')
         g[black >= STONE_MIN] = 'B'
         g[white >= STONE_MIN] = 'W'
         best = np.maximum(black, white)
-        return g, int(((best >= DOUBT_MIN) & (best < STONE_MIN)).sum())
+        self.doubt = (best >= DOUBT_MIN) & (best < STONE_MIN)
+        if not EDGE_DOUBT:   # the shadowed rim of a filmed board darkens the outer lines: there only a clear stone counts
+            self.doubt[[0, -1], :] = self.doubt[:, [0, -1]] = False
+        return g, int(self.doubt.sum())
+
+    def subtitle(self, v):
+        """Points whose disk shows burned-in subtitle text (saturated yellow), N x N bool."""
+        r, g, b = v[..., 0].astype(np.int32), v[..., 1].astype(np.int32), v[..., 2].astype(np.int32)
+        yellow = (r > 190) & (g > 170) & (b < 110)
+        m = yellow[self.dy, self.dx].sum(-1) >= 4
+        # the black outline of the letters reaches points with little yellow: a subtitle line masks its whole row
+        m[m.any(1)] = True
+        return m
+
+    def covered(self, v, reach=2):
+        """Points under or within `reach` points of a skin coloured patch (N x N bool)."""
+        ys, xs = np.nonzero(box_sum(self.skin(v), 5) >= 20)
+        m = np.zeros((N, N), bool)
+        if len(ys):
+            gx = np.rint((xs + 2) / STEP - EDGE).astype(int)
+            gy = np.rint((ys + 2) / STEP - EDGE).astype(int)
+            for x, y in set(zip(gx.tolist(), gy.tolist())):
+                m[max(0, y - reach):max(0, y + reach + 1), max(0, x - reach):max(0, x + reach + 1)] = True
+        return m
 
 
 def box_sum(m, k):
@@ -439,7 +478,8 @@ def run(video, out_path, corners=None):
     rd.set_background(views)
 
     track = Tracker(h0)
-    raw, pointed, why, path, fits = [], [], {'grid': 0, 'hand': 0, 'unclear': 0}, [], []
+    raw, pointed, why, path, fits = [], [], {'grid': 0, 'hand': 0, 'unclear': 0, 'partial': 0}, [], []
+    last = None   # last reading without a hand (N x N)
     for f in src:
         raw.append(None)
         pointed.append(None)
@@ -452,6 +492,20 @@ def run(video, out_path, corners=None):
         v = rd.rectify(f, fit[0])
         hand = rd.hand(v)
         g, doubt = rd.read(v)
+        if SUBTITLES:   # points under subtitle text keep the last clean reading (empty before the first one)
+            sub = rd.subtitle(v)
+            if sub.any():
+                g = np.where(sub, last if last is not None else '.', g)
+                rd.doubt &= ~sub
+                doubt = int(rd.doubt.sum())
+        if hand and PARTIAL and last is not None:
+            # a hand over part of the board: the points it covers keep the last clean reading, the rest is read
+            cov = rd.covered(v)
+            if cov.mean() < PARTIAL_MAX and not (rd.doubt & ~cov).any():
+                g = np.where(cov, last, g)
+                raw[-1] = ''.join(g.ravel())
+                why['partial'] += 1
+                continue
         if hand:
             why['hand'] += 1
             if not doubt:
@@ -460,6 +514,7 @@ def run(video, out_path, corners=None):
             why['unclear'] += 1
         else:
             raw[-1] = ''.join(g.ravel())
+            last = g
     if src.rc:
         return reject('ffmpeg exited with code %d: %s' % (src.rc, src.err.strip()[-200:]), stats)
     final = stable_only(raw)
@@ -473,13 +528,13 @@ def run(video, out_path, corners=None):
             on_t.append(round(i / FPS, 2))
         if dead_groups(s) and (not dead or dead[-1][1] != s):
             dead.append((round(i / FPS, 2), s))
-    out = [[i / FPS, None if s is None else ''.join(s[r * N:r * N + COLS] for r in range(N))] for i, s in enumerate(final)]
+    out = [[i / FPS, None if s is None else ''.join(s[r * N:r * N + COLS] for r in range(N)) + ''.join(s[r * N + COLS] for r in range(N))] for i, s in enumerate(final)]   # the T line after the 342 points (index 342 + row), as board.py
     good = [s for _, s in out if s is not None]
     used_cols = sorted({p % N for s in final if s for p, c in enumerate(s) if c != '.'})
     if path:
         stats.update(drift_px=round(float(np.ptp(np.array(path), axis=0).max()), 1),
                      worst_rms_px=round(max(r for r, _ in fits), 2), worst_share=round(min(q for _, q in fits), 3))
-    stats.update(frames=len(out), board_frames=len(good), skipped_grid=why['grid'], skipped_hand=why['hand'], skipped_unclear=why['unclear'],
+    stats.update(frames=len(out), board_frames=len(good), skipped_grid=why['grid'], skipped_hand=why['hand'], skipped_unclear=why['unclear'], read_around_hand=why['partial'],
                  skipped_unstable=sum(1 for a, b in zip(raw, final) if a is not None and b is None),
                  confirmed_under_finger=[round(i / FPS, 2) for i in saved],
                  stones_max=max((len(s) - s.count('.') for s in good), default=0),
@@ -489,7 +544,7 @@ def run(video, out_path, corners=None):
         return reject('only %d of %d samples are usable, at most %d stones seen' % (len(good), len(out), stats['stones_max']), stats)
     atomic_write_json(out_path, out)
     atomic_write_json(base + '.meta.json', stats, indent=1)
-    for k in ('frames', 'board_frames', 'skipped_grid', 'skipped_hand', 'skipped_unclear', 'skipped_unstable', 'confirmed_under_finger', 'drift_px', 'stones_max', 'columns_used'):
+    for k in ('frames', 'board_frames', 'read_around_hand', 'skipped_grid', 'skipped_hand', 'skipped_unclear', 'skipped_unstable', 'confirmed_under_finger', 'drift_px', 'stones_max', 'columns_used'):
         print(k, stats.get(k))
     if on_t:
         print('WARNING: stones on column T in %d samples (first at %.1f s); b.json cannot hold them' % (len(on_t), on_t[0]), file=sys.stderr)
