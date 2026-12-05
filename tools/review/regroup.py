@@ -31,6 +31,15 @@ def mv(a, b):
         os.replace(a, b)
 
 
+def copy_kp(d):
+    """Key point notes for a group split off its parent.
+
+    Fix: the copy used to drop _meta, so check_kp had no position keys, saw parent node ids that did not fit the new
+    tree and marked all notes stale. Keep _meta: its tree_fp no longer matches, so check_kp remaps the notes by position.
+    """
+    return dict(d)
+
+
 def main():
     plan = json.load(open(PLAN, encoding='utf-8-sig'))
     merge = plan['merge']['1500387']
@@ -47,7 +56,7 @@ def main():
                     if not DRY:
                         d = json.load(open(src, encoding='utf-8'))
                         if pat.startswith('kp_'):
-                            d.pop('_meta', None)   # the copy is placed by position (check_kp remaps), not by the parent's tree
+                            d = copy_kp(d)
                         json.dump(d, open(os.path.join(W, pat.format(safe(new))), 'w', encoding='utf-8'), ensure_ascii=False)
         elif name in RENAME:
             new = RENAME[name]
