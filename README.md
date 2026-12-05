@@ -19,7 +19,7 @@ A study library of Go joseki, trick openings and trap avoidance: a teacher's vid
 
 | 系列 / Series | 分组 / Groups | 说明 / Notes |
 |---|---|---|
-| 陈林涛《定式大全》 | 31 | 星位、小目、高目各类挂角与夹击；变化按名字列出，例如“点三三”“芈氏飞刀:小尖” / Star point, 3-4 point and high point approaches and pincers; variations are listed by name |
+| 陈林涛《定式大全》 | 34 | 星位、小目、高目各类挂角与夹击，小目守角，三三与目外定式；变化按名字列出，例如“点三三”“芈氏飞刀:小尖” / Star point, 3-4 point and high point approaches and pincers; 3-4 point enclosures, 3-3 and 5-3 point joseki; variations are listed by name |
 | 陈林涛《套路研究》 | 18 | AI 时代的新下法与应对，一个视频一个 SGF / New AI-era moves and answers, one SGF per video |
 | 陈林涛《避雷》 | 45 | 骗招与无理手的简明应对，一个视频一个 SGF / Simple answers to traps and overplays, one SGF per video |
 
