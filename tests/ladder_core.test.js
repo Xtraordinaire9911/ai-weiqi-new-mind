@@ -71,3 +71,23 @@ test('a far away move that breaks a ladder is found (引征)', () => {
   assert.match(LD.describe(ls.find(l => l.out === 'escape'), gtp), /^引征 Q16/);
   assert.equal(LD.changedBy(base(), g('E3')).length, 0, 'a move next to the ladder is left to atPosition');
 });
+
+test('a chase that does not climb a staircase is not a ladder', () => {
+  const l = { pc: 2, cc: 1, path: [[3, 14, 1], [4, 14, 2], [5, 14, 1], [4, 13, 2], [3, 13, 1], [4, 12, 2], [5, 12, 1], [5, 11, 2], [6, 11, 1]] };
+  assert.equal(LD.zigzag(l), false, 'two steps along the same axis');
+  const ok = { pc: 2, cc: 1, path: [[3, 14, 1], [4, 14, 2], [5, 14, 1], [4, 13, 2], [4, 12, 1], [5, 13, 2], [6, 13, 1], [5, 12, 2], [5, 11, 1]] };
+  assert.equal(LD.zigzag(ok), true);
+});
+
+test('a ladder read deep in a line is not shown more than HORIZON moves above it', () => {
+  const info = new Map();
+  const mk = (b, last, mv, c = []) => { const n = { c }; info.set(n, { b, last, mv }); return n; };
+  const l0 = LD.atPosition(base(), g('E3')).sort((a, b) => b.path.length - a.path.length)[0];
+  const [p0, p1] = l0.path;
+  let n = mk(base(), g('E3'), g('E3'), [mk(null, null, [p0[0], p0[1]], [mk(null, null, [p1[0], p1[1]])])]);
+  const chain = [n];
+  for (let i = 0; i < LD.HORIZON + 2; i++) { n = mk(null, null, [10, 10 - i], [n]); chain.push(n); } // quiet moves above the ladder node
+  const at = LD.forTree(m => { const i = info.get(m); return i.b ? i : { b: empty(), last: null }; }, m => info.get(m).mv, () => false);
+  assert.ok(at(chain[LD.HORIZON]).length >= 1);
+  assert.equal(at(chain[LD.HORIZON + 1]).length, 0);
+});

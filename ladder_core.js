@@ -9,7 +9,7 @@
   else root.LD = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const N = 19, MIN_RUNS = 3, MAX_STEPS = 80;
+  const N = 19, MIN_RUNS = 4, MIN_ATARI = 4, HORIZON = 4, MAX_STEPS = 80;
   const nb4 = (x, y) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, c]) => a >= 0 && c >= 0 && a < N && c < N);
   const copy = bd => bd.map(r => r.slice());
 
@@ -43,8 +43,18 @@
     while (path.length < MAX_STEPS) {
       pg = group(bd, px, py);
       if (bd[px][py] !== pc || pg.libs.length !== 1) return { path, out: 'noatari', cc, pc };
+      // the runner can take a chaser stone that is itself in atari: it escapes by capturing, so this is no ladder
+      // (only when the capture really frees it: after taking, the runner has at least two liberties; near the edge a capture can leave it in atari)
+      const atEdge = pg.g.some(([a, c]) => a <= 1 || c <= 1 || a >= N - 2 || c >= N - 2); // the last moves on the edge are the capture itself, the simulation of them is rough
+      const frees = !atEdge && pg.g.some(([a, c]) => nb4(a, c).some(([e, f]) => {
+        if (bd[e][f] !== cc) return false; const cg = group(bd, e, f); if (cg.libs.length !== 1) return false;
+        const t = copy(bd), [lx, ly] = cg.libs[0]; if (!put(t, lx, ly, pc)) return false; return group(t, px, py).libs.length >= 2 && t[px][py] === pc;
+      }));
+      if (frees) return { path, out: 'counter', cc, pc };
       const [x, y] = pg.libs[0];
+      const before = bd.reduce((t, r) => t + r.filter(v => v === cc).length, 0);
       if (!put(bd, x, y, pc)) return { path, out: 'noatari', cc, pc };
+      if (bd.reduce((t, r) => t + r.filter(v => v === cc).length, 0) < before) return { path, out: 'counter', cc, pc }; // the runner captured a chaser stone: a capture fight, not a ladder
       path.push([x, y, pc]);
       const g2 = group(bd, x, y);
       if (g2.libs.length >= 3) { const br = nb4(x, y).find(([a, c]) => b0[a][c] === pc && !pg0.has(a + ',' + c)); return { path, out: 'escape', br, cc, pc }; }
@@ -65,7 +75,26 @@
   }
 
   const runs = l => l.path.filter(p => p[2] === l.pc).length;
-  const real = l => !!l && runs(l) >= MIN_RUNS && (l.out === 'capture' || (l.out === 'escape' && !!l.br));
+  // The zig-zag of a real ladder: every runner move after the first is one line away from the previous one, the steps alternate between the
+  // two axes and each axis always moves the same way (a staircase towards one corner). Short nets and tactics that wander are not ladders.
+  function zigzag(l) {
+    const all = l.path.filter(p => p[2] === l.pc), e = all.findIndex(p => p[0] <= 2 || p[1] <= 2 || p[0] >= N - 3 || p[1] >= N - 3);
+    const rm = e < 0 ? all : all.slice(0, e); // on the edge the runner may crawl along it before it dies: only the run up to the third line must be a staircase, and it needs MIN_RUNS steps before that, so a crawl along the edge never counts
+    if (new Set(l.path.map(p => p[0] + ',' + p[1])).size !== l.path.length) return false; // a point played twice: capture and recapture, not a chase
+    if (rm.length < MIN_RUNS || all.length < MIN_RUNS || l.path.filter(p => p[2] === l.cc).length < MIN_ATARI) return false;
+    let ax = -1; const sg = [0, 0];
+    for (let i = 1; i < rm.length - (rm.length === all.length ? 1 : 0); i++) { // the very last runner move (into the breaker or its death) may step either way
+      const dx = rm[i][0] - rm[i - 1][0], dy = rm[i][1] - rm[i - 1][1];
+      if (Math.abs(dx) + Math.abs(dy) !== 1) return false;
+      const a = dx ? 0 : 1, d = dx || dy;
+      if (a === ax) return false;
+      if (sg[a] && sg[a] !== d) return false;
+      sg[a] = d; ax = a;
+    }
+    return true;
+  }
+  const real = l => !!l && zigzag(l) && (l.out === 'capture' || (l.out === 'escape' && !!l.br));
+  const grpKey = g => g.map(q => q[0] + ',' + q[1]).sort().join(' ');
   const keyOf = l => l.pc + '|' + l.path.filter(p => p[2] === l.pc).map(p => p[0] + ',' + p[1]).join(' ');
 
   // ladders in this position for groups with a stone within two lines of the last move (or around every stone when last is null)
@@ -78,7 +107,7 @@
       if (!bd[x][y] || seen.has(x + ',' + y)) continue;
       const r = group(bd, x, y); r.g.forEach(q => seen.add(q + ''));
       if (r.libs.length < 1 || r.libs.length > 2) continue;
-      for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const l = run(bd, x, y, f); if (real(l)) { l.key = keyOf(l); l.start = l.path[0]; out.push(l); } }
+      for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const l = run(bd, x, y, f); if (real(l)) { l.key = keyOf(l); l.start = l.path[0]; l.grp = grpKey(r.g); out.push(l); } }
     }
     return dedupe(out);
   }
@@ -99,8 +128,9 @@
         if (!l0 || runs(l0) < MIN_RUNS || !l0.path.some(p => Math.abs(p[0] - last[0]) <= 1 && Math.abs(p[1] - last[1]) <= 1)) continue;
         const l = run(bd, x, y, f);
         if (!l || l.out === l0.out) continue;
-        const shown = real(l) ? l : real(l0) ? l0 : null;
-        if (shown) { shown.key = keyOf(shown); shown.start = shown.path[0]; shown.by = last; out.push(shown); }
+        // only a real 引征: without the stone the ladder works, with it the runner escapes; a long chase, so the far away stone really matters
+        const shown = l0.out === 'capture' && real(l0) && l.out === 'escape' && real(l) && runs(l0) >= 6 ? l : null;
+        if (shown) { shown.key = keyOf(shown); shown.start = shown.path[0]; shown.by = last; shown.grp = grpKey(r.g); out.push(shown); }
       }
     }
     return out;
@@ -111,7 +141,7 @@
     const s = ls.slice().sort((a, b) => b.path.length - a.path.length), keep = [];
     for (const l of s) {
       const pts = l.path.filter(p => p[2] === l.pc).map(p => p[0] + ',' + p[1]);
-      if (keep.some(k => k.pc === l.pc && pts.every(p => k._set.has(p)))) continue;
+      if (keep.some(k => k.pc === l.pc && ((l.grp && k.grp === l.grp) || pts.every(p => k._set.has(p))))) continue; // same laddered stones, or the same chase seen later
       l._set = new Set(k2(l)); keep.push(l);
     }
     return keep;
@@ -130,16 +160,19 @@
     const { b, last } = boardOf(n), talk = !!(mentions && mentions(n));
     return last ? atPosition(b, last).filter(l => played(l) || talk).concat(changedBy(b, last)) : [];
   }
+  // A ladder belongs to node n when it is on the board at n or arises within HORIZON moves of a line below n; a ladder that only exists
+  // many moves deep in a far branch is not shown at n. at(n) returns ladders, each with .d = moves below n where it was read.
   function forTree(boardOf, moveOf, mentions, ownCache) {
     const memo = new WeakMap();
-    function at(n) {
+    function near(n) { // [{l,d}] with d <= HORIZON
       if (memo.has(n)) return memo.get(n);
-      memo.set(n, []); // guards against cycles
-      let all = (ownCache && ownCache.has(n) ? ownCache.get(n) : ownAt(n, boardOf, moveOf, mentions)).slice();
-      for (const c of n.c) all = all.concat(at(c));
-      const r = dedupe(all); memo.set(n, r); return r;
+      memo.set(n, []);
+      let all = (ownCache && ownCache.has(n) ? ownCache.get(n) : ownAt(n, boardOf, moveOf, mentions)).map(l => ({ l, d: 0 }));
+      for (const c of n.c) for (const e of near(c)) if (e.d + 1 <= HORIZON) all.push({ l: e.l, d: e.d + 1 });
+      const keep = dedupe(all.map(e => e.l)), r = keep.map(l => ({ l, d: Math.min(...all.filter(e => e.l === l).map(e => e.d)) }));
+      memo.set(n, r); return r;
     }
-    return at;
+    return n => near(n).map(e => e.l);
   }
 
   // short Chinese description of one ladder
@@ -151,5 +184,5 @@
     return cn + '征' + pn + '(' + s + '起,' + l.path.length + '手):' + tail;
   }
 
-  return { group, put, run, atPosition, changedBy, ownAt, dedupe, forTree, describe, MIN_RUNS };
+  return { group, put, run, atPosition, changedBy, ownAt, dedupe, forTree, describe, zigzag, MIN_RUNS, HORIZON };
 });
