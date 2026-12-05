@@ -12,6 +12,12 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
   The column letters and row numbers on the board were small and pale green, nearly unreadable on the wooden board and even smaller on a phone. They are now dark brown bold text about 0.4 cell high (at least 10 px on a phone) with a thin light outline, and the left and top margins are 0.3 cell wider so two digit row numbers no longer run into stones on the first visible line (interface 4.11).
 
+### 变更 / Changed
+
+- 内容：《定式大全》重新分组为 35 组（“小目-小飞挂-三间低夹”和“小目-高挂-妖刀”各并入三间高夹，新增“星位-托角与一间高挂”），9 个视频按棋盘 T 列重新识谱，三个系列共 98 组重新做了 KataGo 局部分析。
+
+  Content: 定式大全 is regrouped into 35 groups (the 3-4 point low approach with a three space low pincer and the high approach 妖刀 group now also cover the three space high pincer, and a new group covers the star point attach and one space high approach). Nine videos were read again including the T line of the board, and all 98 groups of the three series were analysed again with KataGo.
+
 ## [0.2] - 2026-12-05
 
 ### 新增 / Added

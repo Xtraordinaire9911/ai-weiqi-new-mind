@@ -1,4 +1,4 @@
-(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[星位-小飞挂-三间高夹]PC[陈林涛 BV1Qx4y1Q73w]AP[ai-weiqi-new-mind:0.1]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[dp]AW[fq]PL[B]C[【起手局面】黑D4 白F3
+(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[星位-小飞挂-三间高夹]PC[陈林涛 BV1Qx4y1Q73w]AP[ai-weiqi-new-mind:0.2]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[dp]AW[fq]PL[B]C[【起手局面】黑D4 白F3
 【老师讲解 @0|0:00】(讲解文字已省略,点时间链接看视频)
 【AI局部评估】黑先。只在本定式涉及的区域内搜索,不看全盘胜率;数字=比局部最优差几目(0最优,越负越差)。局部最优⟨Q4⟩;候选: ⟨Q4⟩最优/先验45% ⟨R3⟩-0.3目/先验1% ⟨R4⟩-0.4目/先验3% ⟨Q3⟩-0.4目/先验2% ⟨K4⟩-1.7目(老师走的)
 最优变化 ⟨Q4 C3 D3 C4 D5 D2 E2 C2⟩

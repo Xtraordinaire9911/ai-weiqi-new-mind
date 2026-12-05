@@ -1,4 +1,4 @@
-(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[小目守角-单关守角]PC[陈林涛 BV1Hw411b7vp]AP[ai-weiqi-new-mind:0.1]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[cp][ep]PL[W]N[小目单关守角]C[【起手局面】黑C4 黑E4
+(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[小目守角-单关守角]PC[陈林涛 BV1Hw411b7vp]AP[ai-weiqi-new-mind:0.2]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[cp][ep]PL[W]N[小目单关守角]C[【起手局面】黑C4 黑E4
 【老师讲解 @0|0:00】(讲解文字已省略,点时间链接看视频)
 【AI局部评估】白先。只在本定式涉及的区域内搜索,不看全盘胜率;数字=比局部最优差几目(0最优,越负越差)。局部最优⟨D10⟩;候选: ⟨D10⟩最优/先验0% ⟨K4⟩-0.1目/先验0% ⟨O3⟩-0.1目/先验0% ⟨G3⟩-0.1目/先验0% ⟨D11⟩-0.1目/先验0% ⟨F4⟩-0.2目/先验1%
 最优变化 ⟨D10 D11 E11 C11 E12⟩
