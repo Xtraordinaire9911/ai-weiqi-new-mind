@@ -9,7 +9,7 @@
   else root.LD = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const N = 19, MIN_RUNS = 4, MIN_ATARI = 4, HORIZON = 4, MAX_STEPS = 80;
+  const N = 19, MIN_RUNS = 4, MIN_ATARI = 4, MAX_STEPS = 80;
   const nb4 = (x, y) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, c]) => a >= 0 && c >= 0 && a < N && c < N);
   const copy = bd => bd.map(r => r.slice());
 
@@ -38,27 +38,28 @@
   // {path:[[x,y,colour]...], out:'capture'|'escape'|'noatari'|'long', pc (runner), cc (chaser), br (breaker stone for 'escape'), edge}
   function run(b0, px, py, first) {
     const bd = copy(b0), pc = bd[px][py], cc = 3 - pc, path = [], pg0 = new Set(group(bd, px, py).g.map(q => q + ''));
-    let pg = group(bd, px, py);
+    let pg = group(bd, px, py), soft = false;
     if (pg.libs.length === 2) { const [x, y] = pg.libs[first]; if (!put(bd, x, y, cc)) return null; path.push([x, y, cc]); }
     while (path.length < MAX_STEPS) {
       pg = group(bd, px, py);
-      if (bd[px][py] !== pc || pg.libs.length !== 1) return { path, out: 'noatari', cc, pc };
+      if (bd[px][py] !== pc || pg.libs.length !== 1) return { path, out: 'noatari', cc, pc, soft };
       // the runner can take a chaser stone that is itself in atari: it escapes by capturing, so this is no ladder
       // (only when the capture really frees it: after taking, the runner has at least two liberties; near the edge a capture can leave it in atari)
       const atEdge = pg.g.some(([a, c]) => a <= 1 || c <= 1 || a >= N - 2 || c >= N - 2); // the last moves on the edge are the capture itself, the simulation of them is rough
-      const frees = !atEdge && pg.g.some(([a, c]) => nb4(a, c).some(([e, f]) => {
+      const frees = pg.g.some(([a, c]) => nb4(a, c).some(([e, f]) => {
         if (bd[e][f] !== cc) return false; const cg = group(bd, e, f); if (cg.libs.length !== 1) return false;
         const t = copy(bd), [lx, ly] = cg.libs[0]; if (!put(t, lx, ly, pc)) return false; return group(t, px, py).libs.length >= 2 && t[px][py] === pc;
       }));
-      if (frees) return { path, out: 'counter', cc, pc };
+      if (frees && !atEdge) return { path, out: 'counter', cc, pc, soft };
+      if (frees) soft = true; // on the edge: kept for a ladder read on its own (the staircase already ended), but an edge ladder must not have it
       const [x, y] = pg.libs[0];
       const before = bd.reduce((t, r) => t + r.filter(v => v === cc).length, 0);
-      if (!put(bd, x, y, pc)) return { path, out: 'noatari', cc, pc };
-      if (bd.reduce((t, r) => t + r.filter(v => v === cc).length, 0) < before) return { path, out: 'counter', cc, pc }; // the runner captured a chaser stone: a capture fight, not a ladder
+      if (!put(bd, x, y, pc)) return { path, out: 'noatari', cc, pc, soft };
+      if (bd.reduce((t, r) => t + r.filter(v => v === cc).length, 0) < before) return { path, out: 'counter', cc, pc, soft }; // the runner captured a chaser stone: a capture fight, not a ladder
       path.push([x, y, pc]);
       const g2 = group(bd, x, y);
-      if (g2.libs.length >= 3) { const br = nb4(x, y).find(([a, c]) => b0[a][c] === pc && !pg0.has(a + ',' + c)); return { path, out: 'escape', br, cc, pc }; }
-      if (g2.libs.length <= 1) { const [a, c] = g2.libs[0] || []; if (g2.libs.length && put(bd, a, c, cc)) path.push([a, c, cc]); return { path, out: 'capture', edge: x === 0 || x === N - 1 || y === 0 || y === N - 1, cc, pc }; }
+      if (g2.libs.length >= 3) { const br = nb4(x, y).find(([a, c]) => b0[a][c] === pc && !pg0.has(a + ',' + c)); return { path, out: 'escape', br, cc, pc, soft }; }
+      if (g2.libs.length <= 1) { const [a, c] = g2.libs[0] || []; if (g2.libs.length && put(bd, a, c, cc)) path.push([a, c, cc]); return { path, out: 'capture', edge: x === 0 || x === N - 1 || y === 0 || y === N - 1, cc, pc, soft }; }
       let best = null;
       for (const [a, c] of g2.libs) {
         const t = copy(bd); if (!put(t, a, c, cc)) continue;
@@ -68,10 +69,10 @@
         const n = group(t2, e, f).libs.length, sc = n === 2 ? 0 : n;
         if (!best || sc < best[2]) best = [a, c, sc];
       }
-      if (!best) return { path, out: 'noatari', cc, pc };
+      if (!best) return { path, out: 'noatari', cc, pc, soft };
       put(bd, best[0], best[1], cc); path.push([best[0], best[1], cc]);
     }
-    return { path, out: 'long', cc, pc };
+    return { path, out: 'long', cc, pc, soft };
   }
 
   const runs = l => l.path.filter(p => p[2] === l.pc).length;
@@ -93,12 +94,35 @@
     }
     return true;
   }
-  const real = l => !!l && zigzag(l) && (l.out === 'capture' || (l.out === 'escape' && !!l.br));
+  const ends = l => l.out === 'capture' || (l.out === 'escape' && !!l.br);
+  const real = l => !!l && zigzag(l) && ends(l);
+  // Ladders the teacher plays or talks about (ownAt) may run close to the edge: there the staircase may start on the third line or below, or
+  // the runner crawls along the first three lines into the corner. Still required: four ataris, four runner moves, no point played twice
+  // and no escape by capturing (run() stops those). Used only for played or taught ladders, never for ladders read on their own.
+  const noRepeat = l => new Set(l.path.map(p => p[0] + ',' + p[1])).size === l.path.length;
+  function stairs(rm) {
+    let ax = -1; const sg = [0, 0];
+    for (let i = 1; i < rm.length - 1; i++) {
+      const dx = rm[i][0] - rm[i - 1][0], dy = rm[i][1] - rm[i - 1][1];
+      if (Math.abs(dx) + Math.abs(dy) !== 1) return false;
+      const a = dx ? 0 : 1, d = dx || dy;
+      if (a === ax || (sg[a] && sg[a] !== d)) return false;
+      sg[a] = d; ax = a;
+    }
+    return true;
+  }
+  function edgeLadder(l) {
+    if (!l || l.soft || !ends(l) || !noRepeat(l)) return false;
+    const rm = l.path.filter(p => p[2] === l.pc);
+    if (rm.length < MIN_RUNS || l.path.filter(p => p[2] === l.cc).length < MIN_ATARI) return false;
+    return stairs(rm) || rm.every(p => p[0] <= 2 || p[1] <= 2 || p[0] >= N - 3 || p[1] >= N - 3);
+  }
+
   const grpKey = g => g.map(q => q[0] + ',' + q[1]).sort().join(' ');
   const keyOf = l => l.pc + '|' + l.path.filter(p => p[2] === l.pc).map(p => p[0] + ',' + p[1]).join(' ');
 
   // ladders in this position for groups with a stone within two lines of the last move (or around every stone when last is null)
-  function atPosition(bd, last) {
+  function atPosition(bd, last, ok = real) {
     const starts = [];
     if (last) { for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) { const x = last[0] + dx, y = last[1] + dy; if (x >= 0 && y >= 0 && x < N && y < N) starts.push([x, y]); } }
     else for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) if (bd[x][y]) starts.push([x, y]);
@@ -107,7 +131,7 @@
       if (!bd[x][y] || seen.has(x + ',' + y)) continue;
       const r = group(bd, x, y); r.g.forEach(q => seen.add(q + ''));
       if (r.libs.length < 1 || r.libs.length > 2) continue;
-      for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const l = run(bd, x, y, f); if (real(l)) { l.key = keyOf(l); l.start = l.path[0]; l.grp = grpKey(r.g); out.push(l); } }
+      for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const l = run(bd, x, y, f); if (ok(l)) { l.key = keyOf(l); l.start = l.path[0]; l.grp = grpKey(r.g); out.push(l); } }
     }
     return dedupe(out);
   }
@@ -129,7 +153,7 @@
         const l = run(bd, x, y, f);
         if (!l || l.out === l0.out) continue;
         // only a real 引征: without the stone the ladder works, with it the runner escapes; a long chase, so the far away stone really matters
-        const shown = l0.out === 'capture' && real(l0) && l.out === 'escape' && real(l) && runs(l0) >= 6 ? l : null;
+        const shown = l0.out === 'capture' && (real(l0) || edgeLadder(l0)) && runs(l0) >= 6 && l.out === 'escape' && !!l.br && noRepeat(l) ? l : null; // the move itself is played, so the ladder it breaks only has to be a real one (edge ladders included)
         if (shown) { shown.key = keyOf(shown); shown.start = shown.path[0]; shown.by = last; shown.grp = grpKey(r.g); out.push(shown); }
       }
     }
@@ -158,21 +182,20 @@
     const same = (q, p) => !!q && q[0] === p[0] && q[1] === p[1];
     const played = l => n.c.some(c => same(moveOf(c), l.path[0]) && (l.path.length < 2 || c.c.some(d => same(moveOf(d), l.path[1]))));
     const { b, last } = boardOf(n), talk = !!(mentions && mentions(n));
-    return last ? atPosition(b, last).filter(l => played(l) || talk).concat(changedBy(b, last)) : [];
+    return last ? atPosition(b, last, l => real(l) || edgeLadder(l)).filter(l => played(l) || talk).concat(changedBy(b, last)) : [];
   }
-  // A ladder belongs to node n when it is on the board at n or arises within HORIZON moves of a line below n; a ladder that only exists
-  // many moves deep in a far branch is not shown at n. at(n) returns ladders, each with .d = moves below n where it was read.
+  // Ladders of node n: its own plus every ladder of the lines below it, so a branch shows its ladder from its first move on (the user wants
+  // to know from the start which ladder the line depends on). Once the line has passed the branch point that holds a ladder, it drops out.
   function forTree(boardOf, moveOf, mentions, ownCache) {
     const memo = new WeakMap();
-    function near(n) { // [{l,d}] with d <= HORIZON
+    function at(n) {
       if (memo.has(n)) return memo.get(n);
       memo.set(n, []);
-      let all = (ownCache && ownCache.has(n) ? ownCache.get(n) : ownAt(n, boardOf, moveOf, mentions)).map(l => ({ l, d: 0 }));
-      for (const c of n.c) for (const e of near(c)) if (e.d + 1 <= HORIZON) all.push({ l: e.l, d: e.d + 1 });
-      const keep = dedupe(all.map(e => e.l)), r = keep.map(l => ({ l, d: Math.min(...all.filter(e => e.l === l).map(e => e.d)) }));
-      memo.set(n, r); return r;
+      let all = (ownCache && ownCache.has(n) ? ownCache.get(n) : ownAt(n, boardOf, moveOf, mentions)).slice();
+      for (const c of n.c) all = all.concat(at(c));
+      const r = dedupe(all); memo.set(n, r); return r;
     }
-    return n => near(n).map(e => e.l);
+    return at;
   }
 
   // short Chinese description of one ladder
@@ -184,5 +207,5 @@
     return cn + '征' + pn + '(' + s + '起,' + l.path.length + '手):' + tail;
   }
 
-  return { group, put, run, atPosition, changedBy, ownAt, dedupe, forTree, describe, zigzag, MIN_RUNS, HORIZON };
+  return { group, put, run, atPosition, changedBy, ownAt, dedupe, forTree, describe, zigzag, edgeLadder, MIN_RUNS };
 });

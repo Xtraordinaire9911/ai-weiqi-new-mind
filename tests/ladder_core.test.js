@@ -79,15 +79,22 @@ test('a chase that does not climb a staircase is not a ladder', () => {
   assert.equal(LD.zigzag(ok), true);
 });
 
-test('a ladder read deep in a line is not shown more than HORIZON moves above it', () => {
+test('a ladder played deep in a line is shown from the first move of the branch, and not in a sibling branch', () => {
   const info = new Map();
   const mk = (b, last, mv, c = []) => { const n = { c }; info.set(n, { b, last, mv }); return n; };
   const l0 = LD.atPosition(base(), g('E3')).sort((a, b) => b.path.length - a.path.length)[0];
   const [p0, p1] = l0.path;
   let n = mk(base(), g('E3'), g('E3'), [mk(null, null, [p0[0], p0[1]], [mk(null, null, [p1[0], p1[1]])])]);
-  const chain = [n];
-  for (let i = 0; i < LD.HORIZON + 2; i++) { n = mk(null, null, [10, 10 - i], [n]); chain.push(n); } // quiet moves above the ladder node
+  for (let i = 0; i < 10; i++) n = mk(null, null, [10, 10 - i], [n]); // ten quiet moves above the ladder node
+  const side = mk(null, null, [15, 15]), root = mk(null, null, null, [n, side]);
   const at = LD.forTree(m => { const i = info.get(m); return i.b ? i : { b: empty(), last: null }; }, m => info.get(m).mv, () => false);
-  assert.ok(at(chain[LD.HORIZON]).length >= 1);
-  assert.equal(at(chain[LD.HORIZON + 1]).length, 0);
+  assert.ok(at(n).length >= 1, 'shown at the first move of the branch');
+  assert.ok(at(root).length >= 1);
+  assert.equal(at(side).length, 0);
+});
+
+test('a ladder along the second line counts only when it is played or taught', () => {
+  const l = { pc: 2, cc: 1, out: 'capture', path: [[5, 17, 1], [4, 17, 2], [4, 18, 1], [3, 17, 2], [3, 18, 1], [2, 17, 2], [2, 18, 1], [1, 17, 2], [1, 18, 1]] };
+  assert.equal(LD.zigzag(l), false);
+  assert.equal(LD.edgeLadder(l), true);
 });
