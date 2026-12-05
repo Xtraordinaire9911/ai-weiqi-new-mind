@@ -916,7 +916,7 @@ The quality of the questions depends on the data: the more complete the AI evalu
 
 ### 3.12 页脚、署名与复制 SGF / Footer, credit and copy SGF
 
-许可证把"署名"当作再使用的条件，所以署名在查看器里有三处。第一，页面最下面的页脚（L37-38）一直可见，写着项目名、代码许可（PolyForm Noncommercial 1.0.0）、数据与文档许可（CC BY-NC-SA 4.0）、"讲解文字版权归陈林涛"，以及指向 `NOTICE.md` 的链接；源码里的注释要求拷贝或改写查看器时保留它。第二，"复制 SGF"按钮（L270）复制的是 `withCredit(col.sgf)`（L257-268）：它逐个属性读根节点，只补上文件里还没有的 `AP`、`CP`、`SO`，所以复制出去的棋谱也带着署名；存放在库里的 SGF 本身不会被改。第三，流水线生成的每个 SGF 根节点本来就写了这三个属性（2.7）。
+许可证把"署名"当作再使用的条件，所以署名在查看器里有三处。第一，页面最下面的页脚（L37-38）一直可见，写着项目名、代码许可（PolyForm Noncommercial 1.0.0）、数据与文档许可（CC BY-NC-SA 4.0）、"讲解文字版权归各位讲解老师（陈林涛、胡耀宇）"，以及指向 `NOTICE.md` 的链接；源码里的注释要求拷贝或改写查看器时保留它。第二，"复制 SGF"按钮（L270）复制的是 `withCredit(col.sgf)`（L257-268）：它逐个属性读根节点，只补上文件里还没有的 `AP`、`CP`、`SO`，所以复制出去的棋谱也带着署名；存放在库里的 SGF 本身不会被改。第三，流水线生成的每个 SGF 根节点本来就写了这三个属性（2.7）。
 
 The licenses make "credit" a condition of reuse, so credit appears in three places in the viewer. First, the footer at the bottom of the page (L37-38) is always visible and carries the project name, the code license (PolyForm Noncommercial 1.0.0), the data and docs license (CC BY-NC-SA 4.0), "the copyright of the commentary text belongs to 陈林涛", and a link to `NOTICE.md`; a comment in the source asks to keep it when the viewer is copied or adapted. Second, the "复制SGF" (copy SGF) button (L270) copies `withCredit(col.sgf)` (L257-268): it reads the root node property by property and only adds the `AP`, `CP` and `SO` the file does not have yet, so a game record copied out carries the credit too, while the SGF stored in the library is never changed. Third, every SGF the pipeline generates already has these three properties on its root (2.7).
 
