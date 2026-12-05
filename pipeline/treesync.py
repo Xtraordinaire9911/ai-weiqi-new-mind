@@ -60,8 +60,10 @@ def _entries(A):
 def _idx(m):
     """GTP move text ('D4') to the pipeline's point index (row * 18 + col), or None if not on the 18x19 board."""
     mt = re.fullmatch(r'([A-HJ-T])(\d{1,2})', m or '')
-    if not mt or L.index(mt.group(1)) >= COLS or not 1 <= int(mt.group(2)) <= 19:
+    if not mt or not 1 <= int(mt.group(2)) <= 19:
         return None
+    if L.index(mt.group(1)) == COLS:   # the T line: 342 + row (read later than the other columns, so the old numbers stay)
+        return 342 + 19 - int(mt.group(2))
     return (19 - int(mt.group(2))) * COLS + L.index(mt.group(1))
 
 

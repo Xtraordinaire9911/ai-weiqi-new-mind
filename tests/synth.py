@@ -22,7 +22,7 @@ def make_frame(stones=None, X0=248.0, Y0=40.0, D=35.4, wood=(228, 180, 98), grid
     yy, xx = np.ogrid[-16:17, -16:17]
     disc = (yy * yy + xx * xx) <= 16 * 16
     for k, col in (stones or {}).items():
-        r, c = divmod(k, COLS)
+        r, c = (k - 342, COLS) if k >= 342 else divmod(k, COLS)   # 342 + row: the T line
         cx, cy = int(round(X0 + D * c)), int(round(Y0 + D * r))
         f[cy - 16:cy + 17, cx - 16:cx + 17][disc] = (20, 20, 20) if col == "B" else (245, 245, 245)
     return f
@@ -89,7 +89,7 @@ def make_lesson(stones=None, size=(720, 1154), x0=252.5, y0=36.9, dx=36.05, dy=N
             f[cy - 4:cy + 4, int(x0 + n * dx + 0.55 * dx) - 5:int(x0 + n * dx + 0.55 * dx) + 5] = (30, 30, 30)
     radius = 0.48 * (dx + dy) / 2
     for k, col in (stones or {}).items():
-        r, c = divmod(k, COLS)
+        r, c = (k - 342, COLS) if k >= 342 else divmod(k, COLS)   # 342 + row: the T line
         cx, cy = x0 + dx * c, y0 + dy * r
         a, b, c0, d0 = int(cy - radius) - 2, int(cy + radius) + 3, int(cx - radius) - 2, int(cx + radius) + 3
         yy, xx = np.mgrid[a:b, c0:d0]
@@ -117,8 +117,8 @@ def make_lesson(stones=None, size=(720, 1154), x0=252.5, y0=36.9, dx=36.05, dy=N
 
 
 def truth(stones):
-    """The 342 character string a perfect reader gives for these stones."""
-    s = ['.'] * (19 * COLS)
+    """The 361 character string a perfect reader gives for these stones: 342 points of A..S, then the T line."""
+    s = ['.'] * (19 * COLS + 19)
     for k, v in stones.items():
         s[k] = v
     return ''.join(s)
