@@ -145,7 +145,10 @@ def build_tree(vids):
         d['pos']=''.join(sorted('%s%d'%(c,q) for q,c in n['pos']));out.append(d)
     return out
 # ---- 分组合成 SGF ----
-L='ABCDEFGHJKLMNOPQRST';gtp=lambda k:L[k%C]+str(19-k//C);sg=lambda k:chr(97+k%C)+chr(97+k//C)
+L='ABCDEFGHJKLMNOPQRST'
+def xy(k):return (18,k-342) if k>=342 else (k%C,k//C)   # point index -> (column, row); the T line, read later, is 342+row so older caches keep their numbers
+def kidx(x,y):return 342+y if x==18 else y*C+x
+gtp=lambda k:L[xy(k)[0]]+str(19-xy(k)[1]);sg=lambda k:chr(97+xy(k)[0])+chr(97+xy(k)[1])
 sg_=lambda m:chr(97+L.index(m[0]))+chr(97+19-int(m[1:]))
 CN={'B':'黑','W':'白'}
 FIRED=Counter()   # which typo rules fired while merging the current group (written to fixlog_<group>.json)
@@ -343,7 +346,7 @@ def _pos_play(pos,p,col):
     bd={int(t[1:]):t[0] for t in re.findall(r'[BW]\d+',pos)}
     if p in bd:return None
     bd[p]=col
-    nbs=lambda q:[a+b*C for a,b in ((q%C+1,q//C),(q%C-1,q//C),(q%C,q//C+1),(q%C,q//C-1)) if 0<=a<C and 0<=b<C]
+    nbs=lambda q:[kidx(a,b) for a,b in ((xy(q)[0]+1,xy(q)[1]),(xy(q)[0]-1,xy(q)[1]),(xy(q)[0],xy(q)[1]+1),(xy(q)[0],xy(q)[1]-1)) if 0<=a<=18 and 0<=b<19]
     def libs(q):
         c,seen,st,lib=bd[q],{q},[q],False
         while st:

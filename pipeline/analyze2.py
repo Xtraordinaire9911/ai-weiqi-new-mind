@@ -32,6 +32,11 @@ L = 'ABCDEFGHJKLMNOPQRST'
 C = 18  # columns of the recognised board (see board.py)
 
 
+def xy(k):
+    """Point index -> (column, row). Columns A..S are row*18+col; the T line, read later, is 342+row."""
+    return (18, k - 342) if k >= 342 else (k % C, k // C)
+
+
 # ---------------------------------------------------------------- configuration (env overrides, defaults = the original install)
 
 def cfg():
@@ -200,18 +205,18 @@ def region(N):
         if n['dead']:
             continue
         if n['mv'] is not None:
-            cs.add((n['mv'][0] % C, n['mv'][0] // C))
+            cs.add(xy(n['mv'][0]))
         elif n['par'] == 0:
             for t in re.findall(r'[BW]\d+', n['pos']):
                 k = int(t[1:])
-                cs.add((k % C, k // C))
+                cs.add(xy(k))
     if not cs:
         return None
     xs = sorted(c for c, _ in cs)
     ys = sorted(r for _, r in cs)
     pc = lambda a, p: a[min(len(a) - 1, int(len(a) * p))]
     x0 = max(0, pc(xs, .03) - 2)
-    x1 = min(17, pc(xs, .97) + 2)
+    x1 = min(18, pc(xs, .97) + 2)   # the T line is read now (342+row), so the region may reach it
     y0 = max(0, pc(ys, .03) - 2)
     y1 = min(18, pc(ys, .97) + 2)
     if x0 <= 3:
@@ -219,7 +224,7 @@ def region(N):
     if y1 >= 15:
         y1 = 18
     if x1 >= 14:
-        x1 = 17
+        x1 = 18
     if y0 <= 3:
         y0 = 0
     return dict(x0=x0, x1=x1, y0=y0, y1=y1)
@@ -238,7 +243,7 @@ def parse_pos(pos):
     d = {}
     for t in re.findall(r'[BW]\d+', pos):
         k = int(t[1:])
-        d[(k % C, k // C)] = t[0]
+        d[xy(k)] = t[0]
     return d
 
 
@@ -259,7 +264,7 @@ def stones_at(N, i):
     ri, p = path_of(N, i)
     d = dict(parse_pos(N[ri]['pos']))
     for j in p:
-        d[(N[j]['mv'][0] % C, N[j]['mv'][0] // C)] = N[j]['mv'][1]
+        d[xy(N[j]['mv'][0])] = N[j]['mv'][1]
     return d
 
 
@@ -267,8 +272,8 @@ def query(N, R, allow, i, ctx, qid, visits):
     """KataGo request for node i. ctx=False drops the stones outside the region (the 'without outside influence' control)."""
     ri, p = path_of(N, i)
     ini = [[v, gtp(*k)] for k, v in parse_pos(N[ri]['pos']).items() if ctx or inreg(R, *k)]
-    mv = [[N[j]['mv'][1], gtp(N[j]['mv'][0] % C, N[j]['mv'][0] // C)] for j in p
-          if (ctx or inreg(R, N[j]['mv'][0] % C, N[j]['mv'][0] // C))]
+    mv = [[N[j]['mv'][1], gtp(*xy(N[j]['mv'][0]))] for j in p
+          if (ctx or inreg(R, *xy(N[j]['mv'][0])))]
     req = {'id': qid, 'initialStones': ini, 'moves': mv, 'rules': 'japanese', 'komi': 6.5, 'boardXSize': 19, 'boardYSize': 19,
            'analyzeTurns': [len(mv)], 'maxVisits': visits,
            'allowMoves': [{'player': 'B', 'moves': allow, 'untilDepth': 40}, {'player': 'W', 'moves': allow, 'untilDepth': 40}]}
@@ -431,7 +436,7 @@ def search_nodes(eng, N, R, allow, nodes, VB, VF, conv, done, save, prog, window
                 continue
             if N[ch]['mv'][1] != a['turn']:
                 continue  # a teacher move of the side not to move cannot be scored for this side (the sign would be wrong)
-            m = gtp(N[ch]['mv'][0] % C, N[ch]['mv'][0] // C)
+            m = gtp(*xy(N[ch]['mv'][0]))
             cm = next((x for x in a['cand'] if x['m'] == m), None)
             if cm and cm['v'] >= max(10, .1 * tv):
                 continue

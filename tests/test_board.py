@@ -23,9 +23,14 @@ def good_frames(n=100, stones=STONES):
 
 def test_read_board_returns_the_stones_where_they_are():
     s = board.read_board(make_frame(STONES))
-    assert len(s) == 342
+    assert len(s) == 361   # 342 points of A..S, then the T line
     assert s[69] == "B" and s[106] == "W" and s[52] == "B" and s[87] == "W"
-    assert s.count(".") == 342 - 4
+    assert s.count(".") == 361 - 4
+
+
+def test_read_board_reads_the_t_line():
+    s = board.read_board(make_frame({342 + 15: "B", 342 + 3: "W"}))   # T4 black, T16 white
+    assert s[357] == "B" and s[345] == "W" and s.count(".") == 361 - 2
 
 
 def test_board_visible_needs_the_wood_colour():
