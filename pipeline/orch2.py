@@ -239,8 +239,12 @@ def merge(N,A,vids,name,summ='',KP={},textmove=None):
         n=N[k];s=''
         if n['mv']:s+='%s[%s]'%(n['mv'][1],sg(n['mv'][0]))
         elif k:
-            st={'B':[],'W':[]}
-            for t_ in re.findall(r'[BW]\d+',n['pos']):st[t_[0]].append(sg(int(t_[1:])))
+            st={'B':[],'W':[],'E':[]}
+            own={int(t_[1:]):t_[0] for t_ in re.findall(r'[BW]\d+',n['pos'])}
+            up={} if n['par'] in (0,None) else {int(t_[1:]):t_[0] for t_ in re.findall(r'[BW]\d+',N[n['par']]['pos'])}   # below a move: only the difference (AE takes stones away)
+            for q,c in own.items():
+                if up.get(q)!=c:st[c].append(sg(q))
+            st['E']=[sg(q) for q in up if q not in own]
             s+=''.join('A%s'%c+''.join('[%s]'%p for p in v) for c,v in st.items() if v)
         t,f=teacher(k);txt=''
         aitxt,an=ai(k) if k else ('','')   # node 0 is the empty board: a local search there only compares empty corners (目外 showed "R15 best"), so no AI text
@@ -377,29 +381,37 @@ def apply_treefix(N,name,idxs):
       label    name of the variation that starts at node id (text), written as SGF N[] and listed by the viewer
       insert   moves the board reader missed just BEFORE node id (e.g. a throw-in captured at once): they go between its
                parent and it, and the positions below are replayed
-    Ops are applied in file order; append/graft add nodes at the end of N, so earlier ids never change."""
+      reparent node id and everything below it hang under node 'under' (a reply that belongs to another move); replayed
+      time     the video moment of node id is t seconds (video idx vi): a span read in the wrong part of the video
+      fold     the moves from node 'into' (a start position) down to node id were the teacher arranging the board: 'into'
+               gets the position of id, the children of id hang under it, the nodes in between are dropped
+      setup    node id is a position the teacher arranged (a hypothetical swap), not a move: it is written as a set-up
+               (AB/AW/AE against its parent) and the next move may be of either colour
+    Ops are applied in file order and each is located just before it is applied, so an op may name a node an earlier op
+    made (by its pos key); append/graft add nodes at the end of N, so earlier ids never change."""
     F=read_json(os.path.join(W,'treefix_'+safe_name(name)+'.json'),default=None)
     if not isinstance(F,dict):return {}
-    pk={}
-    for n in N:
-        if not n['dead']:pk.setdefault(pos_key(n),n['id'])
+    OPS=('dead','move','text_to','append','graft','label','insert','reparent','time','fold','setup')
     def where(i,g):   # node id for (id, guard): the id itself while it still holds that position, else the node that does
         if isinstance(i,int) and 0<=i<len(N) and not N[i]['dead'] and pos_key(N[i])==g:return i
-        return pk.get(g)
-    good=[]
-    for o in F.get('ops',[]):
-        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft','label','insert'):
-            log('B WARN',name,'treefix op unknown, skipped:',o);continue
+        return next((n['id'] for n in N if not n['dead'] and pos_key(n)==g),None)
+    def resolve(o):   # the op with its node ids located in the tree as it is now; None when it does not fit
+        if not isinstance(o,dict) or o.get('op') not in OPS:
+            log('B WARN',name,'treefix op unknown, skipped:',o);return None
         o=dict(o,id=where(o.get('id'),o.get('guard')))
-        if o['op']=='graft':o['under']=where(o.get('under'),o.get('guard_under'))
-        if o['op']=='text_to':o['to']=where(o.get('to'),o.get('guard_to'))
+        for k in ('under','to','into'):
+            if k in o or 'guard_'+k in o:o[k]=where(o.get(k),o.get('guard_'+k))
         if o['op'] in ('append','graft','insert'):
             if any(m[2] not in idxs for m in o.get('moves',[])):
-                log('B WARN',name,'treefix op names a video that is not in this group, skipped:',o);continue
+                log('B WARN',name,'treefix op names a video that is not in this group, skipped:',o);return None
             o['moves']=[[m[0],m[1],idxs.index(m[2]),m[3]] for m in o.get('moves',[])]
-        if not o['id'] or (o['op']=='graft' and o['under'] is None) or (o['op']=='text_to' and o['to'] is None):
-            log('B WARN',name,'treefix op does not fit the tree, skipped:',o);continue
-        good.append(o)
+        if o['op']=='time' and o.get('vi',idxs[0]) not in idxs:
+            log('B WARN',name,'treefix op names a video that is not in this group, skipped:',o);return None
+        need={'graft':'under','reparent':'under','text_to':'to','fold':'into'}.get(o['op'])
+        if o['id'] is None or (need and o.get(need) is None):
+            log('B WARN',name,'treefix op does not fit the tree, skipped:',o);return None
+        return o
+    good=0
     tm={}
     def below(k):
         st,out=[k],[]
@@ -424,8 +436,10 @@ def apply_treefix(N,name,idxs):
                 for w in below(u):N[w]['dead']=True
                 continue
             N[u]['pos']=np_
-    for o in good:
-        k=o['id']
+    for o in F.get('ops',[]):
+        o=resolve(o)
+        if o is None:continue
+        good+=1;k=o['id']
         if o['op']=='dead':
             for u in below(k):N[u]['dead']=True   # the whole subtree: region() and branch_nodes() look at each node's own flag
         elif o['op']=='text_to':tm[k]=o['to']
@@ -449,10 +463,29 @@ def apply_treefix(N,name,idxs):
                 log('B WARN',name,'treefix insert before node',k,'has an illegal move, skipped');continue
             N[par]['ch'].remove(k);N[last]['ch'].append(k);N[k]['par']=last
             replay(k)
+        elif o['op']=='reparent':
+            u=o['under']
+            if u in below(k):log('B WARN',name,'treefix reparent of node',k,'under its own subtree, skipped');continue
+            N[N[k]['par']]['ch'].remove(k);N[u]['ch'].append(k);N[k]['par']=u
+            replay(k)
+        elif o['op']=='time':
+            N[k]['v']=[[float(o['t']),float(o['t'])+DT,idxs.index(o.get('vi',idxs[0]))]]
+        elif o['op']=='fold':
+            s_=o['into'];path=[];q=k
+            while q is not None and q!=s_:path.append(q);q=N[q]['par']
+            if q!=s_:log('B WARN',name,'treefix fold: node',s_,'is not above node',k,'- skipped');continue
+            N[s_]['pos']=N[k]['pos']
+            for q in path:N[q]['dead']=True;N[s_]['v']=sorted(N[s_]['v']+N[q]['v'])
+            N[s_]['ch']=[c for c in N[s_]['ch'] if c not in path]
+            for c in N[k]['ch']:N[c]['par']=s_;N[s_]['ch'].append(c);N[c]['dead']=False
+            N[k]['ch']=[]
+            for c in list(N[s_]['ch']):replay(c)
+        elif o['op']=='setup':
+            N[k]['mv']=None;N[k]['setup']=True
         else:
             N[k]['mv']=[int(o['mv'][0]),o['mv'][1]]
             replay(k)
-    if good:log('B',name,'treefix applied:',len(good),'of',len(F.get('ops',[])),'ops')
+    if good:log('B',name,'treefix applied:',good,'of',len(F.get('ops',[])),'ops')
     return tm
 def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
     """Build one group. dry=True does everything in memory and writes nothing (not even caches): it only says what would happen to the SGF."""
