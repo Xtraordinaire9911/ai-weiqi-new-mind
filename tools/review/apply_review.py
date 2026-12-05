@@ -108,7 +108,7 @@ def main():
                 if not txt:
                     continue
                 new = {'op': 'label', 'id': k, 'guard': pos_key(N[k]), 'text': txt[:24]}
-            elif op in ('append', 'graft'):
+            elif op in ('append', 'graft', 'insert'):
                 mvs, ok = [], True
                 for mv in fx.get('moves') or []:
                     m = re.fullmatch(r'([A-HJ-T])(\d{1,2})', str(mv.get('point', '')).upper())
@@ -122,12 +122,12 @@ def main():
                         ok = False
                         break
                     mvs.append([(19 - int(m.group(2))) * C + L.index(m.group(1)), col, G['videos'][vn - 1]['idx'], int(at.group(2)) * 60 + float(at.group(3))])   # video by its index.json idx, so a regrouping cannot point to another video
-                if not ok or (op == 'append' and not mvs):
+                if not ok or (op in ('append', 'insert') and not mvs):
                     report['manual'].append({'key': key, 'node': sid, 'fix': fx, 'problem': 'moves not usable (point, colour or time)'})
                     rep['manual'] += 1
                     continue
-                if op == 'append':
-                    new = {'op': 'append', 'id': k, 'guard': pos_key(N[k]), 'moves': mvs}
+                if op in ('append', 'insert'):
+                    new = {'op': op, 'id': k, 'guard': pos_key(N[k]), 'moves': mvs}
                 else:
                     ku = mp.get(str(fx.get('under')))
                     if ku is None:
@@ -157,7 +157,7 @@ def main():
             cur = json.load(open(tf, encoding='utf-8')) if os.path.exists(tf) else {'ops': []}
             have = {json.dumps(o, sort_keys=True) for o in cur['ops']}
             cur['ops'] += [o for o in ops.values() if json.dumps(o, sort_keys=True) not in have]
-            order = {'move': 0, 'append': 1, 'graft': 2, 'dead': 3, 'text_to': 4, 'label': 5}   # a graft must see its subtree alive; moves first so appends play on the corrected line
+            order = {'move': 0, 'insert': 0, 'append': 1, 'graft': 2, 'dead': 3, 'text_to': 4, 'label': 5}   # a graft must see its subtree alive; moves first so appends play on the corrected line
             cur['ops'].sort(key=lambda o: order.get(o['op'], 9))
             cur['source'] = 'D:\\tmp\\review (adjudicated review against the videos)'
             wjson(tf, cur)

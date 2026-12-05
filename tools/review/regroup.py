@@ -14,17 +14,11 @@ W = r'D:\tmp\work'
 PLAN = os.path.join(PROJ, 'data', 'sources', 'chenlintao', 'plan.json')
 DRY = '--dry-run' in sys.argv
 RENAME = {
-    '无忧角': '小目守角-无忧角',
-    '守角-大飞守角与AI推崇守角': '小目守角-二间跳守角(AI推崇)',
-    '点角与目外-芈刀大斜': '目外定式-大斜',
-    '星位-碰': '小目-星位碰',
-    '小目-小飞挂-小飞与小尖': '小目-小飞挂-小飞小尖与尖顶拆二靠压',
-    '星位-双飞燕': '星位-双飞燕(含脱先后点三三)',
+    '小目-小飞挂-三间低夹': '小目-小飞挂-三间低夹与三间高夹',
+    '小目-高挂-妖刀': '小目-高挂-妖刀与三间高夹',
 }
 SPLIT = {   # parent: (videos that stay, new group, its videos)
-    '星位-小飞挂-单关守角': ([4, 5], '小目守角-单关守角', [45]),
-    '星位-小飞挂-大飞守角': ([14], '小目守角-大飞守角', [46]),
-    '星位-点三三': ([19, 20, 21, 22, 23], '三三定式', [48]),
+    '星位-点三三': ([20, 21, 22, 23], '星位-托角与一间高挂', [19]),
 }
 CACHE = ['g_{}.n.json', 'g_{}.a2.json', 'kp_{}.json', 'kpin_{}.json', 'kpin_{}.meta.json', 'summary_{}.md', 'treefix_{}.json',
          'status_{}.json', 'fixlog_{}.json']
@@ -45,8 +39,7 @@ def main():
         if name in SPLIT:
             keep, new, nv = SPLIT[name]
             assert sorted(keep + nv) == sorted(idxs), name
-            out.append([name, keep])
-            out.append([new, nv])
+            out.extend([[new, nv], [name, keep]] if min(nv) < min(keep) else [[name, keep], [new, nv]])
             for pat in ('kp_{}.json', 'treefix_{}.json'):   # notes and fixes follow by position; ops whose position is not in the new tree are skipped
                 src = os.path.join(W, pat.format(safe(name)))
                 if os.path.exists(src):

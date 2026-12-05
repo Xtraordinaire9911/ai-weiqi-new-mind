@@ -372,6 +372,8 @@ def apply_treefix(N,name,idxs):
                really the position after node 'under' plus the optional moves: its continuation is hung there.
                Only done when the positions are equal; video spans of node id move along, so its teacher text follows.
       label    name of the variation that starts at node id (text), written as SGF N[] and listed by the viewer
+      insert   moves the board reader missed just BEFORE node id (e.g. a throw-in captured at once): they go between its
+               parent and it, and the positions below are replayed
     Ops are applied in file order; append/graft add nodes at the end of N, so earlier ids never change."""
     F=read_json(os.path.join(W,'treefix_'+safe_name(name)+'.json'),default=None)
     if not isinstance(F,dict):return {}
@@ -383,12 +385,12 @@ def apply_treefix(N,name,idxs):
         return pk.get(g)
     good=[]
     for o in F.get('ops',[]):
-        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft','label'):
+        if not isinstance(o,dict) or o.get('op') not in ('dead','move','text_to','append','graft','label','insert'):
             log('B WARN',name,'treefix op unknown, skipped:',o);continue
         o=dict(o,id=where(o.get('id'),o.get('guard')))
         if o['op']=='graft':o['under']=where(o.get('under'),o.get('guard_under'))
         if o['op']=='text_to':o['to']=where(o.get('to'),o.get('guard_to'))
-        if o['op'] in ('append','graft'):
+        if o['op'] in ('append','graft','insert'):
             if any(m[2] not in idxs for m in o.get('moves',[])):
                 log('B WARN',name,'treefix op names a video that is not in this group, skipped:',o);continue
             o['moves']=[[m[0],m[1],idxs.index(m[2]),m[3]] for m in o.get('moves',[])]
@@ -410,6 +412,15 @@ def apply_treefix(N,name,idxs):
                 N[par]['ch'].append(nxt)
             par=nxt
         return par
+    def replay(k):   # positions of k and everything below it after a change above them; an illegal move drops its subtree
+        for u in below(k):
+            if N[u]['dead'] or not N[u]['mv']:continue
+            np_=_pos_play(N[N[u]['par']]['pos'],*N[u]['mv'])
+            if np_ is None:
+                log('B WARN',name,'treefix: the move of node',u,'is illegal after the correction, its subtree is dropped')
+                for w in below(u):N[w]['dead']=True
+                continue
+            N[u]['pos']=np_
     for o in good:
         k=o['id']
         if o['op']=='dead':
@@ -424,16 +435,20 @@ def apply_treefix(N,name,idxs):
                 log('B WARN',name,'treefix graft of node',k,'under',o['under'],'skipped: the positions differ');continue
             for c in N[k]['ch']:N[c]['par']=last;N[last]['ch'].append(c)
             N[last]['v']=sorted(N[last]['v']+N[k]['v']);N[k]['ch']=[];N[k]['v']=[];N[k]['dead']=True
+        elif o['op']=='insert':
+            par=N[k]['par'];last=par
+            for p,col,vi,t in o.get('moves',[]):
+                pos=_pos_play(N[last]['pos'],p,col)
+                if pos is None:last=None;break
+                nn=len(N);N.append({'id':nn,'par':last,'mv':[p,col],'v':[[t,t+DT,vi]],'ch':[],'dead':False,'setup':False,'n':len(re.findall(r'[BW]',pos)),'pos':pos})
+                N[last]['ch'].append(nn);last=nn
+            if last is None or last==par:
+                log('B WARN',name,'treefix insert before node',k,'has an illegal move, skipped');continue
+            N[par]['ch'].remove(k);N[last]['ch'].append(k);N[k]['par']=last
+            replay(k)
         else:
             N[k]['mv']=[int(o['mv'][0]),o['mv'][1]]
-            for u in below(k):
-                if N[u]['dead'] or not N[u]['mv']:continue
-                np_=_pos_play(N[N[u]['par']]['pos'],*N[u]['mv'])
-                if np_ is None:
-                    log('B WARN',name,'treefix: the move of node',u,'is illegal after the correction, its subtree is dropped')
-                    for w in below(u):N[w]['dead']=True
-                    continue
-                N[u]['pos']=np_
+            replay(k)
     if good:log('B',name,'treefix applied:',len(good),'of',len(F.get('ops',[])),'ops')
     return tm
 def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
