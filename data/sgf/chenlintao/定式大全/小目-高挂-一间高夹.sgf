@@ -1,4 +1,4 @@
-(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[小目-高挂-一间高夹]PC[陈林涛 BV19c411f7ES]AP[ai-weiqi-new-mind:0.1]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[cp]AW[ep]PL[B]C[【起手局面】黑C4 白E4
+(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[小目-高挂-一间高夹]PC[陈林涛 BV19c411f7ES]AP[ai-weiqi-new-mind:0.2]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[cp]AW[ep]PL[B]C[【起手局面】黑C4 白E4
 【老师讲解 @0|0:00】(讲解文字已省略,点时间链接看视频)
 【要点与考量】一间高夹因为后续手段有限，变化不多；白的应对有托角、跳、大飞、外靠和飞五类；托角是最正常的
 【AI局部评估】黑先。只在本定式涉及的区域内搜索,不看全盘胜率;数字=比局部最优差几目(0最优,越负越差)。局部最优⟨C6⟩;候选: ⟨C6⟩最优/先验0% ⟨E3⟩-0.8目/先验60% ⟨G3⟩-0.8目/先验0% ⟨G4⟩-1.0目(老师走的) ⟨G4⟩-1.2目(老师走的)

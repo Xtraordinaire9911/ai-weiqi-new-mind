@@ -1,4 +1,4 @@
-(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[避雷-26-气势磅礴的五五AI时代如何简明应对呢]PC[陈林涛 BV1Yx4y137wP]AP[ai-weiqi-new-mind:0.1]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[eo]PL[W]C[【起手局面】黑E5
+(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5]GN[避雷-26-气势磅礴的五五AI时代如何简明应对呢]PC[陈林涛 BV1Yx4y137wP]AP[ai-weiqi-new-mind:0.2]CP[Based on ai-weiqi-new-mind by Xtraordinaire9911 (https://github.com/Xtraordinaire9911/ai-weiqi-new-mind), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.]SO[https://github.com/Xtraordinaire9911/ai-weiqi-new-mind]AB[eo]PL[W]C[【起手局面】黑E5
 【老师讲解 @0|0:00】(讲解文字已省略,点时间链接看视频)
 【要点与考量】五五较少见，现在看稍亏。白最简明是走三三或两个小目点，走星位针锋相对也行，黑难有特别便宜的变化。
 【AI局部评估】白先。只在本定式涉及的区域内搜索,不看全盘胜率;数字=比局部最优差几目(0最优,越负越差)。局部最优⟨C4⟩;候选: ⟨C4⟩最优/先验30% ⟨D3⟩+0.0目/先验30% ⟨Q3⟩-0.3目/先验3% ⟨R4⟩-0.3目/先验3% ⟨Q5⟩-0.3目/先验0% ⟨R5⟩-0.3目/先验0%
