@@ -3,3 +3,6 @@
 # SGF files into CRLF and make the packed copy depend on whose machine built it.
 *.sgf text eol=lf
 data/library.js text eol=lf
+*.bat text eol=crlf
+*.command text eol=lf
+*.sh text eol=lf

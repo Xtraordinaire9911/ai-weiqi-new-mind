@@ -6,6 +6,98 @@ A study library of Go joseki, trick openings and trap avoidance: a teacher's vid
 
 <p align="center"><img src="docs/img/browse.gif" width="820" alt="按名字进入变化并逐手播放 / Entering a named variation and stepping through it"></p>
 
+**[→ 快速上手：一步一步打开使用 / Getting started, step by step](#快速上手--getting-started)**
+
+## 快速上手 / Getting started
+
+不需要懂编程，也不需要联网安装任何东西。按下面 4 步做，大约 3 分钟。
+
+You need no programming and no installation from the internet. Follow the 4 steps below; it takes about 3 minutes.
+
+> ⚠️ 在 GitHub 网页上点 `index.html` 只会看到一堆代码，那不是打开方式。必须先下载到自己电脑上。
+>
+> ⚠️ Clicking `index.html` on the GitHub web page only shows code; that is not how to open it. Download it to your computer first.
+
+### 第 1 步：下载 / Step 1: download
+
+1. 在本页顶部找到绿色的 **`<> Code`** 按钮，点一下。
+
+   Find the green **`<> Code`** button at the top of this page and click it.
+
+2. 在弹出的菜单最下面点 **Download ZIP**。浏览器会下载一个名为 `ai-weiqi-new-mind-main.zip` 的文件，通常在“下载”文件夹里。
+
+   At the bottom of the menu, click **Download ZIP**. Your browser downloads a file named `ai-weiqi-new-mind-main.zip`, usually into your Downloads folder.
+
+### 第 2 步：解压 / Step 2: unpack
+
+**一定要先解压**。直接在压缩包里双击文件，打开的是一个缺了数据的临时副本，页面会是空的。
+
+**Unpack it first.** Double-clicking a file inside the ZIP opens a temporary copy without the data, and the page stays empty.
+
+| 系统 / System | 怎么做 / How |
+|---|---|
+| Windows | 右键点 ZIP 文件 → **全部解压缩…** → **解压缩**。 / Right-click the ZIP → **Extract All…** → **Extract**. |
+| macOS | 双击 ZIP 文件，旁边会出现同名文件夹。 / Double-click the ZIP; a folder with the same name appears next to it. |
+| Linux | 右键 → **在此处解压**，或在终端运行 `unzip ai-weiqi-new-mind-main.zip`。 / Right-click → **Extract Here**, or run `unzip ai-weiqi-new-mind-main.zip` in a terminal. |
+
+解压后打开文件夹 `ai-weiqi-new-mind-main`，里面能看到 `index.html`、`start-windows.bat` 等文件，就对了。
+
+Open the folder `ai-weiqi-new-mind-main`; if you see `index.html`, `start-windows.bat` and the other files, you are in the right place.
+
+### 第 3 步：打开 / Step 3: open
+
+| 系统 / System | 双击这个文件 / Double-click this file | 第一次会遇到 / The first time |
+|---|---|---|
+| Windows | `start-windows.bat` | 如果出现蓝色的“Windows 已保护你的电脑”，点 **更多信息** → **仍要运行**。 / If a blue "Windows protected your PC" box appears, click **More info** → **Run anyway**. |
+| macOS | `start-mac.command` | 如果提示“无法打开，因为来自身份不明的开发者”，改为按住 Control 键点这个文件 → **打开** → 再点 **打开**。 / If it says it "cannot be opened because it is from an unidentified developer", Control-click the file → **Open** → **Open** again. |
+| Linux | 在这个文件夹里打开终端，运行 `sh start-linux.sh` / Open a terminal in this folder and run `sh start-linux.sh` | 无 / Nothing special. |
+
+会弹出一个黑色小窗口，显示“定式库已启动”，几秒后浏览器自动打开定式库。**用的时候别关这个黑窗口**，用完再关。
+
+A small black window appears saying "The joseki library is running", and a few seconds later your browser opens the library. **Keep that black window open while you use it**, and close it when you are done.
+
+<details>
+<summary><b>提示“没有找到 Python”怎么办 / What if it says Python was not found</b></summary>
+
+不装也能用：脚本会直接用浏览器打开 `index.html`，功能一样。你也可以自己双击 `index.html`。推荐用 Chrome 或 Edge 浏览器。
+
+It still works without it: the script opens `index.html` in your browser directly, with the same features. You can also double-click `index.html` yourself. Chrome or Edge is recommended.
+
+想装的话：到 https://www.python.org/downloads/ 下载安装。Windows 安装时**务必勾选**第一页下方的 **Add python.exe to PATH**。macOS 和大多数 Linux 已经自带 Python 3。
+
+If you want to install it: download it from https://www.python.org/downloads/ . On Windows, **tick** **Add python.exe to PATH** at the bottom of the first installer page. macOS and most Linux systems already have Python 3.
+
+</details>
+
+### 第 4 步：开始学 / Step 4: start studying
+
+1. 左边是定式列表，按系列分组。点一个名字，例如“星位-点三三”。
+
+   On the left is the list of joseki, grouped by series. Click a name, for example 星位-点三三.
+
+2. 右边“变化”列表里点一个变化（例如【点三三】），或用键盘 ↑↓ 选择、→ 进入。
+
+   In the 变化 (variations) list on the right, click one (for example 【点三三】), or choose with ↑↓ and enter with →.
+
+3. 用 ← → 或棋盘下方的按钮一手一手前进后退。右边会显示这一手的要点、AI 评估，点 ▶ 时间可以跳到视频里老师讲这一手的地方。
+
+   Step with ← → or the buttons under the board. The right side shows the key points and the AI evaluation of the move; click a ▶ time to jump to that moment of the teacher's video.
+
+4. 鼠标停在蓝色虚线圈上可以预览老师的整条变化，停在半透明棋子上可以看 AI 的下法。
+
+   Hover a blue dashed ring to preview the teacher's whole line, or a translucent stone to see the AI's line.
+
+### 常见问题 / Troubleshooting
+
+| 现象 / What you see | 原因与解决 / Cause and fix |
+|---|---|
+| 页面是空白的，左边没有定式 / The page is blank, no joseki on the left | 多半是没解压就打开了。回到第 2 步解压后再打开。 / Most likely it was opened inside the ZIP. Go back to step 2, unpack, then open. |
+| 双击 `.bat` 后窗口一闪就没了 / The `.bat` window flashes and closes | 右键 `start-windows.bat` → **在终端中打开**（或先打开“命令提示符”，把文件拖进去回车），就能看到提示。 / Right-click `start-windows.bat` → **Open in Terminal** (or open Command Prompt, drag the file in and press Enter) to read the message. |
+| 浏览器没自动打开 / No browser opened | 把黑窗口里的地址（例如 `http://127.0.0.1:8765/`）复制到浏览器地址栏。 / Copy the address in the black window (for example `http://127.0.0.1:8765/`) into the browser's address bar. |
+| 页面顶部出现“有新版本，点这里更新” / "有新版本，点这里更新" appears at the top | 点一下即可，这是更新查看器的提示。 / Click it; it updates the viewer. |
+| 想在手机上用 / You want it on a phone | 手机上打开本地文件不方便，见 [docs/MOBILE-AND-HOSTING.md](docs/MOBILE-AND-HOSTING.md)。 / Opening local files on a phone is awkward; see [docs/MOBILE-AND-HOSTING.md](docs/MOBILE-AND-HOSTING.md). |
+| 想用别的软件看棋谱 / You want the game records in another program | `data/sgf/` 里的 SGF 文件可以用 Sabaki、Lizzie 等软件打开。 / The SGF files in `data/sgf/` open in Sabaki, Lizzie and similar programs. |
+
 ## 一眼看懂 / At a glance
 
 | | |
@@ -87,11 +179,7 @@ The pipeline lives in `pipeline/`: `orch2.py` downloads, transcribes, reads the 
 
 Keyboard: ←→ step, ↑↓ choose a variation. The top left shows the interface version and the data time.
 
-## 使用 / Usage
-
-双击 `index.html` 即可离线使用，数据在 `data/library.js`。如果浏览器限制 `file://`，运行 `python pipeline/serve.py`，然后打开 http://localhost:8765 。SGF 在 `data/sgf/` 下，也可以用 Sabaki、Lizzie 等软件打开。
-
-Double-click `index.html` to use it offline; the data is in `data/library.js`. If your browser restricts `file://`, run `python pipeline/serve.py` and open http://localhost:8765 . The SGF files under `data/sgf/` also open in Sabaki, Lizzie and similar programs.
+## 文件夹 / Folders
 
 | 路径 / Path | 说明 / What it is |
 |---|---|
