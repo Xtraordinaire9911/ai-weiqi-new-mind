@@ -112,6 +112,7 @@ If you want to install it: download it from https://www.python.org/downloads/ . 
 | 系列 / Series | 分组 / Groups | 说明 / Notes |
 |---|---|---|
 | 陈林涛《定式大全》 | 35 | 星位、小目、高目各类挂角与夹击，小目守角，三三与目外定式；变化按名字列出，例如“点三三”“芈氏飞刀:小尖” / Star point, 3-4 point and high point approaches and pincers; 3-4 point enclosures, 3-3 and 5-3 point joseki; variations are listed by name |
+| 胡耀宇《芈氏飞刀》 | 1 | 芈氏飞刀的详细分析，按变化名列出；接在《定式大全》的点三三之后学 / A detailed analysis of 芈氏飞刀 (the Mi Yuting flying knife), listed by variation name; study it after the 点三三 part of 《定式大全》 |
 | 陈林涛《套路研究》 | 18 | AI 时代的新下法与应对，一个视频一个 SGF / New AI-era moves and answers, one SGF per video |
 | 陈林涛《避雷》 | 45 | 骗招与无理手的简明应对，一个视频一个 SGF / Simple answers to traps and overplays, one SGF per video |
 
@@ -192,9 +193,9 @@ Keyboard: ←→ step, ↑↓ choose a variation. The top left shows the interfa
 
 ## 内容来源与版权 / Content sources and copyright
 
-老师讲解来自 B 站 UP 主 **陈林涛** 公开视频的语音转写。视频和讲解的版权归原作者，讲解文字不在本仓库任何许可证的范围内，仅用于个人学习研究；**原作者或权利人提出要求时会立即移除**。README 里的动图隐藏了讲解文字。仓库不含视频、KataGo 程序和权重。
+老师讲解来自 B 站 UP 主 **陈林涛** 的公开视频，以及 **胡耀宇** 老师在 B 站频道“围棋研究室”发布的芈氏飞刀讲解视频的语音转写。视频和讲解的版权归原作者，讲解文字不在本仓库任何许可证的范围内，仅用于个人学习研究；**原作者或权利人提出要求时会立即移除**。README 里的动图隐藏了讲解文字。仓库不含视频、KataGo 程序和权重。
 
-The teacher's words come from transcribing the public videos of the Bilibili uploader **陈林涛** (Chen Lintao). The copyright of the videos and the commentary stays with the author; the commentary text is outside every license of this repository and is used for personal study only. **It will be removed at once if the author or rights holder asks.** The animations in this README hide the commentary. No videos, KataGo program or weights are included.
+The teacher's words come from transcribing the public videos of the Bilibili uploader **陈林涛** (Chen Lintao) and the 芈氏飞刀 lesson by **胡耀宇** (Hu Yaoyu) published on the Bilibili channel 围棋研究室. The copyright of the videos and the commentary stays with the author; the commentary text is outside every license of this repository and is used for personal study only. **It will be removed at once if the author or rights holder asks.** The animations in this README hide the commentary. No videos, KataGo program or weights are included.
 
 ## 许可证与署名 / License and credit
 
