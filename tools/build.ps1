@@ -8,11 +8,12 @@ $cols=@()
 # Credit header for every generated SGF root: AP (application), CP (copyright and license line) and SO (source), so the credit travels with the file. Keep the wording in sync with NOTICE.md and pipeline/orch2.py.
 $repoUrl='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind'
 $ver=if(Test-Path "$root\VERSION"){(Get-Content -Raw "$root\VERSION").Trim()}else{'unknown'}
-$creditCp="Based on ai-weiqi-new-mind by Xtraordinaire9911 ($repoUrl), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses."
-$credit="AP[$(Esc "ai-weiqi-new-mind:$ver")]CP[$(Esc $creditCp)]SO[$(Esc $repoUrl)]"
+# {0} = the teacher of the source (plan.json name)
+$creditCp="Based on ai-weiqi-new-mind by Xtraordinaire9911 ($repoUrl), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to {0} and is not covered by these licenses."
 foreach($sd in Get-ChildItem "$root\data\sources" -Directory){
   $plan=Get-Content -Raw -Encoding utf8 "$($sd.FullName)\plan.json"|ConvertFrom-Json
   $idx=Get-Content -Raw -Encoding utf8 "$($sd.FullName)\index.json"|ConvertFrom-Json
+  $credit="AP[$(Esc "ai-weiqi-new-mind:$ver")]CP[$(Esc ($creditCp -f $plan.name))]SO[$(Esc $repoUrl)]"
   $groups=@()
   foreach($sn in $plan.series.PSObject.Properties.Name){
     $sv=$idx|?{$_.season -eq [int]$sn}

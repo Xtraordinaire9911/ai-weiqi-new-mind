@@ -175,11 +175,11 @@ def drop_other_colour(cands,kids,turn):
 DUMP=[]
 # Credit header for every generated SGF root: AP (application), CP (copyright and license line) and SO (source), so the credit travels with the file. Keep the wording in sync with NOTICE.md and tools/build.ps1.
 REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind'
-CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to 陈林涛 and is not covered by these licenses.'
+CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to %s and is not covered by these licenses.'   # %s = the teacher of this source (plan.json name)
 def credit_props():
     try:ver=open(os.path.join(PROJ,'VERSION'),encoding='utf-8').read().strip()
     except OSError:ver='unknown'
-    return 'AP[%s]CP[%s]SO[%s]'%(esc('ai-weiqi-new-mind:'+ver),esc(CREDIT_CP),esc(REPO_URL))
+    return 'AP[%s]CP[%s]SO[%s]'%(esc('ai-weiqi-new-mind:'+ver),esc(CREDIT_CP%(PLAN.get('name') or SOURCE)),esc(REPO_URL))
 def merge(N,A,vids,name,summ='',KP={},textmove=None):
     DUMP.clear();FIRED.clear()   # a failed merge of an earlier group must not leak its nodes into this group's kpin dump
     T=[read_json(os.path.join(D(i),'t.json')) for i in vids]
