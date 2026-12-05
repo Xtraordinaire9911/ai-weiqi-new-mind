@@ -85,6 +85,7 @@ test('absolute URLs in the viewer are links the user clicks or the loopback defa
       if (['127.0.0.1', 'localhost', '[::1]'].includes(host)) continue; // the default address of the user's own bridge
       const before = text[f].slice(Math.max(0, m.index - 80), m.index);
       const click = /(href\s*=\s*["']?|\bopen\(\s*[`'"]|\bREPO_URL\s*=\s*['"])$/.test(before) || /(^|\n)\s*(\/\/|\*|\/\*|#|<!--)[^\n]*$/.test(before);
+      if (host === 'github.com' && /(SO|CP)\[[^\]]*$/.test(before)) continue; // the credit line inside an SGF in the data: text the viewer shows, nothing loads it
       if (!(CLICK_HOSTS.test(host) && click)) bad.push(f + ': ' + m[0].slice(0, 70));
     }
   }
