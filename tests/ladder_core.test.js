@@ -1,0 +1,73 @@
+'use strict';
+// Tests for ladder_core.js with the built in runner: node --test tests/
+// The positions are small hand built toys, not real library data.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const LD = require('../ladder_core.js');
+
+const empty = () => Array.from({ length: 19 }, () => Array(19).fill(0));
+const L = 'ABCDEFGHJKLMNOPQRST', g = s => [L.indexOf(s[0]), 19 - +s.slice(1)], gtp = ([x, y]) => L[x] + (19 - y);
+function board(black, white) { const b = empty(); black.forEach(s => { const [x, y] = g(s); b[x][y] = 1; }); white.forEach(s => { const [x, y] = g(s); b[x][y] = 2; }); return b; }
+
+// a white stone at D4 with black C4 D5 E3 around it: black E4 starts the textbook ladder towards the upper right
+const base = () => board(['C4', 'D5', 'E3'], ['D4']);
+const longest = ls => ls.slice().sort((a, b) => b.path.length - a.path.length)[0];
+
+test('a two liberty stone next to the last move is read as a working ladder that runs to the edge', () => {
+  const l = longest(LD.atPosition(base(), g('E3')));
+  assert.equal(l.pc, 2); assert.equal(l.cc, 1); assert.equal(l.out, 'capture');
+  assert.ok(l.path.filter(p => p[2] === 2).length >= LD.MIN_RUNS, 'the runner zigzags at least three times');
+  const last = l.path[l.path.length - 1];
+  assert.ok(last[0] >= 17 || last[1] <= 1, 'the chase ends near the upper right edge');
+  assert.ok(l.path.length > 40);
+  assert.match(LD.describe(l, gtp), /黑征白.*征子成立/);
+});
+
+test('a friendly stone on the diagonal breaks the ladder', () => {
+  const b = base(); const [x, y] = g('Q16'); b[x][y] = 2; // white ladder breaker on the escape diagonal
+  const l = LD.atPosition(b, g('E3')).find(l => l.out === 'escape');
+  assert.ok(l, 'the upper right chase fails');
+  assert.ok(l.br, 'the breaker stone is named');
+  assert.match(LD.describe(l, gtp), /征子不成立/);
+});
+
+test('a group with many liberties or a short net is not a ladder', () => {
+  assert.equal(LD.atPosition(board([], ['K10']), g('K10')).length, 0);
+  // white D4 with black C4 D3 only: every atari lets white out to three liberties at once
+  assert.equal(LD.atPosition(board(['C4', 'D3'], ['D4']), g('D3')).length, 0);
+});
+
+test('the same ladder seen later in the line is merged into one entry', () => {
+  const l0 = longest(LD.atPosition(base(), g('E3')));
+  // play the first three moves of the chase and read again: the remaining ladder is a part of the first one
+  const b = base(); l0.path.slice(0, 3).forEach(([x, y, c]) => LD.put(b, x, y, c));
+  const lp = l0.path[2], later = LD.atPosition(b, [lp[0], lp[1]]);
+  const lt = later.find(l => l.pc === l0.pc && l.path.length > 40);
+  assert.ok(lt);
+  assert.equal(LD.dedupe([l0, lt]).length, 1);
+});
+
+test('a tree node counts a ladder only when a line below plays it or its text talks about it, and the count drops past the side branch', () => {
+  const info = new Map();
+  const mk = (b, last, mv, c = [], talk = false) => { const n = { c }; info.set(n, { b, last, mv, talk }); return n; };
+  const l0 = LD.atPosition(base(), g('E3')).sort((a, b) => b.path.length - a.path.length)[0];
+  const [p0, p1] = l0.path;
+  // A: the ladder shape, its line plays the first two chase moves. Q: the same shape, nobody chases and nobody talks. T: same, the text talks.
+  const A = mk(base(), g('E3'), g('E3'), [mk(null, null, [p0[0], p0[1]], [mk(null, null, [p1[0], p1[1]])])]);
+  const Q = mk(base(), g('E3'), g('E3'), [mk(null, null, g('Q16'))]);
+  const T = mk(base(), g('E3'), g('E3'), [], true);
+  const root = mk(empty(), null, null, [A, Q]);
+  const at = LD.forTree(n => { const i = info.get(n); return i.b ? i : { b: empty(), last: null }; }, n => info.get(n).mv, n => info.get(n).talk);
+  assert.ok(at(A).some(l => l.path.length === l0.path.length));
+  assert.equal(at(Q).length, 0);
+  assert.ok(at(T).length >= 1);
+  assert.equal(at(root).length, at(A).length);
+});
+
+test('a far away move that breaks a ladder is found (引征)', () => {
+  const b = base(); const [x, y] = g('Q16'); b[x][y] = 2; // white plays Q16, the ladder towards the upper right now fails
+  const ls = LD.changedBy(b, g('Q16'));
+  assert.ok(ls.some(l => l.out === 'escape' && l.pc === 2), 'the broken ladder is reported');
+  assert.match(LD.describe(ls.find(l => l.out === 'escape'), gtp), /^引征 Q16/);
+  assert.equal(LD.changedBy(base(), g('E3')).length, 0, 'a move next to the ladder is left to atPosition');
+});

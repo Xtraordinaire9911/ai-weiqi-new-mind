@@ -39,6 +39,11 @@ main{scrollbar-gutter:stable}
 .pv{border-color:var(--ac);color:var(--ac)}.pv:hover{background:var(--ac);color:#fff}
 .t{color:var(--ac);cursor:pointer;text-decoration:underline}#vars button{display:block;width:100%;text-align:left;margin:3px 0}
 #info{text-align:center;color:var(--mu)}h4{margin:12px 0 4px}
+/* variation list: one entry per immediate next move, its own note under it */
+#vars button .vl{display:block}#vars button .nt{display:block;font-size:12px;line-height:1.5;color:var(--mu);white-space:normal;margin-top:2px}
+/* ladder demo: clearly coloured while a ladder lies ahead in the line, filled while the ladders are shown */
+.bar #bl:not(:disabled){background:#fde4f0;border-color:#d63384;color:#a3195b;font-weight:600}.bar #bl.on{background:#d63384;color:#fff}
+.card.lad{border-left-color:#d63384}.card.lad h5{color:#d63384}
 #rc{position:sticky;bottom:-10px;margin:10px -10px -10px;padding:6px 10px;background:var(--pn);border-top:1px solid var(--bd);font-size:12px;color:var(--mu)}
 #rc summary{cursor:pointer;user-select:none;list-style:none}#rc summary::-webkit-details-marker{display:none}#rc summary:hover{color:var(--ac)}
 #rc i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bd);margin-right:6px;vertical-align:1px}#rc i.ok{background:var(--gd)}#rc i.bad{background:var(--rd)}#rc i.busy{background:var(--ac)}
@@ -56,7 +61,7 @@ footer{grid-column:1/-1;padding:3px 10px;border-top:1px solid var(--bd);backgrou
 <section><h3 id="ti" style="margin-top:0"></h3><div id="vd"></div><h4>变化(↑↓选,→进入)</h4><div id="vars"></div><div id="cm"></div></section>
 <!-- Credit line: the licenses make credit a condition of reuse, so it stays visible on every page. Keep it when you copy or adapt this viewer. -->
 <footer id="cr"><a href="https://github.com/Xtraordinaire9911/ai-weiqi-new-mind" target="_blank" rel="noopener noreferrer">ai-weiqi-new-mind</a> · 代码 <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a> · 数据与文档 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · 讲解文字版权归各位讲解老师（陈林涛、胡耀宇） · <a href="https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">署名与许可说明</a></footer>
-<script src="data/library.js"></script><script src="nav_core.js"></script>
+<script src="data/library.js"></script><script src="nav_core.js"></script><script src="ladder_core.js"></script>
 <script src="engine_core.js"></script><script src="engine_net.js"></script><script src="engine_panel.js"></script><script src="pwa.js"></script>
 <script>
 // ---- SGF 解析: 节点 {p:{PROP:[vals]},c:[children],up} ----
@@ -78,7 +83,7 @@ function replay(node,upto){const path=[];for(let n=node;n;n=n.up)path.unshift(n)
    const r=grp(q[0],q[1]);if(!r.lib)r.g.forEach(([a,d])=>b[a][d]=0)}}
  return{b,num,last,k}}
 // ---- 状态 ----
-const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');let candPts=[],hoverG=[],hoverB=null,bvNow=null,pvNow=null,pinAI=null,hitP=[],cur,tree,col,showN=true,showAI=true,sel=0,hot=[],ghost=[],view;
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');let chipHov=[],chipCol='#2e8b57',candPts=[],hoverG=[],hoverB=null,bvNow=null,pvNow=null,pinAI=null,hitP=[],cur,tree,col,showN=true,showAI=true,sel=0,hot=[],ghost=[],view;
 function bbox(root){const xs=[],ys=[];(function w(n){for(const k of['AB','AW','B','W'])(n.p[k]||[]).flatMap(expand).forEach(v=>{const q=pt(v);if(q&&q[0]<N){xs.push(q[0]);ys.push(q[1])}});n.c.forEach(w)})(root);
  if(!xs.length)return{x0:0,y0:0,x1:18,y1:18};const pc=(a,p)=>{a.sort((u,v)=>u-v);return a[Math.min(a.length-1,Math.floor(a.length*p))]};
  let x0=Math.max(0,pc(xs,.03)-2),x1=Math.min(18,pc(xs,.97)+2),y0=Math.max(0,pc(ys,.03)-2),y1=Math.min(18,pc(ys,.97)+2);
@@ -100,27 +105,17 @@ function ctxInfo(b,co){const stones=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)i
 const nb4=(x,y)=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,c])=>a>=0&&c>=0&&a<N&&c<N);
 function grpOf(bd,x,y){const c=bd[x][y],seen=new Set([x+','+y]),st=[[x,y]],g=[],lb=new Map();while(st.length){const[a,d]=st.pop();g.push([a,d]);for(const[e,f]of nb4(a,d)){if(!bd[e][f])lb.set(e+','+f,[e,f]);else if(bd[e][f]===c&&!seen.has(e+','+f)){seen.add(e+','+f);st.push([e,f])}}}return{g,libs:[...lb.values()]}}
 function put(bd,x,y,c){bd[x][y]=c;for(const[e,f]of nb4(x,y))if(bd[e][f]===3-c){const r=grpOf(bd,e,f);if(!r.libs.length)r.g.forEach(([a,d])=>bd[a][d]=0)}if(!grpOf(bd,x,y).libs.length){bd[x][y]=0;return false}return true}
-function runLadder(b0,px,py,first){const bd=b0.map(r=>r.slice()),pc=bd[px][py],cc=3-pc,path=[],pg0=new Set(grpOf(bd,px,py).g.map(q=>q+''));
- let pg=grpOf(bd,px,py);
- if(pg.libs.length===2){const[x,y]=pg.libs[first];if(!put(bd,x,y,cc))return null;path.push([x,y,cc])}
- while(path.length<60){pg=grpOf(bd,px,py);if(bd[px][py]!==pc||pg.libs.length!==1)return path.length?{path,out:'noatari',cc,pc}:null;
-  const[x,y]=pg.libs[0];if(!put(bd,x,y,pc))return{path,out:'noatari',cc,pc};path.push([x,y,pc]);
-  const g2=grpOf(bd,x,y);
-  if(g2.libs.length>=3){const br=nb4(x,y).find(([a,c])=>b0[a][c]===pc&&!pg0.has(a+','+c));return{path,out:'escape',br,cc,pc}}
-  if(g2.libs.length<=1){const[a,c]=g2.libs[0]||[];if(g2.libs.length&&put(bd,a,c,cc))path.push([a,c,cc]);return{path,out:'capture',edge:x===0||x===18||y===0||y===18,cc,pc}}
-  let best=null;for(const[a,c]of g2.libs){const t=bd.map(r=>r.slice());if(!put(t,a,c,cc))continue;const q=grpOf(t,x,y);if(q.libs.length!==1)continue;
-   const[e,f]=q.libs[0],t2=t.map(r=>r.slice());if(!put(t2,e,f,pc)){best=best||[a,c,9];continue}const n=grpOf(t2,e,f).libs.length;const sc=n===2?0:n;if(!best||sc<best[2])best=[a,c,sc]}
-  if(!best)return{path,out:'noatari',cc,pc};put(bd,best[0],best[1],cc);path.push([best[0],best[1],cc])}
- return{path,out:'cap60',cc,pc}}
-function ladderDemo(){const{b,num}=replay(cur),cand=[];const seen=new Set();
- for(let x=0;x<N;x++)for(let y=0;y<N;y++)if(b[x][y]&&!seen.has(x+','+y)){const r=grpOf(b,x,y);r.g.forEach(q=>seen.add(q+''));if(r.libs.length<=2&&r.libs.length>0)cand.push({x,y,n:Math.max(...r.g.map(([a,c])=>num.get(a+','+c)||0)),l:r.libs.length})}
- cand.sort((p,q)=>q.n-p.n);let pick=null;
- for(const c of cand.slice(0,6)){for(const f of(c.l===2?[0,1]:[0])){const r=runLadder(b,c.x,c.y,f);if(r&&(!pick||(r.path.length>=3&&pick.path.length<3)))pick=r;if(pick&&pick.path.length>=3)break}if(pick&&pick.path.length>=3)break}
- hot=[];$('cm').querySelectorAll('.chip').forEach(c=>c.classList.remove('hot'));
- if(!pick){ghost=[];ladderMsg='未检测到征子'}else{ghost=pick.path;const cn=pick.cc===1?'黑':'白',pn=pick.pc===1?'黑':'白';
-  ladderMsg=`征子演示(追方${cn},被征${pn},${pick.path.length}手):`+({capture:pick.edge?'撞边被提 → 征子成立,追方'+cn+'有利':'遇到追方'+cn+'子被提 → 征子成立,追方'+cn+'有利',
-   escape:pick.br?`遇到${pn}方接应子 ${gtp(pick.br)} → 征子不成立,追方${cn}不利`:'逃出重围 → 征子不成立,追方'+cn+'不利',noatari:'追方无法继续叫吃 → 征子不成立,追方'+cn+'不利',cap60:'超过60步未决'})[pick.out]}
- drawBoard()}
+// Ladders are read from the position by ladder_core.js (LD), not from the commentary. ladAt(n) = ladders at n or in the lines below it (cached per tree).
+// The button toggles ladOn; the ladders are drawn only while it is on, and it stays on while the line still has ladders ahead.
+// Reading every node is too slow to do at once on a big tree (about a second per thousand nodes), so ladStart() reads the nodes in 25 ms slices
+// in the background and only then builds ladAt; until it is ready ladNow() returns [] and the button says it is still reading.
+let ladOn=false,ladAt=null,ladJob=0,ladBusy=false;
+const ladB=n=>{const r=replay(n);return{b:r.b,last:(n.p.B||n.p.W)?r.last:null}},ladTalk=n=>/征/.test((n.p.C||[''])[0].replace(/【AI[^】]*】[^【]*/g,''));
+function ladStart(){const job=++ladJob,t0=tree,ns=[],own=new Map();(function w(n){ns.push(n);n.c.forEach(w)})(t0);let i=0;ladBusy=true;
+ const step=()=>{if(job!==ladJob)return;const end=performance.now()+25;while(i<ns.length&&performance.now()<end){const n=ns[i++];try{own.set(n,LD.ownAt(n,ladB,bMove,ladTalk))}catch(e){own.set(n,[])}}
+  if(i<ns.length){setTimeout(step,0);return}ladAt=LD.forTree(ladB,bMove,ladTalk,own);ladBusy=false;if(tree===t0)draw()};setTimeout(step,0)}
+function ladNow(){if(!cur||!ladAt)return[];try{return ladAt(cur)}catch(e){return[]}}
+function ladderDemo(){if(window.QZ&&QZ.on)return;ladOn=!ladOn&&ladNow().length>0;ladderMsg=ladOn?`演示征子: ${ladNow().length}处 · 粉色半透明子=被征方逃跑路线(带序号),淡色子=追方叫吃`:'';drawBoard()}
 function draw(){panel(drawBoard())}
 function anOf(n){const l=window.RC&&RC.live(n);return l?l.an:(n.c.length?(n.p.AN||[''])[0]:'')} // candidate-point data: live results from the compute switch take priority, otherwise use the cached AN
 function nextCol(n){const lv=window.RC&&RC.live(n);if(lv)return lv.pl=='B'?1:2;const pl=(n.p.PL||[''])[0];if(pl)return pl=='B'?1:2;for(let x=n;x;x=x.up)if(x.p.B||x.p.W)return x.p.B?2:1;return 1} // live analysis knows the side to move (pl), so prefer it over inferring from the tree
@@ -134,7 +129,6 @@ const lvCol=lv=>LV_COL[Math.min(lv,LV_COL.length-1)],lvPart=(lv,i)=>lv===0?Strin
 const lvLabel=p=>p.map((i,lv)=>lvPart(lv,i)).join('-'); // idxPath: array of 0-based indexes per level, e.g. [2,1] -> "3-b"
 // As soon as the mouse leaves X's intersection, the preview is cleared within the same event (no grace period, no memory). Display/hit priority: (1) stones of the chain still on the board afterwards (including the real position after captures inside the chain) > (2) next-level letter circles (empty points only) > (3)(4) hidden AI points / sibling circles.
 const inVw=(q,V)=>!!q&&q[0]>=V.x0&&q[0]<=V.x1&&q[1]>=V.y0&&q[1]<=V.y1,isSetup=n=>!!(n.p.AB||n.p.AW||n.p.AE),
- setupDesc=n=>{const b=(n.p.AB||[]).flatMap(expand),w=(n.p.AW||[]).flatMap(expand),pts=[...b.map(v=>'黑'+gtp(pt(v))),...w.map(v=>'白'+gtp(pt(v)))];return '起手局面 '+(pts.length<=4?pts.join(' '):`黑${b.length}子 白${w.length}子`)}, // label of a setup child in the variation list
 bMove=n=>{const m=(n.p.B||n.p.W||[''])[0],q=pt(m);return q&&q[0]<N&&q[1]<N?q:null};
 function bPlan(n0){const mv=[];let n=n0,end='leaf';
  while(n){if(isSetup(n)||!(n.p.B||n.p.W)){end='setup';break}if(mv.length>=150){end='cap';break}
@@ -205,7 +199,9 @@ function drawBoard(){cancelAnimationFrame(raf);raf=0;const rp=rpOf(cur),{b,num,l
  // 评论里点选的坐标 / PV 预览
  gl.forEach(([c,r,gc],i)=>{if(pv&&!pv.st(i))return;const w=gc||((nc-1+i)%2+1);disc(c,r,w,.55);g.save();g.setLineDash([4,3]);g.strokeStyle='#2d6cdf';g.lineWidth=2;g.beginPath();g.arc(X(c),Y(r),m*.47,0,7);g.stroke();g.restore();g.fillStyle=w==2?'#111':'#fff';g.font=`bold ${m*.4}px sans-serif`;g.fillText(i+1,X(c),Y(r))});
  if(bv)drawBV(bv,V,X,Y,m,disc); // preview of the hovered teacher branch (below hot)
- hot.forEach(([c,r])=>{g.strokeStyle='#e67e22';g.lineWidth=3;g.beginPath();g.arc(X(c),Y(r),m*.52,0,7);g.stroke()});
+ if(ladOn&&!(window.QZ&&QZ.on))ladNow().forEach(l=>{let k=0;l.path.forEach(([c,r,w])=>{if(!inVw([c,r],V)||b[c][r])return;if(w===l.pc){k++;g.globalAlpha=.6;g.beginPath();g.arc(X(c),Y(r),m*.47,0,7);g.fillStyle='#ff69b4';g.fill();g.globalAlpha=1;g.strokeStyle='#d63384';g.lineWidth=2;g.stroke();g.fillStyle='#5a0b33';g.font=`bold ${m*.34}px sans-serif`;g.fillText(k,X(c),Y(r)+1)}else{disc(c,r,w,.35);g.save();g.setLineDash([3,3]);g.strokeStyle='#d63384';g.lineWidth=1.5;g.beginPath();g.arc(X(c),Y(r),m*.47,0,7);g.stroke();g.restore()}})}); // ladder demo: runner stones pink and numbered (its escape route), chaser stones faint
+ // highlighted points (chip hover / click, board click): a filled disc in the chip colour plus a thick ring, easy to find on the board
+ [...hot.map(q=>[q,'#e67e22']),...chipHov.map(q=>[q,chipCol])].forEach(([[c,r],hc])=>{g.save();g.globalAlpha=.45;g.fillStyle=hc;g.beginPath();g.arc(X(c),Y(r),m*.5,0,7);g.fill();g.globalAlpha=1;g.strokeStyle=hc;g.lineWidth=Math.max(4,m*.12);g.beginPath();g.arc(X(c),Y(r),m*.56,0,7);g.stroke();g.restore()});
  // 周边外势光环
  if(emph){const p=.5+.5*Math.sin(Date.now()/280);vis.forEach(([c,r])=>{g.fillStyle=`rgba(255,140,0,${.12+.12*p})`;g.beginPath();g.arc(X(c),Y(r),m*(.62+.08*p),0,7);g.fill();g.strokeStyle=`rgba(255,120,0,${.6+.4*p})`;g.lineWidth=3+2*p;g.beginPath();g.arc(X(c),Y(r),m*(.55+.08*p),0,7);g.stroke()});if(!bv&&!hoverG.length&&!document.hidden)raf=requestAnimationFrame(pulse)}
  if(window.QZ&&QZ.on)QZ.over({X,Y,m,V,nc}); // training view (quiz.js) draws its marks on top of the board
@@ -217,32 +213,47 @@ function drawBoard(){cancelAnimationFrame(raf);raf=0;const rp=rpOf(cur),{b,num,l
  // set text only when it changed: the halo animation redraws this ~30 times a second and must not reset the scroll position of the strip
  const ht=$('hintt'),cp=$('capt'),capTxt=parts.join('  ┃  ');if(ht.textContent!==hint){ht.textContent=hint;ht.title=hint}if(cp.textContent!==capTxt)cp.textContent=capTxt;
  $('hint').classList.toggle('on',!!hint);$('hintb').classList.toggle('on',hid.length>0||regOut.length>0);$('cap').classList.toggle('on',!!hint||parts.length>0);
- const bl=$('bl'),lad=cx.hits.includes('征子');if(bl){bl.disabled=!lad;bl.title=lad?'演示征子:找出被征的子,一手一手演示追赶':'当前讲解没有提到征子时不可用'} // conditional button keeps its place: dimmed, never display:none
+ const bl=$('bl'),nl=window.QZ&&QZ.on?0:ladNow().length;if(bl){bl.disabled=!nl;bl.classList.toggle('on',ladOn&&nl>0);bl.title=nl?`本变化后续有${nl}处征子,点击在棋盘上演示(粉色=被征方逃跑路线)`:ladBusy?'正在读取本组的征子…':'本变化后续没有征子'} // conditional button keeps its place: dimmed, never display:none
  zoomUI();
  return k}
 // zoom buttons: the label and the end stops follow the zoom state (null-safe: the phone layout moves some buttons into the more sheet)
 function zoomUI(){const l=$('zl'),o=$('bzo'),i=$('bzi'),t=NC.ZOOM_NAME[viewMode]||NC.ZOOM_NAME[NC.ZOOM.FOCUS];if(l&&l.textContent!==t)l.textContent=t;if(o)o.disabled=!NC.canStep(viewMode,NC.OUT,view);if(i)i.disabled=!NC.canStep(viewMode,NC.IN,view)}
 function setZoom(m){if(m===viewMode)return;viewMode=m;NC.saveZoom(store,NC.STORE_KEY,m);tip.style.display='none';drawBoard()}
+// Note of one next move for the variation list: an explicit per move note (SGF MN[], written by the review) first, else the key point note, else
+// the move's own explanation section; placeholders ("讲解文字已省略"), time links and AI tables are left out. Shortened for the list.
+function noteOf(n){const mn=(n.p.MN||[''])[0].trim();if(mn)return mn;const co=(n.p.C||[''])[0];if(!co)return'';
+ const sec=co.split(/\n?(?=【)/).map(s=>{const m=/^【([^】]+)】/.exec(s);return{h:m?m[1].replace(/\s*@\S+/,''):'',t:(m?s.slice(m[0].length):s).replace(/@(?:\d+\|)?\d+:\d\d/g,'').replace(/[⟨⟩]/g,'').trim()}}).filter(x=>x.t&&!/讲解文字已省略/.test(x.t)&&!/AI|起手局面|周边/.test(x.h));
+ const pick=sec.find(x=>/着法|本手|说明/.test(x.h))||sec.find(x=>/要点/.test(x.h))||sec[0];if(!pick)return'';const t=pick.t.replace(/\s+/g,' ');return t.length>90?t.slice(0,88)+'…':t}
 function panel(k){const co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
  const secs=co.split(/\n(?=【)/).filter(s=>s.trim());
- secs.forEach(s=>{const mt=/^【([^】]+)】/.exec(s),h=mt?mt[1].replace(/\s*@\S+/,''):'',cls=h.includes('要点')?'kp':h.includes('周边')?'ctx':h.includes('AI')?'ai':'';let body=((mt&&/@\S+/.test(mt[1])?'@'+/@(\S+)/.exec(mt[1])[1]+' ':'')+(mt?s.slice(mt[0].length):s)).trim();
+ secs.filter(s=>!/^【起手局面】/.test(s)).forEach(s=>{const mt=/^【([^】]+)】/.exec(s),h=mt?mt[1].replace(/\s*@\S+/,''):'',cls=h.includes('要点')?'kp':h.includes('周边')?'ctx':h.includes('AI')?'ai':'';let body=((mt&&/@\S+/.test(mt[1])?'@'+/@(\S+)/.exec(mt[1])[1]+' ':'')+(mt?s.slice(mt[0].length):s)).trim();
   body=body.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/⟨([^⟩]+)⟩/g,(a,t)=>{const ps=t.trim().split(/\s+/);return ps.length>1?`<span class="chip pv" data-pv="${ps.join(' ')}">${ps[0]}…${ps.length}手</span>`:`<span class="chip" data-pv="${ps[0]}">${ps[0]}</span>`}).replace(/@(?:(\d+)\|)?(\d+):(\d\d)/g,(a,v,mm,ss)=>`<span class="t" data-v="${v||0}" data-t="${+mm*60+ +ss}">▶${v?'视频'+(+v+1)+' ':''}${mm}:${ss}</span>`);
   box.insertAdjacentHTML('beforeend',`<div class="card ${cls}">${h?`<h5>${h}</h5>`:''}${body}</div>`)});
+ {const ls=ladNow();if(ls.length)box.insertAdjacentHTML('afterbegin',`<div class="card lad"><h5>征子(${ls.length}处,按"演示征子"在棋盘上显示)</h5>${ls.map(l=>LD.describe(l,gtp).replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('\n')}</div>`)}
  if(cur.c.length>=2&&!anOf(cur)&&rpOf(cur).b.some(r=>r.some(v=>v)))box.insertAdjacentHTML('beforeend','<div class="card ai"><h5>AI局部评估</h5>本分组的 AI 分析正在用修正后的方法重新生成(旧结果因分数视角错误已撤下),完成后这里会显示候选点与老师着法的目数对比。</div>');
  // 变化列表
- const vs=$('vars');vs.innerHTML='';cur.c.forEach((c,i)=>{const bt=document.createElement('button'),mv=c.p.B||c.p.W,q=mv&&pt(mv[0]),an=sameSide(c.p.B?1:2,cur)?anOf(cur).split(';').find(s=>s.startsWith(mv?mv[0]+':':'#')):null;
-  const kp=((c.p.C||[''])[0].match(/【要点与考量】([^\n]*)/)||[])[1]||'',al=an?+an.split(':')[1]:null;
-  const su=!mv&&isSetup(c); // a start position (stones set up, no move) used to be listed as "○ 脱先/他处"
-  const nm=(c.p.N||[''])[0]; // name of the variation from the review (SGF N[]): shown first, instead of the start of the key point note
-  bt.textContent=`${i+1}. ${nm?'【'+nm+'】':''}${su?'◇ '+setupDesc(c):`${c.p.B?'●':'○'} ${q&&q[0]<N?gtp(q):'脱先/他处'}`}${al===null?'':al>-0.05?'  AI最优':'  AI '+al.toFixed(1)+'目'}${kp&&!nm?'  '+kp.slice(0,22):''}`;bt.onclick=()=>go(c);if(i==sel)bt.classList.add('on');vs.appendChild(bt)});
+ // Variation list: one entry per immediate next move of cur, never a whole line. A start position (stones set up, no move) is listed by its name and
+ // its first move. Each entry carries its own note (noteOf) under the label. Entered with the arrow keys or a click.
+ const vs=$('vars');vs.innerHTML='';cur.c.forEach((c,i)=>{const bt=document.createElement('button'),su=isSetup(c)&&!(c.p.B||c.p.W),mn=su&&c.c[0]?c.c[0]:c,mv=mn.p.B||mn.p.W,q=mv&&pt(mv[0]);
+  const an=!su&&sameSide(c.p.B?1:2,cur)?anOf(cur).split(';').find(s=>s.startsWith(mv?mv[0]+':':'#')):null,al=an?+an.split(':')[1]:null;
+  const nm=(c.p.N||[''])[0]||(su?(mn.p.N||[''])[0]:''); // name of the variation from the review (SGF N[])
+  const mvT=mv?`${mn.p.B?'●':'○'} ${q&&q[0]<N?gtp(q):'脱先/他处'}`:'◇ 起手局面';
+  const lb=document.createElement('span');lb.className='vl';lb.textContent=`${i+1}. ${nm?'【'+nm+'】':''}${su&&mv?'起手 ':''}${mvT}${al===null?'':al>-0.05?'  AI最优':'  AI '+al.toFixed(1)+'目'}`;bt.appendChild(lb);
+  const nt=noteOf(c)||(su?noteOf(mn):'');if(nt){const d=document.createElement('span');d.className='nt';d.textContent=nt;bt.appendChild(d)}
+  bt.onclick=()=>go(c);if(i==sel)bt.classList.add('on');vs.appendChild(bt)});
  // 手顺
  const ns=[];for(let n=cur;n;n=n.up)ns.unshift(n);$('path').innerHTML='';ns.forEach((n,i)=>{const mv=n.p.B||n.p.W;if(!mv)return;const s=document.createElement('span'),q=pt(mv[0]);s.textContent=`${i}.${n.p.B?'●':'○'}${gtp(q)}`;if(n===cur)s.className='cur';s.onclick=()=>go(n);$('path').appendChild(s)});$('path').scrollTop=$('path').scrollHeight; // keep the current move (the last chip) in view
  const names=ns.map(n=>(n.p.N||[''])[0]).filter(Boolean); // the named variations on the way to this node, e.g. 点三三 › 芈氏飞刀
  $('info').textContent=`${names.length?names.join(' › ')+' · ':''}第${k}手 · ${cur.c.length?cur.c.length+'个后续':'终点'}`}
-function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];tipFor=null;ladderMsg='';draw();window.RC&&RC.onGo();window.EnginePanel&&EnginePanel.onGo()} // let the compute switch auto-analyze the new node; the engine panel cancels a running search
+function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];chipHov=[];tipFor=null;ladderMsg='';if(ladOn){const nl=ladNow().length;if(nl)ladderMsg=`演示征子: ${nl}处 · 粉色半透明子=被征方逃跑路线(带序号),淡色子=追方叫吃`;else ladOn=false}draw();window.RC&&RC.onGo();window.EnginePanel&&EnginePanel.onGo()} // let the compute switch auto-analyze the new node; the engine panel cancels a running search
 // ---- 交互 ----
 $('cm').onclick=e=>{const t=e.target;if(t.dataset.t!==undefined){open(`https://www.bilibili.com/video/${col.vb[+t.dataset.v]||col.vb[0]}?t=${t.dataset.t}`)}
- else if(t.dataset.pv){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('hot'));t.classList.add('hot');const ps=t.dataset.pv.split(' ').map(fromGtp).filter(Boolean);hot=[];ghost=[];ladderMsg='';if(ps.length>1)ghost=ps;else hot=ps;drawBoard()}};
+ else if(t.dataset.pv){const p0=fromGtp(t.dataset.pv.split(' ')[0]),br=p0&&!(window.QZ&&QZ.on)?cur.c.find(c=>{const q=bMove(c);return q&&q[0]===p0[0]&&q[1]===p0[1]}):null;if(br){chipHov=[];go(br);return} // the chip names a move the tree has: enter that branch
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('hot'));t.classList.add('hot');const ps=t.dataset.pv.split(' ').map(fromGtp).filter(Boolean);hot=[];ghost=[];ladderMsg='';if(ps.length>1)ghost=ps;else hot=ps;drawBoard()}};
+// Chip hover (AI card, commentary, engine panel): the point lights up on the board at once, no click needed; leaving the chip clears it.
+document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.chip');if(!t||!t.dataset.pv)return;const ps=t.dataset.pv.split(' ').map(fromGtp).filter(Boolean);if(!ps.length)return;
+ chipCol=getComputedStyle(t).borderTopColor||'#2e8b57';chipHov=[ps[0]];drawBoard()});
+document.addEventListener('mouseout',e=>{const t=e.target.closest&&e.target.closest('.chip');if(!t||(e.relatedTarget&&t.contains(e.relatedTarget)))return;if(chipHov.length){chipHov=[];drawBoard()}});
 function bp(e){const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0,V.y1-V.y0),m=r.width/(span+PADT);return[Math.round((e.clientX-r.left-PADO*m)/m)+V.x0,Math.round((e.clientY-r.top-PADO*m)/m)+V.y0]}
 const tip=document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;display:none;background:rgba(14,14,14,.6);color:#fff;text-shadow:0 1px 2px #000,0 0 4px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.35);padding:6px 9px;border-radius:6px;font:12px/1.5 sans-serif;pointer-events:none;z-index:9;max-width:260px'}));
 // Tooltip look (shared by the branch tooltip and the AI-candidate tooltip): translucent dark panel (alpha .6) so the stones/circles under it stay recognisable, white text + dark text-shadow
@@ -301,7 +312,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0
  const key=gtp([x,y]);document.querySelectorAll('.chip').forEach(c=>{const h=c.dataset.pv.split(' ').includes(key);c.classList.toggle('hot',h);if(h)c.scrollIntoView({block:'nearest'})});window.RC&&RC.click(x,y)}; // compute switch: trial move on an empty point
 // ---- Credit properties for "copy SGF" ----
 // The licenses make credit a condition of reuse, so a copied game record carries it too. AP, CP and SO are added to the root node, but only the ones the file does not have yet. The stored SGF text is never changed, only the copy.
-const VIEWER_VER='4.13',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
+const VIEWER_VER='4.14',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
 const CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to the teacher named in PC and is not covered by these licenses.'; // a file without CP (all generated ones have it, naming their teacher)
 const sgfEsc=v=>v.replace(/[\]\\]/g,'\\$&'); // inside a property value, ] and \ must be escaped
 function withCredit(sgf){
@@ -327,7 +338,7 @@ onkeydown=e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const
  if(a==='fastBack'||a==='fastFwd')e.preventDefault(); // PageUp / PageDown would also scroll the panel
  if(a==='back')nav.b1();else if(a==='fwd')nav.b2();else if(a==='fastBack')nav.br5();else if(a==='fastFwd')nav.bf5();else if(a==='varUp'){sel=Math.max(0,sel-1);panel()}else if(a==='varDown'){sel=Math.min(cur.c.length-1,sel+1);panel()}else if(a==='home')nav.b0();else if(a==='end')nav.b3()};
 // ---- 库 ----
-function open_(c){col=c;tree=parse(c.sgf);view=bbox(tree);c.vb=((tree.p.PC||[''])[0].match(/BV\w+/g))||c.videos.map(v=>v.bvid);$('ti').textContent=c.name;$('vd').innerHTML=c.videos.map((v,i)=>`<div><a target="_blank" href="https://www.bilibili.com/video/${v.bvid}">▶ ${v.title}</a></div>`).join('');go(tree);document.querySelectorAll('#list div').forEach(d=>d.classList.toggle('on',d.dataset.id===c.id))}
+function open_(c){col=c;tree=parse(c.sgf);ladAt=null;ladOn=false;ladStart();view=bbox(tree);c.vb=((tree.p.PC||[''])[0].match(/BV\w+/g))||c.videos.map(v=>v.bvid);$('ti').textContent=c.name;$('vd').innerHTML=c.videos.map((v,i)=>`<div><a target="_blank" href="https://www.bilibili.com/video/${v.bvid}">▶ ${v.title}</a></div>`).join('');go(tree);document.querySelectorAll('#list div').forEach(d=>d.classList.toggle('on',d.dataset.id===c.id))}
 // Section order of the list when all teachers are shown: a series from another teacher can sit between two series of one teacher
 // (胡耀宇's 芈氏飞刀 deepens the 点三三 chapter of 陈林涛's 定式大全, so it comes right after it). Series not named here follow in library order.
 const SECTION_ORDER=['chenlintao/定式大全','huyaoyu/芈氏飞刀','chenlintao/套路研究','chenlintao/避雷'],secRank=c=>{const i=SECTION_ORDER.indexOf(c.source+'/'+c.series);return i<0?SECTION_ORDER.length:i};
