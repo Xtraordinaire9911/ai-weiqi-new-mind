@@ -6,6 +6,12 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## 未发布 / [Unreleased]
 
+### 修复 / Fixed
+
+- 棋盘上的列字母和行数字又小又淡（浅绿色、小字号），在木色棋盘上几乎看不清，手机上更小。现在改为深褐色粗体，字号约为一格的 0.4 倍（手机上不小于 10 像素），外加一圈浅色描边；棋盘左侧和上侧的边距加宽了 0.3 格，两位数的行号不会再压到第一条线上的棋子（界面 4.11）。
+
+  The column letters and row numbers on the board were small and pale green, nearly unreadable on the wooden board and even smaller on a phone. They are now dark brown bold text about 0.4 cell high (at least 10 px on a phone) with a thin light outline, and the left and top margins are 0.3 cell wider so two digit row numbers no longer run into stones on the first visible line (interface 4.11).
+
 ## [0.2] - 2026-12-05
 
 ### 新增 / Added

@@ -219,7 +219,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     let pid = null, sx = 0, sy = 0, timer = 0, previewing = false, swallow = 0, lastTouch = 0, qpt = null, qtime = 0;
     const fake = (e) => ({ clientX: e.clientX, clientY: e.clientY, target: cv, type: 'mousemove', preventDefault() {}, stopPropagation() {} });
     const quizAsk = () => document.body.classList.contains('qz') && !!document.querySelector('#qzb [data-a=show]');
-    const cell = () => { const r = cv.getBoundingClientRect(), V = window.Vnow || { x0: 0, x1: 18, y0: 0, y1: 18 }; return r.width / (Math.max(V.x1 - V.x0, V.y1 - V.y0) + 1.6); };
+    const cell = () => { const r = cv.getBoundingClientRect(), V = window.Vnow || { x0: 0, x1: 18, y0: 0, y1: 18 }; return r.width / (Math.max(V.x1 - V.x0, V.y1 - V.y0) + (typeof PADT === 'number' ? PADT : 1.6)); };
     const isTouch = e => e.pointerType === 'touch' || e.pointerType === 'pen';
 
     // ignore the mouse events that browsers synthesise after a touch (they would start a hover by themselves)
