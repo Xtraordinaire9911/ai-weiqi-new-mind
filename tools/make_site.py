@@ -23,9 +23,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHELL_FILES = ['index.html', 'mobile.js', 'pwa.js', 'sw.js', 'engine_core.js', 'engine_net.js', 'engine_panel.js', 'nav_core.js', 'ladder_taught.js', 'ladder_core.js', 'quiz_core.js', 'quiz.js',
+SHELL_FILES = ['index.html', 'i18n.js', 'i18n_tools.js', 'mobile.js', 'pwa.js', 'sw.js', 'engine_core.js', 'engine_net.js', 'engine_panel.js', 'nav_core.js', 'ladder_taught.js', 'ladder_core.js', 'quiz_core.js', 'quiz.js',
                'manifest.webmanifest']
 ICONS = ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']
+DATA_FILES = ['i18n_en.js']  # library.js is written separately, since it may be stripped
 TEACHER = '【老师讲解'
 OMITTED = '(讲解文字已省略,点时间链接看视频)'
 
@@ -124,6 +125,9 @@ def headers_text(index_html):
 /data/library.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/data/i18n_en.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /icons/*
   Cache-Control: public, max-age=31536000, immutable
 """
@@ -138,6 +142,8 @@ def build(out, strip, root=ROOT):
         shutil.copyfile(root / f, out / f)
     for f in ICONS:
         shutil.copyfile(root / 'icons' / f, out / 'icons' / f)
+    for f in DATA_FILES:
+        shutil.copyfile(root / 'data' / f, out / 'data' / f)
     lib_text = (root / 'data' / 'library.js').read_text(encoding='utf-8')
     removed = 0
     if strip:
