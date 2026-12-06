@@ -106,3 +106,32 @@ test('a breaking move counts only when the ladder without it works and the runne
   const far = base(); const [u, v] = g('K18'); far[u][v] = 2; // a white stone off the ladder's path breaks nothing
   assert.equal(LD.changedBy(far, g('K18')).length, 0);
 });
+
+// a small game tree whose boards are replayed with LD.put; nodes get .up links like the viewer's parser
+function line(b0, moves, talk) {
+  const info = new Map(), mk = (b, last, mv, up) => { const n = { c: [], up }; info.set(n, { b, last, mv, talk: !!talk }); if (up) up.c.push(n); return n; };
+  let n = mk(b0, null, null, null); const root = n;
+  for (const [s, c] of moves) { const b = n && info.get(n).b.map(r => r.slice()), [x, y] = g(s); LD.put(b, x, y, c); n = mk(b, [x, y], [x, y], n); }
+  return { root, info, boardOf: m => info.get(m), moveOf: m => info.get(m).mv, talk: m => info.get(m).talk, end: n };
+}
+const nth = (t, k) => { let n = t.root; for (let i = 0; i < k; i++) n = n.c[0]; return n; };
+
+test('a short staircase that the record plays with three ataris is shown even though it is not a long ladder', () => {
+  // black F4 cut between white E4 and white F3, white G4 F6 E6 chase it while it climbs F5 E5 (a played ladder that black escapes)
+  const t2 = line(board(['C4', 'D3', 'E3', 'H3'], ['E4', 'F3', 'F2', 'G5']), [['F4', 1], ['G4', 2], ['F5', 1], ['F6', 2], ['E5', 1], ['E6', 2]]);
+  const ls = LD.ownAt(nth(t2, 1), t2.boardOf, t2.moveOf, () => false);
+  assert.ok(ls.some(l => l.pc === 1 && l.path.length >= 4), 'the played chase of F4 is found');
+});
+
+test('a ladder stays pending down the line until it is played out', () => {
+  // base() plus black B2 (the text there teaches the ladder) and two quiet moves far away: the line ends without the chase,
+  // so only the carry keeps it. In a second line white runs out with E4 F4 and the ladder drops out
+  const t = line(base(), [['B2', 1], ['K10', 2], ['K12', 1]]);
+  const at = LD.forTree(t.boardOf, t.moveOf, m => m === nth(t, 1));
+  assert.ok(at(nth(t, 1)).length >= 1, 'the ladder is read at the taught node');
+  assert.ok(at(nth(t, 3)).length >= 1, 'still pending after two quiet moves elsewhere');
+  const u = line(base(), [['B2', 1], ['E4', 2], ['K12', 1], ['F4', 2]]);
+  const au = LD.forTree(u.boardOf, u.moveOf, m => m === nth(u, 1));
+  assert.ok(au(nth(u, 1)).length >= 1);
+  assert.equal(au(nth(u, 4)).length, 0, 'white got out to three liberties, nothing pending');
+});

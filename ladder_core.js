@@ -94,7 +94,7 @@
     }
     return true;
   }
-  const ends = l => l.out === 'capture' || (l.out === 'escape' && !!l.br);
+  const ends = l => !!l && (l.out === 'capture' || (l.out === 'escape' && !!l.br));
   const real = l => !!l && zigzag(l) && ends(l);
   // Ladders the teacher plays or talks about (ownAt) may run close to the edge: there the staircase may start on the third line or below, or
   // the runner crawls along the first three lines into the corner. Still required: four ataris, four runner moves, no point played twice
@@ -185,30 +185,68 @@
   // every other two liberty group that could in theory be chased is noise for the reader.
   // boardOf(n) -> {b,last}; moveOf(n) -> [x,y] or null; nodes are {c:[children]}.
   // own(n): the ladders that belong to node n itself (expensive, the viewer computes them in small slices so the page never freezes)
+  const cand = new WeakMap();
   function ownAt(n, boardOf, moveOf, mentions) {
     const same = (q, p) => !!q && q[0] === p[0] && q[1] === p[1];
     const played = l => n.c.some(c => same(moveOf(c), l.path[0]) && (l.path.length < 2 || c.c.some(d => same(moveOf(d), l.path[1]))));
+    // a chase the record really plays for three ataris and two runner steps that turn (a staircase, not a straight push) is shown even
+    // when it is short, because the reader sees it on the board
+    const line = (l, k) => { let ns = [n]; for (let i = 0; i < k; i++) { const nx = []; ns.forEach(m => m.c.forEach(c => { if (same(moveOf(c), l.path[i])) nx.push(c); })); if (!nx.length) return false; ns = nx; } return ns; };
+    // the record follows the chase for two ataris and two runner steps and then ataris the runner a third time
+    const third = l => { const ns = line(l, 4), q = l.path[3]; return !!ns && ns.some(m => m.c.some(c => { const bd = boardOf(c).b; return bd[q[0]][q[1]] === l.pc && group(bd, q[0], q[1]).libs.length === 1; })); };
+    const turns = l => { const r = l.path.filter(p => p[2] === l.pc).slice(0, 2), s = r.length && (l.grp || '').split(' ').map(t => t.split(',').map(Number)).find(q => Math.abs(q[0] - r[0][0]) + Math.abs(q[1] - r[0][1]) === 1); if (r.length < 2 || !s) return false; const ax = (a, c) => a[0] === c[0] ? 'y' : a[1] === c[1] ? 'x' : '?'; const a1 = ax(s, r[0]), a2 = ax(r[0], r[1]); return a1 !== '?' && a2 !== '?' && a1 !== a2; };
+    const chased = l => !!l && l.path.length >= 4 && third(l) && noRepeat(l) && (ends(l) || (l.out === 'counter' && !l.soft)) && turns(l);
     const { b, last } = boardOf(n), talk = !!(mentions && mentions(n));
-    return last ? atPosition(b, last, l => real(l) || edgeLadder(l)).filter(l => played(l) || talk).concat(changedBy(b, last)) : [];
+    if (!last) return [];
+    const all = atPosition(b, last, l => real(l) || edgeLadder(l) || (!!l && l.path.length >= 4 && line(l, 4)));
+    const own = all.filter(l => ((real(l) || edgeLadder(l)) && (played(l) || talk)) || chased(l));
+    cand.set(n, all.filter(l => (real(l) || edgeLadder(l)) && !own.includes(l))); // kept aside: shown when another line teaches the same ladder
+    return own.concat(changedBy(b, last));
   }
   // Ladders of node n: its own plus every ladder of the lines below it, so a branch shows its ladder from its first move on (the user wants
   // to know from the start which ladder the line depends on). Once the line has passed the branch point that holds a ladder, it drops out.
   function forTree(boardOf, moveOf, mentions, ownCache) {
     const memo = new WeakMap();
+    let taught = null;
+    if (ownCache && ownCache.forEach) { taught = new Set(); ownCache.forEach(ls => ls.forEach(l => l.key && taught.add(l.key))); }
     function at(n) {
       if (memo.has(n)) return memo.get(n);
       memo.set(n, []);
       let all = (ownCache && ownCache.has(n) ? ownCache.get(n) : ownAt(n, boardOf, moveOf, mentions)).slice();
+      // the same ladder (same runner stones) that the commentary teaches in another line of this tree counts here too
+      if (taught) all = all.concat((cand.get(n) || []).filter(l => taught.has(l.key)));
       for (const c of n.c) all = all.concat(at(c));
       const r = dedupe(all); memo.set(n, r); return r;
     }
-    return at;
+    // Along the current line a ladder stays pending after the line passes the node that holds it, until it is played out: the runner is
+    // taken or gets more than two liberties. pending(n) = at(n) plus every ladder still pending at the parent that still reads on n's board.
+    const pm = new WeakMap();
+    function pending(n) {
+      if (pm.has(n)) return pm.get(n);
+      pm.set(n, at(n));
+      let all = at(n).slice();
+      if (n.up) {
+        const { b } = boardOf(n);
+        for (const l of pending(n.up)) {
+          if (!l.grp) continue;
+          const st = l.grp.split(' ').map(t => t.split(',').map(Number)).find(q => b[q[0]][q[1]] === l.pc); if (!st) continue; // runner taken
+          const [x, y] = st;
+          const r = group(b, x, y); if (r.libs.length < 1 || r.libs.length > 2) continue;
+          let k = null;
+          for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const q = run(b, x, y, f); if (q && ends(q) && q.path.length >= 2 && (!k || q.out === l.out)) k = q; }
+          if (!k) continue;
+          k.key = keyOf(k); k.start = l.start; k.grp = grpKey(r.g); if (l.by) k.by = l.by; all.push(k);
+        }
+      }
+      const r = dedupe(all); pm.set(n, r); return r;
+    }
+    return pending;
   }
 
   // short Chinese description of one ladder
   function describe(l, gtp) {
     const cn = l.cc === 1 ? '黑' : '白', pn = l.pc === 1 ? '黑' : '白', s = gtp(l.start);
-    const tail = l.out === 'capture' ? (l.edge ? '一路追到边上被提,征子成立,' + cn + '有利' : '被提,征子成立,' + cn + '有利')
+    const tail = l.out === 'counter' ? pn + '可以提掉一颗叫吃的' + cn + '子逃出,征子不成立,' + cn + '不利' : l.out === 'capture' ? (l.edge ? '一路追到边上被提,征子成立,' + cn + '有利' : '被提,征子成立,' + cn + '有利')
       : '遇到' + pn + '方接应子 ' + gtp(l.br) + ',征子不成立,' + cn + '不利';
     if (l.by) return (l.by && l.out === 'escape' ? '引征 ' : '征子关系 ') + gtp(l.by) + ':' + cn + '征' + pn + '(' + s + '起,' + l.path.length + '手):' + tail;
     return cn + '征' + pn + '(' + s + '起,' + l.path.length + '手):' + tail;
