@@ -98,9 +98,9 @@ Keep them small and focused. Viewer changes, pipeline changes and data batches s
 
 ## 数据与版权 / Data and copyright
 
-SGF 里的讲解来自 B 站 UP 主陈林涛视频里的口述。版权属于他本人,不属于本项目,本项目的任何许可证也不覆盖这些文字。这部分文字正在迁移到私有仓库。请不要提交视频文件、完整字幕,或者别人享有版权的文字和图片。报告内容问题时,写清楚在哪里、哪里不对就行,不用贴大段原文。许可证的决定及其背景见 [docs/LICENSE-ADVICE.md](docs/LICENSE-ADVICE.md)。
+SGF 里的讲解来自 B 站 UP 主陈林涛视频里的口述。版权属于他本人,不属于本项目,本项目的任何许可证也不覆盖这些文字。这部分文字正在迁移到私有仓库。请不要提交视频文件、完整字幕,或者别人享有版权的文字和图片。报告内容问题时,写清楚在哪里、哪里不对就行,不用贴大段原文。许可证的决定及其背景见 [docs/legal-notes.md](docs/legal-notes.md)。
 
-The commentary in the SGF files comes from the spoken explanations in videos by the Bilibili uploader Chen Lintao (陈林涛). The copyright belongs to him and not to this project, and no license of this project covers that text. It is being moved to a private repository. Please do not commit video files, full subtitles, or other people's copyrighted text and images. When you report a content problem, describe where it is and what is wrong. There is no need to paste long passages. The license decision and its background are in [docs/LICENSE-ADVICE.md](docs/LICENSE-ADVICE.md).
+The commentary in the SGF files comes from the spoken explanations in videos by the Bilibili uploader Chen Lintao (陈林涛). The copyright belongs to him and not to this project, and no license of this project covers that text. It is being moved to a private repository. Please do not commit video files, full subtitles, or other people's copyrighted text and images. When you report a content problem, describe where it is and what is wrong. There is no need to paste long passages. The license decision and its background are in [docs/legal-notes.md](docs/legal-notes.md).
 
 ## 本地检查 / Local checks
 
@@ -115,9 +115,9 @@ It checks that the files referenced by `index.html` exist, that JSON files parse
 
 ## 贡献条款 / Contribution terms
 
-代码采用 PolyForm Noncommercial License 1.0.0,我们自己的数据和文档采用 CC BY-NC-SA 4.0,老师的讲解文字不在其中(决定和理由见 [docs/LICENSE-ADVICE.md](docs/LICENSE-ADVICE.md),许可证文件放在单独的 PR 里)。提交 PR 即表示你同意以下几点。
+代码采用 PolyForm Noncommercial License 1.0.0,我们自己的数据和文档采用 CC BY-NC-SA 4.0,老师的讲解文字不在其中(决定和理由见 [docs/legal-notes.md](docs/legal-notes.md),许可证文件放在单独的 PR 里)。提交 PR 即表示你同意以下几点。
 
-The code is under the PolyForm Noncommercial License 1.0.0 and our own data and docs are under CC BY-NC-SA 4.0, with the teacher's commentary excluded (the decision and the reasons are in [docs/LICENSE-ADVICE.md](docs/LICENSE-ADVICE.md), and the license files come in their own pull request). Sending a pull request means you agree to the following.
+The code is under the PolyForm Noncommercial License 1.0.0 and our own data and docs are under CC BY-NC-SA 4.0, with the teacher's commentary excluded (the decision and the reasons are in [docs/legal-notes.md](docs/legal-notes.md), and the license files come in their own pull request). Sending a pull request means you agree to the following.
 
 1. 每个提交都用 `git commit -s` 签署,它会加上一行 `Signed-off-by`。这一行表示你对自己的改动确认了开发者原产地证书(DCO)1.1(https://developercertificate.org/):改动是你自己写的,或者你有权按这些条款提交。
 
