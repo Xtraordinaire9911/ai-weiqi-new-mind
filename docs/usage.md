@@ -54,9 +54,9 @@ If you add another uploader, that person's commentary text also belongs to its o
 
 ## 中文 / English 界面 / Chinese and English interface
 
-左栏顶部（手机在“更多”里）的“中文 / English”按钮切换界面语言，选择存在浏览器里；第一次打开时跟随浏览器语言。英文里的分组名、变化名、要点和逐手讲解来自 data/i18n/en/*.json，以中文原文为键，所以重新生成 SGF 后，原文没变的译文都会保留；原文变了的条目先显示中文，`node tools/i18n_data.js missing` 会列出待译条目，`tools/build.ps1` 会重新打包 data/i18n_en.js。
+左栏顶部（手机点顶部的“☰ 定式目录”）的“中文 / English”按钮切换界面语言，选择存在浏览器里；第一次打开时跟随浏览器语言。英文里的分组名、变化名、要点和逐手讲解来自 data/i18n/en/*.json，以中文原文为键，所以重新生成 SGF 后，原文没变的译文都会保留；原文变了的条目先显示中文，`node tools/i18n_data.js missing` 会列出待译条目，`tools/build.ps1` 会重新打包 data/i18n_en.js。
 
-The "中文 / English" buttons at the top of the left panel (on a phone under "More") switch the interface language; the choice is stored in the browser and the first visit follows the browser language. The English group names, variation labels, key points and per move notes come from data/i18n/en/*.json, keyed by the Chinese text, so a regenerated SGF keeps every translation whose Chinese text did not change; changed entries show Chinese until translated. `node tools/i18n_data.js missing` lists them and `tools/build.ps1` repacks data/i18n_en.js.
+The "中文 / English" buttons at the top of the left panel (on a phone under "☰ Joseki list" at the top) switch the interface language; the choice is stored in the browser and the first visit follows the browser language. The English group names, variation labels, key points and per move notes come from data/i18n/en/*.json, keyed by the Chinese text, so a regenerated SGF keeps every translation whose Chinese text did not change; changed entries show Chinese until translated. `node tools/i18n_data.js missing` lists them and `tools/build.ps1` repacks data/i18n_en.js.
 
 英文译文统一使用 data/i18n/glossary.json 里的围棋术语（参照 Sensei's Library 的用法，例如 爬 = crawl、碰 = contact play、贴 = hug、缓气劫 = approach ko、滚包 = squeeze）。`node tools/i18n_data.js glossary` 列出没有用词表术语的译文，`node tools/i18n_data.js prune` 删除中文原文已经不在库里的旧译文。
 

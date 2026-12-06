@@ -34,6 +34,10 @@ The planned next version (0.3.0 in Semantic Versioning). This section is not a r
 
 ### 修复 / Fixed
 
+- 手机上找不到左栏:以前要先点“更多”再点“目录”。现在顶部一直有“☰ 定式目录”按钮和当前组名,点开是整屏高的抽屉,语言、老师、搜索、全部分组、版本和算力都在里面,返回键、点外面或 ✕ 都能关闭。横屏补上了说明条、手顺和当前手数;触摸屏上的说明改成“长按 / 点一下”;长按出现的说明框不再被棋盘挡住。棋子上的数字重新居中。
+
+  The left panel was hard to find on a phone, behind 更多 and then 目录. A "☰ 定式目录" button next to the current group name is now always in view and opens a full height drawer with the language switch, teachers, search, every group, the version and compute. The back button, a tap outside or ✕ closes it. Landscape phones get the legend, the path and the move line back, the legend talks about taps and long presses on touch screens, and the long press text no longer hides behind the board. The numbers on the stones are centred again.
+
 - 第一次打开时默认显示左侧列表的第一组(《定式大全》第一组)的起手局面,不再是“星位-点三三”。
 
   On first open the viewer shows the start position of the first group in the list on the left (the first group of 定式大全) instead of 星位-点三三.

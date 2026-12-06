@@ -10,7 +10,7 @@
     const w = reg.waiting; if (!w || !navigator.serviceWorker.controller) return;
     const t = document.createElement('div');
     t.setAttribute('role', 'status');
-    t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;background:#262521;color:#fff;border:1px solid #e0a060;border-radius:20px;padding:10px 16px;font-size:15px;max-width:92vw;text-align:center';
+    t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:70;background:#262521;color:#fff;border:1px solid #e0a060;border-radius:20px;padding:10px 16px;font-size:15px;max-width:92vw;text-align:center';
     t.textContent = window.I18N ? I18N.t('有新版本,点这里更新') : '有新版本,点这里更新';
     const go = function () { w.postMessage('skip-waiting'); t.textContent = window.I18N ? I18N.t('正在更新…') : '正在更新…'; };
     t.onclick = go; document.body.appendChild(t);
