@@ -57,7 +57,7 @@
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko": "黑L5:黑有点过分,白直接站出来。",
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp": "黑L4:角上断不断已无所谓。",
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp.Wlq.Bkq": "黑L3:走到这里会发现后面的变化。",
-"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp.Wlq.Bkq.Wkr.Bjr.Wlr": "白M2：黑要补外面；如果黑改补在这一头，就是另一种变化。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp.Wlq.Bkq.Wkr.Bjr.Wlr": "白M2：角上断不断已无所谓；黑补外面，白角上轻松活棋。",
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp.Wlq.Bkq.Wkr.Bjr.Wlr.Biq.Wnp": "白O4:角上白活得轻轻松松。",
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp.Wlq.Bkq.Wkr.Bjr.Wlr.Biq.Wnp.Bmp.Wmq.Bnp.Wnr.Boq.Wpr.Bqr.Wor.Bqq": "黑R3:活完之后黑还要补活。",
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln.Wlo.Bko.Wlp.Bkp.Wlq.Bkq.Wkr.Bjr.Wlr.Biq.Wnp.Bmp.Wmq.Bnp.Wnr.Boq.Wpr.Bqr.Wor.Bqq.Wms": "白N1:此时走弯与做眼的补法差别很小,黑补活也要出头,影响不大。",
@@ -99,6 +99,10 @@
 "S0.Wpp.Bpo.Wop.Bqq": "黑R3:白很有力,黑这个子刚好点在要点上。",
 "S1": "守角方式比较:二间跳可能最常见也较均衡,单关跳有碰,大飞守角有两种碰,其余几种差别不大,各有好处。黑可选P4、P3、O4等。",
 "S1.Bop": "黑P4：这样守出的是无忧角，对付它有尖冲和碰两种手段。",
-"S1.Bnp": "黑O4:这种守角形,白仍有一手挂角。"
+"S1.Bnp": "黑O4:这种守角形,白仍有一手挂角。",
+"S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn": "白Q6打吃：白接连打吃，把黑打起来，是这里的基本形。",
+"S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn.Boo.Wnp.Bmp.Wno": "白O5：黑N4单打，白也不怕，断到这边即可。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln": "黑M6扳：黑长过后再扳，有点过分，白直接站出来就行。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wmq.Bpr.Wlp.Bnp.Wjq.Biq.Wjr.Bjn": "黑K6：黑若补外面，白先手做活，再转去补左边，白稍满意。"
 }
 }

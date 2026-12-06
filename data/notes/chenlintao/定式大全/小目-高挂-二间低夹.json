@@ -103,6 +103,20 @@
 "Bhq.Wpd.Bdn.Wcq.Bdq.Wdp.Bcr.Wbq.Bco": "黑C5：黑当然有可能扳断。",
 "Bhq.Wpd.Bdn.Wcq.Bdq.Wdp.Bcr.Wbq.Bco.Wdr.Beq": "黑E3：黑也有拆一的下法。",
 "Bhq.Wpd.Bdn.Wcq.Bdq.Wdp.Bcr.Wbq.Bco.Wdr.Beq.Wer.Bfq.Wbr": "白B2：黑走到外面，白也没必要太在意，黑等于已经走好。",
-"Bhq.Wpd.Bcn": "黑C6：围绕怎么攻击白这个子展开；一般不推荐脱先。"
+"Bhq.Wpd.Bcn": "黑C6：围绕怎么攻击白这个子展开；一般不推荐脱先。",
+"Bhq.Wpd": "白Q16脱先：高挂被夹后一般不脱先，因为黑可以再飞起来。",
+"Bhq.Wgo.Bjp": "黑K4飞：黑若松缓一点飞，白也飞，白会比较舒服。",
+"Bhq.Wgo.Beq.Wfq.Bdq": "黑D3退：黑在这里托退有点俗，白立下就可以。",
+"Bhq.Wgo.Beq.Wfq.Bdq.Wfr.Bfp.Wfo.Bgp.Whp.Bgq": "黑G3：黑在这里挤可能有点勉强，白弃子就可以。",
+"Bhq.Wgo.Bho.Whn.Bio": "黑J5：黑靠起来会成复杂战斗，黑若补角，白就走外面。",
+"Bhq.Wcq.Bdq.Wdp": "白D4断：黑扳下来，白也可以断，黑一般是长出。",
+"Bhq.Wcq.Bdq.Wdp.Bcr.Wbq.Bbp.Wdr.Beq.Wbr.Ber.Wcs.Bcm.Wfp": "白F4：白活角后再出来，黑被分成两块，总觉得有一块没活。",
+"Bhq.Wcq.Bdq.Wdp.Bcr.Wbq.Bco.Wdn.Beq.Wfq": "白F3：黑如果爬外面，白就简明弃子，白也可以。",
+"Bhq.Wdn.Bcn.Wcm": "白C7扳：黑托必须征子有利；征子不利时，白扳下来黑就不行。",
+"Bhq.Wdn.Bcn.Wcm.Bdm.Wen": "白E6长：白扳下来再长，黑若征子不利就不行。",
+"Bhq.Wdn.Bcn.Wdm.Bcm.Wdl": "白D8长：黑爬一般不太好，白简单长就可以满意。",
+"Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wdm.Bem.Wbo": "白B5：黑在外面再压之后，白转到角上，大致会形成打劫。",
+"Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wbo.Bgo.Wbp.Bdr.Wer.Bbr.Wgr.Bgq.Wbq.Bcr.Wfr.Bhr.Wgp.Bhp.Wfo.Bcn.Wfn.Bco.Wem.Bcm": "黑C7：白去夹击下面，黑再从这里杀出来，结果黑不错。",
+"Bhq.Wdn.Beq.Wfq.Bdq.Wfp": "白F4：等于黑托退以后又夹击，黑这样走有点过凶。"
 }
 }

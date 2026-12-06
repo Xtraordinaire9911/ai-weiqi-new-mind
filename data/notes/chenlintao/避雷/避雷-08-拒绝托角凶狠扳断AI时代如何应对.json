@@ -49,6 +49,8 @@
 "Bdo.Wfq.Bcq.Wcr.Bcp": "黑C4：扳断多见于白在这头挡下的情形。",
 "Bdo.Wfq.Bcq.Wcr.Bcp.Wbr.Bck": "黑C9：现代看，AI也认为是两分的棋。",
 "Bnq": "黑O3：大飞守角被碰上去时，通常是碰上去的一方征子有利。",
-"Bnq.Wcn.Bdp": "黑D4：主动碰上去的一方本身占优；但对角布局时情形会变，务必留意征子。"
+"Bnq.Wcn.Bdp": "黑D4：主动碰上去的一方本身占优；但对角布局时情形会变，务必留意征子。",
+"Bdo.Wfq.Bcq.Wcp.Bdp.Wbq.Bcr.Wep.Bco.Wbp.Bbr.Wbo.Bbn.Wcn.Bbm.Wen.Bdr.Wcm.Baq": "黑A3：黑若在此收气，另一头会遭滚包，反而变成白好。",
+"Bdo.Wfq.Bcq.Wcp.Bdp.Wbq.Bcr.Wep.Bco.Wbp.Bbr.Wbo.Bbn.Wcn.Bbm.Wen.Bdr.Wdn.Beq.Weo": "白E5滚包：白若想滚包，黑任由他滚就是，不必担心。"
 }
 }

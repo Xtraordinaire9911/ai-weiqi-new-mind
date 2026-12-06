@@ -2,7 +2,7 @@
 "_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
 "notes": {
 "S0": "二间高挂概览：吴清源大师曾很推崇，但依AI的判断，如今此挂对黑角威胁不大，所以不太推荐，不过下法简明、差距有限。黑可小飞或小尖守角、夹击、外靠，白后续有压、挡下等变化。",
-"S0.Beq": "黑E3托：白可退，也可脱先；脱先则黑角无忧、白尖冲，变化简明；白退则与高挂被托后退的局面相同，之前已讲过。",
+"S0.Beq": "黑E3小飞：这是最扎实的应法；白此时脱先也可以，等于黑无忧角、白尖冲后转向别处。",
 "S0.Beq.Wep": "白E4退：后续都会还原为此前讲过的高挂托退定式；黑爬就是托退后爬，黑若退让，白拐下即还原。",
 "S0.Beq.Wep.Bdq": "黑D3沿三线向左长一步；老师说这类走法同样都能还原为之前讲过的定式。",
 "S0.Beq.Wep.Bdq.Wfq": "白F3：还原为托退定式，黑往外走也还原为高挂被托后白退的变化。",
@@ -91,6 +91,14 @@
 "S0.Bpd.Wdp.Bco.Wcq.Bbq": "黑B3：扳后粘，也是白满意。",
 "S0.Bpd.Wdp.Bco.Wcq.Bbq.Wdq": "白D3：黑角上损失很多空，外头出头也一般。",
 "S1.Wpp.Bep.Wfp.Bfo": "黑F5外扳：白碰时黑外扳肯定过分，白会断上去。",
-"S1.Wdp": "白D4碰：这手碰很有意思，AI出现后被广泛使用。"
+"S1.Wdp": "白D4碰：这手碰很有意思，AI出现后被广泛使用。",
+"S0.Bpd.Wcq.Bbq": "黑B3扳：黑想脱先又不愿正面应战才这样走，位置偏低，白明显要好。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bep": "黑E4打吃：白断之后，黑在这边打吃也属于一种简单定式。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bbq.Wcr.Bbr.Wco": "白C5打吃：白有简明应对，打吃后弃子处理就行。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr": "黑B2夹：这是黑的手筋，白打完粘住，局部很考计算。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp": "白B4打吃：黑夹后白先打吃再粘住，变化复杂，需要计算力。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo.Weq.Ber.Wfq.Bbp.Wen": "白E6打吃：黑不跑就会被提掉，跑出来又要被挡下。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo.Weq.Ber.Wfq.Bbp.Wen.Bfo.Wbq.Bfr.Whq.Bap": "黑A4立：黑立下吃角比较好，不过白外面的利用也很多。",
+"S0.Bfo.Wdp.Bdo.Weo.Ben.Wep.Bco.Wcq.Bbq.Wbr": "白B2连扳：黑若征子不利，白就有连扳的可能。"
 }
 }

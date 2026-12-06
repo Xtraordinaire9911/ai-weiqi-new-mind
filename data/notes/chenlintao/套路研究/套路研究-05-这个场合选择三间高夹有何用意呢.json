@@ -47,7 +47,7 @@
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wfp.Bgn.Wgq.Bgp.Weq.Bfo.Wfr.Beo": "黑E5：高手对局中常见（近来少了些）；标准两分，白取地、黑取势；之后白大致可在左上守角，小飞大飞均可。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wfp.Bgn.Wgq.Bgp.Weq.Bfo.Wfr.Beo.Wcg": "白C13：双方大致各有所得。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wfp.Bgp.Wgn.Bep.Weq": "白E3：白借此补到，黑形上留有断点。",
-"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wgn": "白G6长：白在F6右边长出一手完成转换；老师接着讲黑若选择粘的变化。",
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wgn": "白G6长：白不转换而选择长出，也是一种下法，但黑后续一飞就能活棋。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wgn.Bcm.Wdo.Bgm.Whn": "白H6：这也是一种下法，但黑后续要飞出才能活棋。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wgn.Bcm.Wdo.Bgm.Whn.Bcf": "黑C14：白抓不住黑，黑也没那么舒服。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bdm.Wfp": "白F4：靠出，形成靠方形，也是补棋的形状。",
@@ -67,6 +67,11 @@
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bdo.Wep.Beo.Wfp.Bfo.Wgp.Bgo": "黑G5：黑在F5右边再长一手；这里还可以再长，白也有可能立下。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bdo.Wep.Beo.Wfp.Bfo.Wgp.Bgo.Whp": "白H4：这样贴并非必然。",
 "Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bdo.Wep.Beo.Wfo": "白F5：注意这里千万不要硬挡。",
-"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bdo.Wep.Beo.Wfo.Bfp": "黑F4：硬挡之后战斗难说，白也有些紧，两头都抓不住；黑另有点角等手段。"
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bdo.Wep.Beo.Wfo.Bfp": "黑F4：硬挡之后战斗难说，白也有些紧，两头都抓不住；黑另有点角等手段。",
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wfp.Bgn.Wgq.Bgp": "黑G4断：白G3扳下，黑就断上来，白再E3打吃。",
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bfm.Wfp.Bgn.Wgq.Bgp.Weq": "白E3打吃：黑断后白打吃F3一子，这个变化在高手对局里常见。",
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bcq.Wdq.Bcp.Wdo.Bco.Wcr.Bbr.Wer": "白E2虎：比较推荐先扳再虎，黑若来打劫，白有舒服的劫材。",
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bcq.Wdq.Bcp.Wdo.Bco.Wdm.Bcn.Wel.Bdr.Wer.Beq.Wcr.Bds.Wes.Beo.Wcs.Bdr.Wds.Bep.Wgr.Bdr": "黑D2提：黑提子后白H3尖出，局部是两分的结果。",
+"Bpd.Wdp.Bpq.Wdd.Bpn.Wnc.Bfq.Wjp.Bdn.Wen.Bem.Wfn.Bcq.Wdq.Bcp.Wdo.Bco.Wdm.Bcn.Wel.Bdr.Wer.Beq.Wcr.Bds.Wes.Beo.Wcs.Bdr.Wds.Bep.Wgr.Bdr.Whq.Bmd": "黑N16引征：黑来引征，白并不怕，被引征的子可以不要。"
 }
 }

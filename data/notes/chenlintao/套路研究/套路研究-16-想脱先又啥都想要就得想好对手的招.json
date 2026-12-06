@@ -13,7 +13,7 @@
 "S0.Wpp.Bqq.Wop.Boq.Wnq.Bnr.Wmq.Bno": "黑O5:白补一头,黑就走另一头;白若补这头,黑就在这边打入。",
 "S0.Wpp.Bqq.Wop.Boq.Wnq.Bnr.Wmq.Bno.Wlo": "白M5:局面还是比较乱。",
 "S0.Wpp.Bqq.Woq.Bop": "黑P4断:白若立下,黑就尖出压低白头;右边局部除了飞后弃子的普通下法,直接飞也可以。",
-"S0.Wpp.Bqq.Woq.Bop.Wor.Bmq.Wmr.Blp.Wkq": "白L3:这是黑方弃子图之一;若黑爬在别处,老师先说大差不差,随即又说不是这样。",
+"S0.Wpp.Bqq.Woq.Bop.Wor.Bmq.Wmr.Blp.Wkq": "白L3：白只能团在这里补棋，黑走到外面，这是黑的一个弃子图。",
 "S0.Wpp.Bqq.Woq.Bop.Wor.Bmq.Wmr.Blp.Wkq.Bkp.Wjq.Bpn": "黑Q6:这是最普通的弃子,白怎么补很头疼,难题交给了白;黑另有一处点的手段。",
 "S0.Wpp.Bqq.Woq.Bop.Wor.Bmq.Wmr.Blp.Wkq.Bkp.Wjq.Brn": "黑S6:一手小手筋,像相思断但不是。",
 "S0.Wpp.Bqq.Woq.Bop.Wor.Bmq.Wmr.Blp.Wkq.Bkp.Wjq.Brn.Wqn": "白R6:白补压上面,黑打后渡过;白还得补棋,形状也不对,黑外面也有子。",
@@ -38,11 +38,11 @@
 "S0.Wqq.Bqr.Wpp.Brq.Woq.Bqp.Wpr.Bqq.Wop.Bro": "黑S5:黑目数拿得舒服,白外头看似大,实际没有多少。AI明显偏爱拿角的一方。",
 "S0.Wqq.Bqr.Wrr.Bqp.Wrq.Bpp.Wrp": "白S4:相当于白先抢一手,与立相比,黑也得抢。",
 "S0.Wqq.Bqr.Wpr": "白Q2托断:此时不合适。托断一般是白借用、便宜黑的手法,当前局面不适用。",
-"S0.Wqq.Bqr.Wpr.Bor.Wpp.Bps": "黑Q1:这手既不是粘,也不是为了做眼,黑不怕接下来的打劫。",
+"S0.Wqq.Bqr.Wpr.Bor.Wpp.Bps": "黑Q1提：这手既不是粘，也不是做眼，而是提掉，因为黑不怕这个劫。",
 "S0.Wqq.Bqr.Wpr.Bor.Wpp.Bps.Woq.Bnq": "黑O3:所以此时白打吃不划算。",
 "S0.Wqq.Bqr.Wpr.Bor.Wpp.Bps.Woq.Bnq.Wpr": "白Q2:此时黑较弱,打劫时黑容易转身,反而舒服。",
 "S0.Wnr.Bpo.Wqp.Bpp": "黑Q4:黑一步步应对即可,白有些贪小利,走得太低。黑出头顺畅,白攻不到,两头还要补棋,此局面不推荐白。",
 "S1": "本局面:黑小目二间跳布局,白小飞挂,黑飞,白再走超大飞。",
-"S1.Bnp.Wpk": "白Q9超大飞:概述后续思路:挂角之后点角,当一方逼住时,另一方可以脱先反逼。"
+"S1.Bnp.Wpk": "白Q9超大飞：白小飞挂、黑飞之后的一手；黑接着挂角、点角，被逼住时再脱先反逼。"
 }
 }

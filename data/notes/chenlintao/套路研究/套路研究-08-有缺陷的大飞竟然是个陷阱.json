@@ -52,6 +52,12 @@
 "S1.Beq.Wep.Bfr.Wdq.Bdr.Wfq.Ber.Wcr": "白C2:这手对黑以后出头有影响。",
 "S2": "此时白守一手也可以,是最稳健的下法,比较推荐。守的位置有E2、F2、G2几种。",
 "S2.Wfr": "白F2:比E2积极一些,利用得多一点。",
-"S2.Wgr": "白G2:更积极,但角上仍有毛病。对方若硬掏角,需要有足够判断力来应对,否则真被掏很心疼。"
+"S2.Wgr": "白G2:更积极,但角上仍有毛病。对方若硬掏角,需要有足够判断力来应对,否则真被掏很心疼。",
+"S1.Beq.Wep.Bfr.Wdq.Bdr.Wfq.Ber.Wcr.Bho": "黑H5跳：黑若跳，会被白H4一挖，这块棋就变重了。",
+"S1.Beq.Wep.Bfr.Wdq.Bdr.Wfq.Ber.Wcr.Bho.Whp": "白H4挖：针对黑的跳挖进去，黑这块棋显得比较重。",
+"S0.Weq.Bfr": "黑F2退：黑退后白要D2挡住，黑可以直接夹，白得小心。",
+"S0.Weq.Bfr.Wdr.Bcr.Wcs": "白C1扳：白若扳在这头来吃，其实并没有吃干净。",
+"S0.Weq.Bfr.Wdr.Bcr.Wcs.Bcq.Wdq.Bbs.Wds.Bbo.Wip.Bhp.Who.Bjr": "黑K2托：托过之后白若断，黑有退的应手，白反而可能出危险。",
+"S0.Weq.Bfr.Wdr.Bcr.Wcs.Bcq.Wdq.Bbs.Wds.Bbo.Wip.Bhp.Who.Bjr.Wkr.Bgo.Wgp": "白G4断：白若断，黑在J2一退，白可能都要死。"
 }
 }

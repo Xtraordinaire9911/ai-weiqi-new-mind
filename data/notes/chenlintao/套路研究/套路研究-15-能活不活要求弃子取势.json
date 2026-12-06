@@ -96,6 +96,11 @@
 "Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wrn.Brp": "黑S4:这个变化上次可能漏讲了,补在这里。",
 "Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wrn.Brp.Wnq": "白O3:白挡住,因为这边白有先手。",
 "Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wrn.Bpr": "黑Q2:黑一吃回去,白这头没有先手就不挡了,再挡会被断,白可转到另一头。",
-"Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wrn.Bpr.Wqk": "白R9:这个局部有碰的手段,AI定式大全里应有讲到。"
+"Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wrn.Bpr.Wqk": "白R9:这个局部有碰的手段,AI定式大全里应有讲到。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm.Wqn.Bsn.Wnp.Bnq.Wmq.Bmr.Wpl.Bpk.Wqk.Brk.Wqj.Bpm.Wol.Bqm.Wmp.Blr.Wom": "白P7拐：黑这边只能长，白再拐住，为后面的封锁做准备。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm.Wqn.Bsn.Wnp.Bnq.Wmq.Bmr.Wpl.Bpk.Wqk.Brk.Wqj.Bpm.Wol.Bqm.Wmp.Blr.Wom.Bon": "黑P6扳：被白拐住后黑扳出，白可以打完继续封锁。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wpn.Brp.Wnp.Bnq.Wmq.Bmr.Wlr.Bnr.Wlq.Bpr.Wfp.Bop": "黑P4：黑要吃这里，白完全可以弃掉，价值并不大。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wnp.Bmr.Wnq.Bnr": "黑O2：白冲过来，黑应一手，白再P4粘，目的是先走厚。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wnp.Bmr.Wnq.Bnr.Wop.Bor.Wrp": "白S4：外面走厚以后，白回到角里活棋，黑威胁不到白形。"
 }
 }

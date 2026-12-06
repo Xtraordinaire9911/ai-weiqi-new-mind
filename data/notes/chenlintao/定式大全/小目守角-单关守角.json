@@ -81,9 +81,9 @@
 "Wfp.Bfq.Wgq.Bfn.Wfr.Beq.Wer.Bdr.Wcr": "白C2：白棋轻松夹住，已经占到便宜。",
 "Wfp.Bfq.Wgq.Beo.Wfr.Beq": "黑E3：外面固然极厚，但角部的空受到损害，白棋等于占了便宜。",
 "Wfp.Beq": "黑E3下立：类似上一期无忧角里白尖冲、黑贴、白脱先的形；这里白多一个子，能不能用上看实战。",
-"Wfp.Beq.Wgq.Bfq": "黑F3：黑棋占住F3，免去了白棋挡下去的复杂变化，对这一头帮助也许更大，但说不清。",
+"Wfp.Beq.Wgq.Bfq": "黑F3：避开了白挡下的复杂变化，但白在这里多了一子，得失说不清。",
 "Wfp.Bfo": "黑F5上扳：白棋一般要反扳；最后再看上长。",
-"Wfp.Bfo.Weq": "白E3反扳：白在黑E4下方反扳；老师说若有一方后退，黑粘上、白往里长，黑也有主动的下法。",
+"Wfp.Bfo.Weq": "白E3反扳：白一般要反扳；若往后退，被黑扳到一下，白就走重了。",
 "Wfp.Bfo.Weq.Beo.Wdq.Bgp.Wdp.Bdo.Wcq.Bfq.Wco": "白C5：然后把角上活了。",
 "Wfp.Bfo.Weq.Beo.Wdq.Bgp.Wdp.Bdo.Wcq.Bfq.Wco.Bcn.Wbp.Bbo": "黑B5：左下角留有劫争，双方皆可接受，后续相当繁复。",
 "Wfp.Bfo.Weq.Beo.Wdq.Bgp.Wfq": "白F3粘：白棋一般不愿粘，除非这头是黑棋势力范围。",
@@ -136,6 +136,18 @@
 "Wcq.Bdq.Wbp.Bbq.Wco.Bcr": "黑C2：外面可腾挪，拆二、大飞或更大，要看配合。",
 "Wcq.Bdq.Wco.Bbp": "黑B4：这种下法在AI出现前就有。",
 "Wcq.Bdq.Wco.Bbp.Wdo.Bdp.Wdl": "白D8：这手的好坏不好一概而论，要看黑棋模样的形势再判断。",
-"Wcq.Bbo": "黑B5强硬（不满）：比如尖、粘或立，角上的利用太多，至少有类似打劫的手段，一般不满意。"
+"Wcq.Bbo": "黑B5强硬（不满）：比如尖、粘或立，角上的利用太多，至少有类似打劫的手段，一般不满意。",
+"Wgq.Biq": "黑J3夹击：夹击后双方走到外面乱战，变化复杂，要看周围情况。",
+"Wgq.Bpd.Wco": "白C5碰：黑棋脱先后白棋再来碰，黑棋虎是巧妙的常见应法。",
+"Wgq.Bpd.Wco.Bdo.Wcn.Bbp.Wdn": "白D6拐：黑棋立下时白棋可以拐，下一手瞄着从外面封住黑棋。",
+"Wfp.Beo": "黑E5上长：这样应稍缓，白棋立下之后再往外走就可以。",
+"Wfp.Bfo.Weq.Bfq.Wgp.Ber": "黑E2反打：这是黑棋主动取实利的下法，打过之后再反打。",
+"Wfp.Bfo.Weq.Bfq.Wgp.Ber.Wdq.Bdp.Wgq.Bfr.Wgr": "白G2拐：白棋简明弃子，然后在这里拐起，一般是白棋稍好。",
+"Wfp.Bfo.Weq.Beo.Wdq": "白D3长：黑棋粘住后白棋往里长，黑棋接着打吃。",
+"Wfp.Bfo.Weq.Beo.Wdq.Bgp.Wdp": "白D4冲：被打吃后白棋冲了再拐，把角走活，角上留有打劫，双方都可接受。",
+"Wfp.Bfq.Wgq.Bgp.Wfo.Bgo.Wfn.Bhq.Weq.Bgr.Wfr.Bgq.Wdp.Bcq": "黑C3：黑棋避开打劫也可以，双方互相定型走好，再看外面的战斗。",
+"Wfp.Bfq.Wgq.Bgp.Wfo.Bgo.Weq.Bfr.Wfn.Ber.Wdq.Bdp.Wgr.Bdr.Wio.Bgn.Wgm.Bhn.Wfl": "白F8虎：黑棋弯出后白棋虎，黑棋接着拐。",
+"Wfp.Bfq.Wgq.Bgp.Wfo.Bgo.Weq.Bfr.Wfn.Ber.Wdq.Bdp.Wgr.Bdr.Wio.Bgn.Wgm.Bhn.Wfl.Bhm.Wiq": "白J3跳：黑棋拐时白棋跳出，黑棋随后会从上面压过来。",
+"Wfp.Bfq.Wgq.Bgp.Wfo.Bgo.Weq.Bfr.Wfn.Ber.Wdq.Bdp.Wgr.Bdr.Wgn.Bio.Wjq.Bhn.Whm.Bim.Whl.Bil.Whk.Bik.Whj.Bkp": "黑L4飞：战斗已延伸到外面，黑棋接着飞，好坏看周围情况。"
 }
 }
