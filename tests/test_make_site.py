@@ -81,6 +81,8 @@ def fake_root(tmp_path, with_icons=True):
     (r / 'icons').mkdir()
     for f in ms.SHELL_FILES:
         (r / f).write_text('<html><script src="a.js"></script><script>var x=1;</script></html>' if f == 'index.html' else '// ' + f, encoding='utf-8')
+    for f in ms.DATA_FILES:
+        (r / 'data' / f).write_text('// ' + f, encoding='utf-8')
     for f in ms.ICONS:
         (r / 'icons' / f).write_bytes(b'\x89PNG')
     (r / 'data' / 'library.js').write_text(lib_text([sgf_with(COMMENT)]), encoding='utf-8')
@@ -140,3 +142,18 @@ def test_real_library_has_no_teacher_text_left_after_strip():
     for c in lib:
         for sec in re.findall(r'【老师讲解[^】]*】([^【]*)', c['sgf']):
             assert sec.strip().rstrip('\n').replace('\n', '') .startswith(ms.OMITTED) or sec.strip() == ''
+
+
+def test_every_file_the_page_loads_is_in_the_package(tmp_path):
+    """The real index.html and sw.js name their files; one that is not copied gives a site without English or without offline use."""
+    if not (ROOT / 'data' / 'library.js').exists() or not (ROOT / 'data' / 'i18n_en.js').exists():
+        pytest.skip('no generated data in this checkout')
+    out = tmp_path / 'site'
+    ms.build(out, True)
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    wanted = set(re.findall(r'<script[^>]*src="([^"]+)"', html)) | set(re.findall(r'<link[^>]*href="([^"]+)"', html))
+    shell = re.search(r'const SHELL = \[(.*?)\];', (ROOT / 'sw.js').read_text(encoding='utf-8'), re.S).group(1)
+    wanted |= set(re.findall(r"'([^']+)'", shell)) - {'./'}
+    assert {'i18n.js', 'data/library.js', 'data/i18n_en.js'} <= wanted, 'the patterns above still find the files'
+    missing = sorted(f for f in wanted if not (out / f).is_file())
+    assert not missing, 'not copied by tools/make_site.py: %s' % missing
