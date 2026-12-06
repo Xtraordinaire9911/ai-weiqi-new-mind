@@ -124,7 +124,7 @@ The viewer has a Chinese and an English interface. Switch with "中文 / English
 | 陈林涛《套路研究》 | 18 | AI 时代的新下法与应对，一个视频一个 SGF / New AI-era moves and answers, one SGF per video |
 | 陈林涛《避雷》 | 45 | 骗招与无理手的简明应对，一个视频一个 SGF / Simple answers to traps and overplays, one SGF per video |
 
-每个 SGF 都和视频逐帧核对过：每个起手局面和每条变化的终点都对照视频截图检查，由两个独立的审查各看一遍，再由第三方裁决。
+每个 SGF 都和视频核对过：每个起手局面和每条变化的终点都对照视频截图检查，由两个独立的审查各看一遍，再由第三方裁决。
 
 Every SGF was checked against its video: each start position and the end of each line were compared with frames from the video by two independent reviews, and a third pass decided between them.
 
