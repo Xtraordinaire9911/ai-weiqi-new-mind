@@ -1,6 +1,7 @@
 # 无人值守流水线: 视频(下载->转写->识谱) -> 按SGF分组合并树 -> KataGo局部分析 -> 合成带解析SGF
 import os,sys,subprocess,re,threading,time,traceback
 from concurrent.futures import ThreadPoolExecutor
+import startnotes
 from treesync import tree_fingerprint,check_analysis,check_kp,kp_ident,pos_key,USABLE
 from analyze2 import wrong_turns
 import sgfcheck,fixtext
@@ -526,6 +527,8 @@ def stageB(name,idxs,visits=150,force=False,planned=None,dry=False):
     rep['key_points']={'status':kst,'message':kmsg,'notes':len(KP)}
     if not os.path.exists(os.path.join(W,'fixdict.json')):log('B WARN',name,'no fixdict.json in',W,'- only the built in typo rules are used')
     sgf=merge(N,A,idxs,name,summ,KP,tmove)
+    # per move notes in our own words and the start position folded into the root (startnotes.py, user demand 2026-12-05)
+    sgf=startnotes.finish(sgf,startnotes.load_notes(startnotes.notes_path(PROJ,SOURCE,PLAN['series'][str(SEASON)],safe)),log=lambda *a:log('B',name,*a))
     rep['key_points']['wanted']=len(DUMP)   # nodes with enough teacher text to deserve a note (the kpin dump)
     if len(DUMP) and len(KP)<0.5*len(DUMP):log('B WARN',name,'only',len(KP),'key point notes for',len(DUMP),'nodes that have teacher text - was the kp file written?')
     if isinstance(A.get('_meta'),dict) and A['_meta'].get('errors'):rep['analysis']['errors']=A['_meta']['errors'];log('B WARN',name,A['_meta']['errors'],'analysis queries returned an error')

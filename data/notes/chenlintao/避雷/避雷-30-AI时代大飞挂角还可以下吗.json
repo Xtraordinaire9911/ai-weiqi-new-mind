@@ -1,0 +1,23 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "本组讲小目大飞挂：以前小林流时常见，如今顶尖棋手很少用，因为守角方应一手后角虽不大却太扎实，挂角方没有利用。",
+"S0.Bdq.Wjp": "白K4：挂角方在边上拆一手，这是以往的做法，放到现在看法已不同。",
+"Bpd": "黑Q16：先摆出布局；以往认为大飞挂后对方小尖应对，属于双方两分的局面。",
+"Bpd.Wdd": "白D16：AI复盘显示，大飞挂其实亏得不多，甚至只亏半目左右。",
+"Bpd.Wdd.Bpq.Wdp": "白D4：星位守角，黑接着挂角，这是很多棋友熟悉的开局。",
+"Bpd.Wdd.Bpq.Wdp.Bfq.Wcn.Bjp.Wqn": "白R6：黑后续可以小尖或跳，大致形成两种格局。",
+"Bpd.Wdd.Bpq.Wdp.Bfq.Wcn.Bjp.Wqn.Bpo": "黑Q5：两种格局，一种偏重模样，另一种偏重取实空。",
+"Bpd.Wdd.Bpp.Wdq.Bcn": "黑C6大飞挂：如今高手棋谱里已很少见，基本算场合下法，同星位高挂类似；亏得不多，但没有利用、变化太干净。爱好者习惯下也无妨，守角方简单守住就不差。",
+"Bpd.Wdd.Bpp.Wdq.Bcn.Wcp": "白C4尖：局部太扎实、没有后续利用；开局半目左右（胜率1%到2%）对人差别很小，但不推荐。黑普通拆可能小亏，AI推荐尖冲，大飞挂优先级低于二间高挂。",
+"Bpd.Wdd.Bpp.Wdq.Bcn.Wcp.Bep.Weq": "白E3：这个局部甚至可以到此就不再走。",
+"Bpd.Wdd.Bpp.Wdq.Bcn.Wcl.Bcq.Wcp.Bdp.Wbq.Bcr.Wdo.Bep.Wco": "白C5：双方都要走时，这个定式大致五五开。",
+"Bpd.Wdd.Bpp.Wdq.Bcn.Wcl.Bcq.Wcp.Bdp.Wbq.Bcr.Wdo.Bep.Wco.Bbr": "黑B2：结果或者白略好，对人没有差别；简单走的话白至少不会差。",
+"Bpd.Wdd.Bpp.Wdq.Bdn": "黑D6：白若小飞，等于无忧角里的尖冲；若先尖再飞，配合会稍舒服一点。",
+"Bpd.Wdd.Bpp.Wdq.Bdn.Wcp.Bep": "黑E4：此图虽可成立，这也正是大飞挂如今少见的原因。",
+"Bpd.Wdd.Bpp.Wdq.Bdf": "黑D14：有配合时大飞挂可以用，但在空角局面里基本看不到。",
+"Bpd.Wdd.Bpp.Wdq.Bnc": "黑O17：绝艺让二子棋里出现过相关下法：让子方已经少一个角，自己还主动再空一个，乍看令人吃惊。",
+"Bpd.Wdd.Bpp.Wdq.Bnc.Wcp": "白C4：守角方简单自补一手，细看确实没什么问题。",
+"Bpd.Wdd.Bpp.Wdq.Bnc.Wcm": "白C7：另一种守法，看似离谱，其实很正常。"
+}
+}

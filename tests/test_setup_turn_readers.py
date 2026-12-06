@@ -30,7 +30,8 @@ def sgf_setup_node(toy):
     return next(n for n in nodes if "AB" in n or "AW" in n)
 
 
-def test_pl_in_the_sgf_is_the_side_that_was_analysed(setup_group):
+def test_pl_in_the_sgf_is_the_side_that_was_analysed(setup_group, monkeypatch):
+    monkeypatch.setenv("WEIQI_START_FOLD", "0")   # checks the builder itself; the start fold has its own tests
     toy = setup_group
     rc, out = run_analysis(toy.tmp, toy.N)
     os.replace(out, os.path.join(toy.W, "g_toy-group.a2.json"))

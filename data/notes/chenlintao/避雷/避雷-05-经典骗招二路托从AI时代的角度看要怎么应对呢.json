@@ -1,0 +1,28 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "本组讲小飞挂后在二路托的老骗招,以前上手常用来搅局,现已少见。白扳下被打再按进去会亏;AI认为白简单长即可,扳下操作难。",
+"S0.Wer.Beq": "黑E3：白在这里粘上效率太低，不可行；这里的正确应对与打劫有关。",
+"S0.Wer.Beq.Wgr.Bfp.Wgq": "白G3：白若在这里接上，效率实在太低，不能接受。",
+"S0.Weq.Bdq.Wer.Bdr": "黑D2：看似黑守角舒服，但按AI结论，白拆一还可能多得一点。这是破托很简明的办法，黑明显亏损。",
+"S0.Weq.Bdq.Wer.Bdr.Whq": "白H3：白跳一或拆二，总体黑亏，守角价值也不特别大。",
+"Bpd": "黑Q16:先摆成一个很正常的开局,之后再在这个开局上走出托。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr": "白F2：遇到这种托很好应对：想简明就长后挡下；想走有操作的下法也完全可以。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp": "白F4：真走成这样看胜率，白并没有亏多少。提子是必然的，之后反打也是必然；但开局初期无劫，黑脱先最好。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bgq.Wdr.Bfs": "黑F1：从人的角度，黑发展、子效、心情都难接受：提一子只做一个眼，上面又被压住，AI胜率上也要差一点。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr": "白F2：这个变化操作难度大，以往定式里基本不这样走，后续很不舒服；黑应直接脱先。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc": "黑C17：脱先直接点角。白若去消劫粘住，黑可以继续脱先，也可以虎一手。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wfq.Bir": "黑J2：白若不补这里，被黑钻进去会亏得很严重；黑还可考虑撑劫，如点角之后白挡一手。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wfq.Bir.Wcd.Bdc.Wed.Bfb.Wdr": "白D2：白若打入，黑再往外走，这个形黑不会亏。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wfq.Bir.Wcd.Bdc.Wed.Bfb.Wdr.Bho": "黑H5：黑弹性和发展都不错，面很广；白角上实空没有想象中大，这个变化黑完全可下。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wfq.Bir.Wdr": "白D2：留着这个劫。如果白急着补，黑外面就多得一手。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wfq.Bir.Wdr.Bcd": "黑C16：下边留有余味，边上也有发展空间，黑不错。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wdc": "白D17：黑可先提劫；白若为了吃角而被提走一子成这种形，白完全无法接受。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wdc.Bfq": "黑F3：白粘上后，黑可以爬一下，再去做别的。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wdc.Bfq.Wgp": "白G4：遇到这种托，低段或级位的棋友往往有各种选择，这是其中之一。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Ber.Weq.Bgr.Wfp.Bfs.Wgq.Bhq.Wfr.Bcc.Wdc.Bfq.Wgp.Bcd.Wcf.Bdq": "黑D3：打、再造一个劫、再去提，操作难度较大，但也是黑可下的。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Beq.Wdq.Ber": "黑E2：把这子安静地分断，然后拆二、拆一，简单处理，绝对不会差。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Beq.Wdq.Ber.Wdr.Biq.Wcm": "白C7：白这边同样有发展空间，棋形安定，毫无惧色。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfr.Beq.Wdq.Ber.Wdr.Bhq": "黑H3：以后对方若继续扩张就逼他，若守角，价值也不大。"
+}
+}
