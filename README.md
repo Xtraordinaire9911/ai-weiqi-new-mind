@@ -5,13 +5,15 @@
 A study library of Go joseki, trick openings and trap avoidance: a teacher's video lessons turned into SGF variation trees you can step through, with key points and a local KataGo evaluation on every move. It opens offline.
 
 <p align="center">
-  <b><a href="#快速上手--getting-started">🚀 快速上手 / Getting started</a></b> ·
+  <b><a href="#快速上手--getting-started">🚀 使用方法 / Usage</a></b> ·
   <a href="#内容--what-is-inside">📚 内容 / Contents</a> ·
   <a href="#看棋盘--reading-the-board">⚫ 看棋盘 / Board guide</a> ·
   <a href="#许可证与署名--license-and-credit">⚖️ 许可证 / License</a>
 </p>
 
 <p align="center"><img src="docs/img/browse.gif" width="820" alt="按名字进入变化并逐手播放 / Entering a named variation and stepping through it"></p>
+
+**[→ 快速上手：一步一步打开使用 / Getting started, step by step](#快速上手--getting-started)**
 
 ## 快速上手 / Getting started
 
