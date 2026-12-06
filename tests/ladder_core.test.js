@@ -116,11 +116,17 @@ function line(b0, moves, talk) {
 }
 const nth = (t, k) => { let n = t.root; for (let i = 0; i < k; i++) n = n.c[0]; return n; };
 
-test('a short staircase that the record plays with three ataris is shown even though it is not a long ladder', () => {
-  // black F4 cut between white E4 and white F3, white G4 F6 E6 chase it while it climbs F5 E5 (a played ladder that black escapes)
-  const t2 = line(board(['C4', 'D3', 'E3', 'H3'], ['E4', 'F3', 'F2', 'G5']), [['F4', 1], ['G4', 2], ['F5', 1], ['F6', 2], ['E5', 1], ['E6', 2]]);
-  const ls = LD.ownAt(nth(t2, 1), t2.boardOf, t2.moveOf, () => false);
-  assert.ok(ls.some(l => l.pc === 1 && l.path.length >= 4), 'the played chase of F4 is found');
+test('only ladders that the rest of the board can change are kept', () => {
+  const far = longest(LD.atPosition(base(), g('E3')));
+  assert.ok(LD.decides(base(), far), 'a long ladder across the empty board depends on stones elsewhere');
+  // 星位-点三三, video 3: after black G4 the chase from E3 dies on the bottom edge, after H4 F3 the chase of G5 from G6 crosses the board
+  const b = empty(); 'D4 C3 D3 C4 C6 B6 B7 C5 D6 D5 E5 E4 E2 F4 F5 G5 G4'.split(' ').forEach((m, i) => LD.put(b, ...g(m), i % 2 ? 2 : 1));
+  const e3 = LD.atPosition(b, g('G4'), l => !!l && LD.edgeLadder(l)).find(l => gtp(l.start) === 'E3');
+  assert.ok(e3, 'the short chase is readable');
+  assert.equal(LD.decides(b, e3), false, 'but the corner alone settles it');
+  'E6 F6 E7 D8 G3 H4 F3'.split(' ').forEach((m, i) => LD.put(b, ...g(m), i % 2 ? 1 : 2));
+  const g6 = LD.atPosition(b, g('H4')).find(l => l.pc === 2 && gtp(l.start) === 'G6');
+  assert.equal(g6.path.length, 47); assert.ok(LD.decides(b, g6));
 });
 
 test('a ladder stays pending down the line until it is played out', () => {

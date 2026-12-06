@@ -64,7 +64,7 @@ footer{grid-column:1/-1;padding:3px 10px;border-top:1px solid var(--bd);backgrou
 <section><h3 id="ti" style="margin-top:0"></h3><div id="vd"></div><h4 id="vh">变化(↑↓选,→进入)</h4><div id="vars"></div><div id="cm"></div></section>
 <!-- Credit line: the licenses make credit a condition of reuse, so it stays visible on every page. Keep it when you copy or adapt this viewer. -->
 <footer id="cr"><a href="https://github.com/Xtraordinaire9911/ai-weiqi-new-mind" target="_blank" rel="noopener noreferrer">ai-weiqi-new-mind</a> · <span>代码</span> <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a> · <span>数据与文档</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · <span>讲解文字版权归各位讲解老师（陈林涛、胡耀宇）</span> · <a href="https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">署名与许可说明</a></footer>
-<script src="data/library.js"></script><script src="data/i18n_en.js"></script><script src="nav_core.js"></script><script src="ladder_core.js"></script>
+<script src="data/library.js"></script><script src="data/i18n_en.js"></script><script src="nav_core.js"></script><script src="ladder_taught.js"></script><script src="ladder_core.js"></script>
 <script src="engine_core.js"></script><script src="engine_net.js"></script><script src="engine_panel.js"></script><script src="pwa.js"></script>
 <script>
 // ---- SGF 解析: 节点 {p:{PROP:[vals]},c:[children],up} ----
@@ -114,7 +114,7 @@ function put(bd,x,y,c){bd[x][y]=c;for(const[e,f]of nb4(x,y))if(bd[e][f]===3-c){c
 // Reading every node is too slow to do at once on a big tree (about a second per thousand nodes), so ladStart() reads the nodes in 25 ms slices
 // in the background and only then builds ladAt; until it is ready ladNow() returns [] and the button says it is still reading.
 let ladOn=false,ladAt=null,ladJob=0,ladBusy=false;
-const ladB=n=>{const r=replay(n);return{b:r.b,last:(n.p.B||n.p.W)?r.last:null}},ladTalk=n=>/征/.test((n.p.C||[''])[0].replace(/【AI[^】]*】[^【]*/g,''));
+const ladB=n=>{const r=replay(n);return{b:r.b,last:(n.p.B||n.p.W)?r.last:null}},ladTalk=n=>/征/.test((n.p.C||[''])[0].replace(/【AI[^】]*】[^【]*/g,'').replace(/与征子无关|特征|象征|(无论|不论|不管|就算|即使|即便)[^,，。;；:：]*征[^,，。;；:：]*/g,''));
 function ladStart(){const job=++ladJob,t0=tree,ns=[],own=new Map();(function w(n){ns.push(n);n.c.forEach(w)})(t0);let i=0;ladBusy=true;
  const step=()=>{if(job!==ladJob)return;const end=performance.now()+25;while(i<ns.length&&performance.now()<end){const n=ns[i++];try{own.set(n,LD.ownAt(n,ladB,bMove,ladTalk))}catch(e){own.set(n,[])}}
   if(i<ns.length){setTimeout(step,0);return}ladAt=LD.forTree(ladB,bMove,ladTalk,own);ladBusy=false;if(tree===t0)draw()};setTimeout(step,0)}
@@ -317,7 +317,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0
  const key=gtp([x,y]);document.querySelectorAll('.chip').forEach(c=>{const h=c.dataset.pv.split(' ').includes(key);c.classList.toggle('hot',h);if(h)c.scrollIntoView({block:'nearest'})});window.RC&&RC.click(x,y)}; // compute switch: trial move on an empty point
 // ---- Credit properties for "copy SGF" ----
 // The licenses make credit a condition of reuse, so a copied game record carries it too. AP, CP and SO are added to the root node, but only the ones the file does not have yet. The stored SGF text is never changed, only the copy.
-const VIEWER_VER='4.23',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
+const VIEWER_VER='4.24',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
 const CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to the teacher named in PC and is not covered by these licenses.'; // a file without CP (all generated ones have it, naming their teacher)
 const sgfEsc=v=>v.replace(/[\]\\]/g,'\\$&'); // inside a property value, ] and \ must be escaped
 function withCredit(sgf){
