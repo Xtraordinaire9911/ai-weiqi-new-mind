@@ -21,9 +21,8 @@
 "Bdd.Wpp.Bgq.Wfo.Beq": "黑E3：白操作难度大，黑很扎实。",
 "Bdd.Wpp.Bgq.Wfo.Beq.Wcp": "白C4：将来大致设想白点到这里。",
 "Bdd.Wpp.Bgq.Wfo.Beq.Wco.Bcp": "黑C4：黑围得很扎实，白这两子怎么用，需要一定棋力才能用好。",
-"Bdd.Wpp.Bgq.Wbo.Bcp": "黑C4：没太大必要，可下，但我觉得不如其他下法好用。",
-"Bdd.Wpp.Bgq.Wiq": "白J3：假设这头有子，将来有可能点进去。",
-"Bdd.Wpp.Bgq.Wiq.Bfc": "黑F17：靠等手段也都有可能。"
+"Bdd.Wpp.Bgq.Wbo.Bcp": "黑C4：面对白B5二五侵分，老师认为没太大必要，可下但不如别的下法好用。",
+"Bdd.Wpp.Bgq.Wiq": "白J3：假设这头有子，将来有可能点进去。"
 },
 "start": {
 "path": "Bdd.Wpp.Bgq"

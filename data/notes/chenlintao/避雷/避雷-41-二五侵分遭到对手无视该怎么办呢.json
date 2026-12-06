@@ -9,10 +9,10 @@
 "S0.Bcn.Wqc": "白R17：点位虽大，但不算最好，可以走但不是最佳；这个局部最好是尖一个。",
 "S0.Bcn.Wqc.Bpc": "黑Q17：黑无论走哪个，白的速度都显得偏慢。",
 "S0.Bcn.Wpc": "白Q17小尖：黑若再脱先，白下一手直接扳；黑长白扳，黑立白可爬进去，黑扳白可反扳，黑粘白可扳起。黑没有强硬应对时，白可选择小尖。",
-"S0.Bcn.Wpc.Bpk.Wqd": "白R16：比进角爬下去更严厉，黑更紧凑，同时对黑两子的威胁更重，所以尖更好些。",
+"S0.Bcn.Wpc.Bpk.Wqd": "白R16：这手尖比进角爬下去更严厉、更紧凑，对黑两子的威胁也更重，所以尖会好一些。",
 "S0.Bcn.Wpc.Bod.Wqd": "白R16：把角拿住，这个结果就挺满意。",
 "S0.Bcn.Wpc.Bqc.Wqb": "白R18：黑打吃，白简单打起来，局面有点还原。",
-"S0.Bcn.Wpc.Bqc.Wqb.Boc.Wpb.Bqd.Wnc.Bod": "黑P16：与星位被小飞挂、黑小飞守角后白脱先连扳的情形相似；黑没立没拐只能粘上，白较满意且破了黑角，所以这个尖是很舒服的选择。",
+"S0.Bcn.Wpc.Bqc.Wqb.Boc.Wpb.Bqd.Wnc.Bod": "黑P16：很像星位被小飞挂、黑小飞守角后白托了连扳的局面；黑没立没拐只能粘上，白较满意还破了黑角，所以白尖很舒服。",
 "S1": "本图：此时白另有大场可选：左边逼入、守角，或右边分头。",
 "S1.Wpk": "白Q9：肩冲都挺大，所以侵分在这里显得不是特别大。",
 "S2": "本图：局部白选择立，此时白可以抢先手。",
@@ -20,9 +20,9 @@
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk": "白R9逼：先逼住搜根，不让对方走得舒服，是较好的选择。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl": "黑Q8肩冲：还可以，但不够紧凑。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh": "白R12：尖与飞紧不紧凑，差别就在这里：靠住后找后续手段效率更高、得目更多；尖则目数少一些。",
-"S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc": "黑R17：比如还能靠起来或拖，白也好处理；紧不紧凑的影响就在这一点。",
+"S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc": "黑R17：黑还能靠上去或托，白也不难处理；紧不紧凑的影响就在这一点。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql": "白R8：白爬后再飞，方向上稍有问题。",
-"S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm": "黑Q7：此处应拐起或抢先手；若飞，黑扳后虎很舒服。出头方向要选对，先尖起来也可；实战黑应尖。",
+"S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm": "黑Q7：白此处应拐起来或脱先；若飞，黑扳后再虎很舒服。出头方向要选对，实战黑应该尖。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro": "黑S5：之后这里还有夹的手段，这一头也不止扳一种；还可直接尖外面，黑应当尖在这里。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn": "黑Q6：后续白打吃，黑应设法做劫。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq": "白T3：白把子全部提掉就连回去了。",
@@ -38,7 +38,6 @@
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Brp.Wpk.Bok.Woj.Bnk.Wlq.Bnj.Woi.Bkc.Wmc.Bld.Wmd.Blf.Wme.Bjf.Wng": "白O13：从这边几乎单关连回；黑完全有可能在这里形成潜力。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Brp.Wpk.Bok.Woj.Bnk.Wlq.Bnj.Woi.Bkc.Wmc.Bld.Wmd.Blf.Wme.Bjf.Wng.Bgd": "黑G16：攻击形成很多潜力，再把潜力变成实空，这是黑走这个方向的目的；相比之下拆二就显得简单了。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Brp.Wmq": "白N3：实战中若要找劫的话。",
-"S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Bsp": "黑T4：粘上有点委屈，因为粘住之后。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Bsp.Wrp": "白S4：比如类似这种尖的劫材。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Bsp.Wrp.Bed": "黑E16：不吃亏的劫材完全可以先去找；这个劫对黑的影响不大，两块棋都已活净，打得赢。",
 "S2.Bbp.Wdo.Bbo.Wcr.Bdn.Wqk.Bpl.Wqh.Bqc.Wql.Bpm.Wrn.Brq.Wrr.Bro.Wqn.Bpn.Wsq.Bsp.Wrp.Bed.Wec": "白E17：把对方逼回去，就等于转换了一点。",
@@ -69,6 +68,6 @@
 "S6.Biq.Wir.Bml.Wrg": "白S13：棋局突然结束。",
 "S6.Biq.Wir.Bml.Wrg.Brf.Wra.Bsb": "黑T18：前面一直咬得很紧。",
 "S6.Biq.Wir.Bml.Wrg.Brf.Wra.Bsb.Wlb.Bkb.Wik": "白J9：目差可能只有几目，非常接近。",
-"S6.Biq.Wir.Bml.Wrg.Brf.Wra.Bsb.Wlb.Bkb.Wik.Bij.Wjk.Bll.Wkl.Bkm": "黑L7：这一手失误叠加另一次失误，直接决定了胜负。"
+"S6.Biq.Wir.Bml.Wrg.Brf.Wra.Bsb.Wlb.Bkb.Wik.Bij.Wjk.Bll.Wkl.Bkm": "黑L7：对手这一下失误，再加上另一次失误，直接导致了结果，这盘棋最后黑棋取得了胜利。"
 }
 }

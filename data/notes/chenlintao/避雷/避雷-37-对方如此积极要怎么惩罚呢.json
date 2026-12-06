@@ -2,7 +2,7 @@
 "_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
 "notes": {
 "": "本组讲星位被挂角、尖顶之后对方跳二的应对；前一期讲了小目的拆二，这是非主流下法，看似效率高，实际黑有更多手段。",
-"Bcp.Weq.Bdq.Wep.Bcm": "黑C7：小目尖顶后拆二的图（上期内容），本期转到星位尖顶后跳二的应法。",
+"Bcp.Weq.Bdq.Wep.Bcm": "黑C7：黑在小目尖顶之后拆二；本期要讲的是星位尖顶后对方跳二的应法。",
 "Bdp.Wfq.Beq.Wfp.Bdm": "黑D7：星位尖顶后跳二，也属非主流下法；实战遇到时如何应对，下面逐一讲解。",
 "Bpd.Wdd.Bpp.Wdp.Bfq": "黑F3挂：挂完角后若白跳二，先看怎么应对。",
 "Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm": "白D7跳二：与小目的拆二相似，看似效率更高，实则有矛盾：想守大角却守不住。黑可按正常拆边走，也可直接点角，大体变化与前面拆一类似。",
@@ -26,9 +26,8 @@
 "Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq": "黑C3点角：白大致只能补回；对局部计算有信心者可直接点角；这类形在顶尖棋谱里也很少见。",
 "Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq.Wcp.Ber.Wdq.Bjp": "黑K4：拆出去再补一手是正常下法。",
 "Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq.Wdr": "白D2：与前面相似，问题是黑能否在这里立住。",
-"Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq.Wdr.Bcp.Wdo": "白D5：白或许还是先扳一下较好，黑大致打吃。",
 "Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq.Wfr.Bgr.Wdr.Bfs.Wer.Bbo": "黑B5：黑做活；AI有一个变化图，活棋手段不止一种，不太好理解；白补在这里，感觉黑仍不错。",
-"Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq.Wfr.Bgr.Wdr.Bfs.Wer.Bbo.Wco.Bcp.Wcn.Bhq.Wdo": "白D5：此图难理解：挡住角上成打劫，爬则角里有大棋；黑只要活出来，一般不会太亏。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdm.Bcq.Wfr.Bgr.Wdr.Bfs.Wer.Bbo.Wco.Bcp.Wcn.Bhq.Wdo": "白D5：这个变化难理解：白挡住则角上成劫，白爬则角上大头要死；黑只要能活出来，一般就不会太亏。",
 "Bpd.Wdd.Bpp.Wdp.Bfq.Weq.Bfp.Wdn": "白D6：这样的下法有存在的道理，包括小飞也是如此。",
 "Bpd.Wdd.Bpp.Wdp.Bfq.Whq": "白H3：挂角后夹击再直接跳是有的，但尖顶完再跳有点奇怪。"
 }

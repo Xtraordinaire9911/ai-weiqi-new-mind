@@ -3,7 +3,7 @@
 "notes": {
 "S0": "本组讲十八目半老骗招:黑爬本身亏,白只要不乱冲就不亏。最简单是单跳补断,或冲后拐;黑若冲,白虎或飞,飞更顺畅。",
 "S0.Wco": "白C5扳：黑若扳，白可直接拐掉，简明避开骗招；白真扳下去是否成立，另作分析，后续黑有D4和B5两种。",
-"S0.Wco.Bdp.Wep.Bbo": "黑B5：对人来说没什么大问题。白最简单是直接跳；黑冲时白虎或飞，都能补住断点；扳下去虽有变化，但不推荐。",
+"S0.Wco.Bdp.Wep.Bbo": "黑B5冲：对人来说没什么大问题。白最简单是直接跳；黑冲时白可虎或飞；白扳下去也有变化，后面再讲。",
 "S0.Wco.Bdp.Wep.Bbo.Wbn": "白B6：也能下，但不推荐，因为后续白的操作难度比黑大很多。",
 "S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn": "白C6：顺着黑的思路，把黑扳断，下一手黑E5切断。",
 "S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn.Beo": "黑E5：被黑切断后若再去拼气，黑两边利用完再断时，白要虎补，实际上这两子还得弃掉。",
@@ -11,7 +11,6 @@
 "S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn.Beo.Wen.Bfo.Wcr.Bbm.Wan.Bdm.Wdn.Bdq.Wdr.Ber.Wfr.Bfq.Wes.Bfp.Wer.Bfm.Wbq": "白B3：白被迫吃掉里面五子，最终数下来，这就是十八目半的得来之处。",
 "S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn.Beo.Wen.Bfo.Wcr.Bbm.Wan.Bdm.Wdn.Bdq.Wdr.Ber.Wfr.Bfq.Wes.Bfp.Wer.Bfm.Wbq.Bem.Wap.Bfn": "黑F6：要避免这个结果其实不难，AI的结论和以往人类的避法都没有错。",
 "S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn.Beo.Wen.Bfo.Wcr.Bbm.Wan.Bdm.Wdn.Bdq.Wdr.Ber.Wfr.Bfq.Wes.Bfp.Wer.Bfm.Wbq.Bem.Wap.Bfn.Wao.Bam.Wcq": "白C3：把里面目数一路数下来，共十八目半，骗招因此得名。",
-"S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn.Beo.Wdm.Bqp.Woq.Bmq": "黑N3：另一种局面：白飞、黑冲断，白不打吃而选择在这边挡下。",
 "S0.Wco.Bdp.Wep.Bbo.Wbn.Bbp.Wcn.Beo.Wdm.Bqp.Woq.Bmq.Wpo.Bpp.Wop.Boo.Wqo": "白R5：这样挡可以，但操作难度很大，后续变化类似二间夹之后飞压冲断，非常复杂。白想下可以试，大概率无法简明处理。",
 "S0.Wco.Bdp.Wep.Bbo.Wfo": "白F5飞：虎和飞都行，目的是补断；征子有利时飞起更常见。",
 "S0.Wco.Bdp.Wep.Bbo.Wfo.Ben": "黑E6：黑顶出时，白可虎补，是白比较不错的下法，关键是白不要扳下去。",
@@ -22,7 +21,7 @@
 "S0.Wfo.Bco": "黑C5：黑爬回后，白从边上压过来，白不错。这是非常简单的应对；白先冲一下也可以。",
 "S0.Wfo.Bco.Whp": "白H4：白飞，黑向下爬，白补断，黑再跳，这样肯定是白占便宜，黑冲断的下法本身就亏。",
 "S1": "此局面是十八目半的前提：一间低夹后黑本应冲断，爬是亏的；这里黑无视白小飞，不仅爬，还多加一手，很嚣张。",
-"S1.Bdp.Wep.Beo.Wfo.Ben.Wgp": "白G4：黑E6顶出后白走此，属于正常下法，后续有小飞、跳等选择。",
+"S1.Bdp.Wep.Beo.Wfo.Ben.Wgp": "白G4：黑E6顶出之后白走这里，老师说这是正常的下法。",
 "S1.Bdp.Wep.Beo.Wfo.Ben.Wgp.Bdm.Wiq": "白J3：小飞、跳都有，近年职业棋谱里非常多。",
 "S2": "此局面：黑小目被白小飞挂角，黑一间低夹，由此引出这个骗招。"
 }
