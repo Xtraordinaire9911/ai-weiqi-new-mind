@@ -12,17 +12,17 @@ The planned next version (0.3.0 in Semantic Versioning). This section is not a r
 
 ### 新增 / Added
 
-- 英文界面:右上角可切换 中文 / English,按钮、提示、组名和逐手讲解都有英文版,围棋术语统一用一份对照表(定式 joseki、星位 star point、三三 3-3 point、小飞挂 small knight approach、夹击 pincer、征子 ladder、引征 ladder breaker 等),英文讲解经两人独立审校。讲解老师的资料页同时上线。
+- 英文界面:桌面版左栏顶部、手机版“更多”里可切换 中文 / English,按钮、提示、组名和逐手讲解都有英文版,围棋术语统一用一份对照表(定式 joseki、星位 star point、三三 3-3 point、小飞挂 small knight approach、夹击 pincer、征子 ladder、引征 ladder breaker 等),英文译文由两人独立抽样审校。README 和左栏写明两位讲解老师的段位与荣誉。
 
-  English interface: a 中文 / English switch at the top right. Buttons, hints, group names and the per move notes all have an English version, Go terms follow one glossary (joseki, star point, 3-3 point, small knight approach, pincer, ladder, ladder breaker and so on), and the English notes were checked by two independent reviewers. A page with the teachers' credentials comes with it.
+  English interface: a 中文 / English switch at the top of the left panel (under 更多 on a phone). Buttons, hints, group names and the per move notes all have an English version, Go terms follow one glossary (joseki, star point, 3-3 point, small knight approach, pincer, ladder, ladder breaker and so on), and a sample of the English text was checked by two independent reviewers. The README and the left panel give both teachers' ranks and titles.
 
-- 逐手讲解:陈林涛三个系列和胡耀宇一课的每一条变化,每一手都有一段我们自己写的简短说明,按手数逐步给出理由,不再只显示“讲解文字已省略”。老师原话仍只在私有数据里。
+- 逐手讲解:陈林涛三个系列和胡耀宇一课中老师讲到的着法,配有我们自己写的简短说明(没有可靠依据的留空),按手数逐步给出理由,不再只显示“讲解文字已省略”。老师原话仍只在私有数据里。
 
-  Per move notes: every line of the three 陈林涛 series and of the 胡耀宇 lesson has a short note in our own words for each move, giving the reasoning step by step, instead of a bare "commentary omitted". The teacher's own words stay in the private data.
+  Per move notes: the moves the teacher talks about in the three 陈林涛 series and the 胡耀宇 lesson have a short note in our own words (left empty where the source is unclear), giving the reasoning step by step, instead of a bare "commentary omitted". The teacher's own words stay in the private data.
 
-- 新课程:胡耀宇《芈氏飞刀》一课,排在《定式大全》点三三一章之后,起手局面有名字和要点。
+- 新课程:胡耀宇《芈氏飞刀》一课,排在《定式大全》和《套路研究》之间,起手局面有名字和要点。
 
-  New lesson: 胡耀宇's 芈氏飞刀, listed right after the 点三三 chapter of 定式大全, with named start positions and key points.
+  New lesson: 胡耀宇's 芈氏飞刀, listed between 定式大全 and 套路研究, with named start positions and key points.
 
 - 征子演示:从变化开头就提示这条变化里有几处征子,按“演示征子”后用半透明粉色子画出被征方的逃跑路线直到边线。引征按局面判断,实战里真的走出来的短征子也会识别,没走完的征子一直可以演示。
 
@@ -37,6 +37,10 @@ The planned next version (0.3.0 in Semantic Versioning). This section is not a r
 - 第一次打开时默认显示左侧列表的第一组(《定式大全》第一组)的起手局面,不再是“星位-点三三”。
 
   On first open the viewer shows the start position of the first group in the list on the left (the first group of 定式大全) instead of 星位-点三三.
+
+- 24 组棋谱对照视频修正:补回被提掉的扑和打入、T 线的棋子,以及被误切成单独起手的变化。
+
+  24 groups corrected against the video: captured throw-ins and T line stones are back, and lines wrongly cut off as separate start positions are joined again.
 
 - 拆分后的组丢失的要点已恢复;识谱漏掉的着法可以在节点前补插。
 
