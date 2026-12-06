@@ -15,16 +15,16 @@
 "S0.Bep": "黑E4：从那头出去，所以现在这个定式很少见。",
 "S1.Wdr": "白D2：若这里真的特别大，比如黑很厚，白断的时候。",
 "S2.Bco": "黑C5：若这边黑有模样，要看模样大小。",
-"S3.Brq": "黑S3：对比仍常见的右边定式：此处是白主动选择，所以白不好。白贴起后续不明显，旁边黑还可点或逼住；右边白直接吃掉，较厚，黑空少，白外头利用多，所以左下很亏。",
-"S3.Brq.Wpn": "白Q6：这里很大，是形势消长点；贴后白形没有毛病，出头也畅，黑之后不好再攻白。",
-"S3.Brq.Wfo": "白F5：对黑不痛不痒，黑还有点等先手利用；白这边不好出头，也难扩张。",
-"S3.Brq.Wen": "白E6：看似还凑合，但仍有分断，其实不厚。",
-"S3.Brq.Wdd": "白D16：黑若点这头，白有明显后续手段；再来看黑的目数。",
-"S3.Brq.Wdd.Bql": "黑R8：黑一般先飞再点，因为直接点，白还是能贴出来。",
-"S3.Brq.Wdd.Bql.Wpn.Bon": "黑P6：这里黑不能去断，否则角上要出事。",
-"S3.Brq.Wdd.Bql.Wpn.Bon.Wom.Bpm.Wqr": "白R2：所以这头白有后续保障，较厚。",
-"S3.Brq.Wqr": "白R2：与后续拐出相比，天差地别。",
-"S3.Brq.Wqr.Brr": "黑S2：目数对比：右下角约十多目；左下黑约十五目，比右下多。且左下白没有绝对先手，右下白有不亏的劫材。",
-"S3.Brq.Wqr.Brr.Wbq": "白B3：左下白要找劫材，只能找这类，而这类并不很大。"
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq": "黑S3：对比仍常见的右边定式：此处是白主动选择，所以白不好。白贴起后续不明显，旁边黑还可点或逼住；右边白直接吃掉，较厚，黑空少，白外头利用多，所以左下很亏。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wpn": "白Q6：这里很大，是形势消长点；贴后白形没有毛病，出头也畅，黑之后不好再攻白。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wfo": "白F5：对黑不痛不痒，黑还有点等先手利用；白这边不好出头，也难扩张。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wen": "白E6：看似还凑合，但仍有分断，其实不厚。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wdd": "白D16：黑若点这头，白有明显后续手段；再来看黑的目数。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wdd.Bql": "黑R8：黑一般先飞再点，因为直接点，白还是能贴出来。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wdd.Bql.Wpn.Bon": "黑P6：这里黑不能去断，否则角上要出事。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wdd.Bql.Wpn.Bon.Wom.Bpm.Wqr": "白R2：所以这头白有后续保障，较厚。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wqr": "白R2：与后续拐出相比，天差地别。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wqr.Brr": "黑S2：目数对比：右下角约十多目；左下黑约十五目，比右下多。且左下白没有绝对先手，右下白有不亏的劫材。",
+"S0.Bdo.Wfr.Bcr.Wes.Bbr.Wjd.Bpp.Wqq.Bpq.Wqp.Bqo.Wro.Brn.Wqn.Bpo.Wrm.Brp.Wsn.Brq.Wqr.Brr.Wbq": "白B3：左下白要找劫材，只能找这类，而这类并不很大。"
 }
 }

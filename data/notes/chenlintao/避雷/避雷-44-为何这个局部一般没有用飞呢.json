@@ -42,16 +42,16 @@
 "S1.Bfp": "黑F4靠：绝艺推荐左下靠起来；黑周围较厚时不怕白冲断，白棋气明显偏紧。",
 "S1.Bfp.Wfo": "白F5扳：白扳，黑长，这样黑可以扩张右下。",
 "S2.Wnc.Bpf": "黑Q14：开局很正常，星小目尖跳都没问题；问题在左下黑飞的这个局部。",
-"S3.Wnf": "白O14：后面是很复杂的计算，双方都有一定难度。",
-"S3.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid": "黑J16：确实有来有回。",
-"S3.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc": "黑R17：其实一度白很好，黑这几个子死了之后白很不错。",
-"S3.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb": "黑S18：黑也没活干净，但后面白没有抓住，有点可惜。",
-"S4.Wlg.Bqo": "黑R5：局部走完后，黑可一手补到这里，有点意思。",
-"S4.Wlg.Bqo.Wlm": "白M7：白揪住黑这三个子，两头都可以回去，黑想围大空很难，这个棋黑不利。",
-"S4.Wlg.Bln": "黑M6：这是方正的一手，刚好补到中间，虽然角上彻底补牢了，但仍有问题。",
-"S5": "本图：实战白没有从这头去角。",
-"S5.Wpr.Bqq.Woo.Bnp.Wpo.Bqp": "黑R4：纯看计算，白也不是完全不行，但实战结果白出了大事。",
-"S6.Bpl.Wmn.Bmo.Wlm.Bjl.Wmk.Bkn.Wkl.Bik.Wlo.Bln.Wjm.Bim.Wjn.Bjo.Wkm": "白L7：这边一连串看错后，整块棋反而被吃死，白损失过大，胜负已无悬念。",
-"S6.Bpl.Wmn.Bmo.Wlm.Bjl.Wmk.Bkn.Wkl.Bik.Wjj": "白K10：吃掉一部分白棋并不差，但可能是觉得形势不好，或把这边看成能提。"
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf": "白O14：后面是很复杂的计算，双方都有一定难度。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid": "黑J16：确实有来有回。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc": "黑R17：其实一度白很好，黑这几个子死了之后白很不错。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb": "黑S18：黑也没活干净，但后面白没有抓住，有点可惜。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bqo": "黑R5：局部走完后，黑可一手补到这里，有点意思。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bqo.Wlm": "白M7：白揪住黑这三个子，两头都可以回去，黑想围大空很难，这个棋黑不利。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bln": "黑M6：这是方正的一手，刚好补到中间，虽然角上彻底补牢了，但仍有问题。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bqo.Wpp.Bop.Woq.Bnq.Wor.Bnr": "本图：实战白没有从这头去角。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bqo.Wpp.Bop.Woq.Bnq.Wor.Bnr.Wpr.Bqq.Woo.Bnp.Wpo.Bqp": "黑R4：纯看计算，白也不是完全不行，但实战结果白出了大事。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bqo.Wpp.Bop.Woq.Bnq.Wor.Bnr.Wpr.Bqq.Woo.Bnp.Wpo.Bqp.Won.Bom.Wpm.Bqn.Wnm.Bol.Wnl.Bnn.Wok.Bpl.Wmn.Bmo.Wlm.Bjl.Wmk.Bkn.Wkl.Bik.Wlo.Bln.Wjm.Bim.Wjn.Bjo.Wkm": "白L7：这边一连串看错后，整块棋反而被吃死，白损失过大，胜负已无悬念。",
+"S0.Wcd.Bdm.Wcl.Bcm.Wen.Bem.Wfn.Bhn.Wfm.Bek.Wfl.Bck.Who.Bgo.Whm.Bin.Wgj.Bdh.Wdi.Bei.Weh.Bfk.Wgk.Bch.Wej.Bfi.Wfj.Bbi.Wdk.Bdl.Wel.Bbl.Wfh.Bld.Wje.Bhc.Wjc.Blb.Wkc.Bmd.Wnd.Blf.Wnf.Bnb.Wmc.Blc.Wmb.Blh.Wog.Bpg.Woi.Bph.Woh.Bib.Wkb.Bla.Wka.Bfc.Wed.Bhe.Wig.Beb.Wdb.Bid.Wke.Bgd.Wkg.Blk.Wpi.Bqc.Wqb.Brb.Wqh.Bqg.Wrh.Brg.Wqj.Bmi.Wpc.Brc.Wod.Bpe.Wlg.Bqo.Wpp.Bop.Woq.Bnq.Wor.Bnr.Wpr.Bqq.Woo.Bnp.Wpo.Bqp.Won.Bom.Wpm.Bqn.Wnm.Bol.Wnl.Bnn.Wok.Bpl.Wmn.Bmo.Wlm.Bjl.Wmk.Bkn.Wkl.Bik.Wjj": "白K10：吃掉一部分白棋并不差，但可能是觉得形势不好，或把这边看成能提。"
 }
 }

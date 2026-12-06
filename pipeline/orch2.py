@@ -383,7 +383,7 @@ def apply_treefix(N,name,idxs):
       append   moves the board reader missed after node id: moves=[[point, colour, video idx (index.json), seconds], ...]
       graft    node id (a start position the reader set up by mistake, e.g. two stones placed between two frames) is
                really the position after node 'under' plus the optional moves: its continuation is hung there.
-               Only done when the positions are equal; video spans of node id move along, so its teacher text follows.
+               Only done when the positions are equal (t=true: equal except on the T line, for a video read without it); video spans of node id move along, so its teacher text follows.
       label    name of the variation that starts at node id (text), written as SGF N[] and listed by the viewer
       insert   moves the board reader missed just BEFORE node id (e.g. a throw-in captured at once): they go between its
                parent and it, and the positions below are replayed
@@ -454,9 +454,13 @@ def apply_treefix(N,name,idxs):
             if extend(k,o.get('moves',[])) is None:log('B WARN',name,'treefix append after node',k,'has an illegal move, stopped there')
         elif o['op']=='graft':
             last=extend(o['under'],o.get('moves',[]))
-            if last is None or N[last]['pos']!=N[k]['pos']:
+            noT=lambda s:[q for q in re.findall(r'[BW]\d+',s) if int(q[1:])<342]
+            same=last is not None and (N[last]['pos']==N[k]['pos'] or bool(o.get('t')) and noT(N[last]['pos'])==noT(N[k]['pos']))   # a video read without the T line lacks those stones in its start positions
+            if not same:
                 log('B WARN',name,'treefix graft of node',k,'under',o['under'],'skipped: the positions differ');continue
             for c in N[k]['ch']:N[c]['par']=last;N[last]['ch'].append(c)
+            if N[last]['pos']!=N[k]['pos']:
+                for c in N[k]['ch']:replay(c)   # give the T line stones to the continuation
             N[last]['v']=sorted(N[last]['v']+N[k]['v']);N[k]['ch']=[];N[k]['v']=[];N[k]['dead']=True
         elif o['op']=='insert':
             par=N[k]['par'];last=par
