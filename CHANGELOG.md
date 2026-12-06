@@ -4,9 +4,43 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and the version numbers follow [Semantic Versioning 2.0.0](https://semver.org/). When to bump the version during the 0.x phase is described in section 7 of [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
-## 未发布 / [Unreleased]
+## [0.3] - 未发布 / Unreleased
+
+计划中的下一个版本(语义化版本 0.3.0)。在维护者测试并同意 develop 合并到 main 之前,这一节不算正式发布。
+
+The planned next version (0.3.0 in Semantic Versioning). This section is not a release until the maintainer has tested develop and approved the merge into main.
+
+### 新增 / Added
+
+- 英文界面:右上角可切换 中文 / English,按钮、提示、组名和逐手讲解都有英文版,围棋术语统一用一份对照表(定式 joseki、星位 star point、三三 3-3 point、小飞挂 small knight approach、夹击 pincer、征子 ladder、引征 ladder breaker 等),英文讲解经两人独立审校。讲解老师的资料页同时上线。
+
+  English interface: a 中文 / English switch at the top right. Buttons, hints, group names and the per move notes all have an English version, Go terms follow one glossary (joseki, star point, 3-3 point, small knight approach, pincer, ladder, ladder breaker and so on), and the English notes were checked by two independent reviewers. A page with the teachers' credentials comes with it.
+
+- 逐手讲解:陈林涛三个系列和胡耀宇一课的每一条变化,每一手都有一段我们自己写的简短说明,按手数逐步给出理由,不再只显示“讲解文字已省略”。老师原话仍只在私有数据里。
+
+  Per move notes: every line of the three 陈林涛 series and of the 胡耀宇 lesson has a short note in our own words for each move, giving the reasoning step by step, instead of a bare "commentary omitted". The teacher's own words stay in the private data.
+
+- 新课程:胡耀宇《芈氏飞刀》一课,排在《定式大全》点三三一章之后,起手局面有名字和要点。
+
+  New lesson: 胡耀宇's 芈氏飞刀, listed right after the 点三三 chapter of 定式大全, with named start positions and key points.
+
+- 征子演示:从变化开头就提示这条变化里有几处征子,按“演示征子”后用半透明粉色子画出被征方的逃跑路线直到边线。引征按局面判断,实战里真的走出来的短征子也会识别,没走完的征子一直可以演示。
+
+  Ladder display: from the start of a branch the viewer says how many ladders the line contains, and 演示征子 draws the escape path of the chased stones in translucent pink up to the edge. Ladder breakers are judged from the position, short ladders that are actually played are detected, and a ladder that is still pending can be shown for as long as it matters.
+
+- 切换语言或刷新页面后停留在原来的组、原来的变化和手数,演示征子和训练模式的开关也保留(网址里记下组和局面)。
+
+  Switching the language or reloading the page keeps the same group, branch and move, and keeps 演示征子 and training mode on if they were on (the group and position are kept in the address).
 
 ### 修复 / Fixed
+
+- 第一次打开时默认显示左侧列表的第一组(《定式大全》第一组)的起手局面,不再是“星位-点三三”。
+
+  On first open the viewer shows the start position of the first group in the list on the left (the first group of 定式大全) instead of 星位-点三三.
+
+- 拆分后的组丢失的要点已恢复;识谱漏掉的着法可以在节点前补插。
+
+  Key points lost when groups were split are back, and moves the board reader missed can be inserted before a node.
 
 - 分析节点上老师的下一手有 548 个（共 6211 个）不显示目差：强制评估其实做过，但写 SGF 时候选列表按目数只保留前 10 个，排得靠后的老师着法被截掉了。现在老师的着法总是保留。候选的先验原来是全盘策略的份额，四个空角还在时局部着法几乎都是 0%，现在显示为局部候选之间的份额（局部先验）。
 
@@ -17,6 +51,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
   The column letters and row numbers on the board were small and pale green, nearly unreadable on the wooden board and even smaller on a phone. They are now dark brown bold text about 0.4 cell high (at least 10 px on a phone) with a thin light outline, and the left and top margins are 0.3 cell wider so two digit row numbers no longer run into stones on the first visible line (interface 4.11).
 
 ### 变更 / Changed
+
+- 看板重新整理:右侧只列当前局面的下一手(在根节点列出每个起手局面的第一手),用方向键或点击进入;每组的起手局面都摆出定式的关键棋子;AI 候选点悬停时在棋盘上醒目高亮,点击进入对应变化。
+
+  The viewer is reorganised: the right panel lists only the next moves of the current position (at the root, the first move of each start position), entered with the arrow keys or a click; every group's start position shows the stones that define the joseki; hovering an AI candidate highlights its point clearly on the board, and a click enters that branch.
 
 - 内容：《定式大全》重新分组为 35 组（“小目-小飞挂-三间低夹”和“小目-高挂-妖刀”各并入三间高夹，新增“星位-托角与一间高挂”），9 个视频按棋盘 T 列重新识谱，三个系列共 98 组重新做了 KataGo 局部分析。
 

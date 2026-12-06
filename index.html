@@ -248,7 +248,7 @@ function panel(k){const co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
  const ns=[];for(let n=cur;n;n=n.up)ns.unshift(n);$('path').innerHTML='';ns.forEach((n,i)=>{const mv=n.p.B||n.p.W;if(!mv)return;const s=document.createElement('span'),q=pt(mv[0]);s.textContent=`${i}.${n.p.B?'●':'○'}${gtp(q)}`;if(n===cur)s.className='cur';s.onclick=()=>go(n);$('path').appendChild(s)});$('path').scrollTop=$('path').scrollHeight; // keep the current move (the last chip) in view
  const names=ns.map(n=>(n.p.N||[''])[0]).filter(Boolean).map(TD); // the named variations on the way to this node, e.g. 点三三 › 芈氏飞刀
  $('info').textContent=`${names.length?names.join(' › ')+' · ':''}${T('第{0}手',k)} · ${cur.c.length?T('{0}个后续',cur.c.length):T('终点')}`}
-function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];chipHov=[];tipFor=null;ladderMsg='';if(ladOn){const nl=ladNow().length;if(nl)ladderMsg=T('演示征子: {0}处 · 粉色半透明子=被征方逃跑路线(带序号),淡色子=追方叫吃',nl);else ladOn=false}draw();window.RC&&RC.onGo();window.EnginePanel&&EnginePanel.onGo()} // let the compute switch auto-analyze the new node; the engine panel cancels a running search
+function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];chipHov=[];tipFor=null;ladderMsg='';if(ladOn){const nl=ladNow().length;if(nl)ladderMsg=T('演示征子: {0}处 · 粉色半透明子=被征方逃跑路线(带序号),淡色子=追方叫吃',nl);else ladOn=false}draw();window.RC&&RC.onGo();window.EnginePanel&&EnginePanel.onGo();posSave()} // let the compute switch auto-analyze the new node; the engine panel cancels a running search
 // ---- 交互 ----
 $('cm').onclick=e=>{const t=e.target;if(t.dataset.t!==undefined){open(`https://www.bilibili.com/video/${col.vb[+t.dataset.v]||col.vb[0]}?t=${t.dataset.t}`)}
  else if(t.dataset.pv){const p0=fromGtp(t.dataset.pv.split(' ')[0]),br=p0&&!(window.QZ&&QZ.on)?cur.c.find(c=>{const q=bMove(c);return q&&q[0]===p0[0]&&q[1]===p0[1]}):null;if(br){chipHov=[];go(br);return} // the chip names a move the tree has: enter that branch
@@ -315,7 +315,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0
  const key=gtp([x,y]);document.querySelectorAll('.chip').forEach(c=>{const h=c.dataset.pv.split(' ').includes(key);c.classList.toggle('hot',h);if(h)c.scrollIntoView({block:'nearest'})});window.RC&&RC.click(x,y)}; // compute switch: trial move on an empty point
 // ---- Credit properties for "copy SGF" ----
 // The licenses make credit a condition of reuse, so a copied game record carries it too. AP, CP and SO are added to the root node, but only the ones the file does not have yet. The stored SGF text is never changed, only the copy.
-const VIEWER_VER='4.20',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
+const VIEWER_VER='4.21',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
 const CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to the teacher named in PC and is not covered by these licenses.'; // a file without CP (all generated ones have it, naming their teacher)
 const sgfEsc=v=>v.replace(/[\]\\]/g,'\\$&'); // inside a property value, ] and \ must be escaped
 function withCredit(sgf){
@@ -342,6 +342,16 @@ onkeydown=e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const
  if(a==='back')nav.b1();else if(a==='fwd')nav.b2();else if(a==='fastBack')nav.br5();else if(a==='fastFwd')nav.bf5();else if(a==='varUp'){sel=Math.max(0,sel-1);panel()}else if(a==='varDown'){sel=Math.min(cur.c.length-1,sel+1);panel()}else if(a==='home')nav.b0();else if(a==='end')nav.b3()};
 // ---- 库 ----
 function open_(c){col=c;tree=parse(c.sgf);ladAt=null;ladOn=false;ladStart();view=bbox(tree);c.vb=((tree.p.PC||[''])[0].match(/BV\w+/g))||c.videos.map(v=>v.bvid);$('ti').textContent=TD(c.name);$('vd').innerHTML=c.videos.map((v,i)=>`<div><a target="_blank" href="https://www.bilibili.com/video/${v.bvid}">▶ ${TD(v.title)}</a></div>`).join('');go(tree);document.querySelectorAll('#list div').forEach(d=>d.classList.toggle('on',d.dataset.id===c.id))}
+// Position in the URL hash (#g=<group id>&p=<child indices from the root>) so a reload or a language switch (i18n.js reloads the page)
+// lands on the same group and move; panel toggles (演示征子, training) ride along in sessionStorage, written just before the reload.
+function posPath(n){const a=[];for(;n&&n!==tree&&n.up;n=n.up)a.unshift(n.up.c.indexOf(n));return a.join('.')}
+function posSave(){if(!col||!cur||(window.QZ&&QZ.on))return;const h='#g='+encodeURIComponent(col.id)+(cur===tree?'':'&p='+posPath(cur));if(location.hash!==h)try{history.replaceState(null,'',h)}catch(e){}}
+window.addEventListener('pagehide',()=>{try{sessionStorage.setItem('jv.ui',JSON.stringify({lad:ladOn,qz:!!(window.QZ&&QZ.on)}))}catch(e){}});
+function posRestore(){const h=new URLSearchParams(location.hash.slice(1)),c=LIB.find(x=>x.id===h.get('g'));let ui={};try{ui=JSON.parse(sessionStorage.getItem('jv.ui')||'{}');sessionStorage.removeItem('jv.ui')}catch(e){}
+ if(!c){const d=$('list').querySelector('div[data-id]');open_(d&&LIB.find(x=>x.id===d.dataset.id)||LIB[0]);return}
+ open_(c);let n=tree;for(const i of(h.get('p')||'').split('.').filter(Boolean)){const k=n.c[+i];if(!k)break;n=k}go(n);
+ if(ui.lad){const t0=tree,t1=Date.now(),w=()=>{if(tree!==t0||cur!==n)return;if(ladAt){if(!ladOn&&ladNow().length)ladderDemo();return}if(Date.now()-t1<15000)setTimeout(w,100)};w()} // ladders are computed in the background, wait for them
+ if(ui.qz){const q=()=>window.QZ&&QZ.enter();document.readyState==='complete'?q():window.addEventListener('load',q)}} // quiz.js loads after this script
 // Section order of the list when all teachers are shown: a series from another teacher can sit between two series of one teacher
 // (胡耀宇's 芈氏飞刀 deepens the 点三三 chapter of 陈林涛's 定式大全, so it comes right after it). Series not named here follow in library order.
 const SECTION_ORDER=['chenlintao/定式大全','huyaoyu/芈氏飞刀','chenlintao/套路研究','chenlintao/避雷'],secRank=c=>{const i=SECTION_ORDER.indexOf(c.source+'/'+c.series);return i<0?SECTION_ORDER.length:i};
@@ -351,7 +361,8 @@ $('src').add(new Option(T('全部老师'),'all')); // default: every teacher, se
 [...new Set(LIB.map(c=>c.source))].forEach(s=>$('src').add(new Option(TD(LIB.find(c=>c.source===s).sourceName),s)));
 $('src').onchange=$('q').oninput=renderList;renderList();
 {$('ver').textContent=T('界面 v{0} · 数据 {1}',VIEWER_VER,window.LIBT||T('旧缓存?'));const M=LIB.length,D=LIB.filter(c=>c.sgf.length>1500).length,pg=$('prog');if(D<M){pg.style.display='block';pg.textContent=T('内容生成中: {0}/{1} 个定式已完成',D,M)}
- open_(LIB.slice().sort((a,b)=>b.sgf.length-a.sgf.length)[0])}
+ // Default is the first group as listed on the left (first group of the first series), not the biggest SGF; a hash or a language switch restores the last place instead.
+ posRestore()}
 </script>
 <script>
 // ---- Compute switch: default is cache (keeps using the generated AI data, no network at all); only local/remote mode connects to remote/katago_bridge.py ----
