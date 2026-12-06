@@ -210,9 +210,9 @@ Files that follow from the decision (they are in PR 5, not on this branch):
 
   `LICENSE` with the full PolyForm Noncommercial 1.0.0 text and the `Required Notice:` line.
 
-- `LICENSE-DATA.txt`:CC BY-NC-SA 4.0 官方法律文本,对老师文字的排除写在 `NOTICE.md` 里。
+- `licenses/LICENSE-DATA.txt`:CC BY-NC-SA 4.0 官方法律文本,对老师文字的排除写在 `NOTICE.md` 里。
 
-  `LICENSE-DATA.txt` with the official CC BY-NC-SA 4.0 legal code. The exclusion for the teacher's text is written in `NOTICE.md`.
+  `licenses/LICENSE-DATA.txt` with the official CC BY-NC-SA 4.0 legal code. The exclusion for the teacher's text is written in `NOTICE.md`.
 
 - `NOTICE.md`:各部分适用的许可、署名写法、老师内容的声明、商业使用的联系方式和贡献条款。
 
