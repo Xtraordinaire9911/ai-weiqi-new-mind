@@ -33,3 +33,5 @@ foreach($sd in Get-ChildItem "$root\data\sources" -Directory){
 }
 [IO.File]::WriteAllText("$root\data\library.js","window.LIB="+($cols|ConvertTo-Json -Depth 5 -Compress)+";window.LIBT='"+(Get-Date -Format 'MM-dd HH:mm')+"';",$u)
 "collections: $($cols.Count)"
+# English data texts: data/i18n/en/*.json (keyed by the Chinese text, so a regen keeps them) -> data/i18n_en.js for the viewer
+if(Get-Command node -ErrorAction SilentlyContinue){ node "$root/tools\i18n_data.js" pack; node "$root/tools\i18n_data.js" missing }else{ "node not found: data/i18n_en.js not rebuilt" }

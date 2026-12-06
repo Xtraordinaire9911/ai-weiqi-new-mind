@@ -109,6 +109,14 @@ If you want to install it: download it from https://www.python.org/downloads/ . 
 
 ## 内容 / What is inside
 
+讲解老师：**陈林涛**，业余7段（本人 B 站简介与所在棋院公布，2025 年升段），国家一级运动员（本人简介），2023 年传统体育国际交流大赛围棋公开组男子个人冠军，2019 年海峡两岸大学生业余围棋锦标赛个人第一；**胡耀宇**，中国职业八段，理光杯冠军（2007）、新人王战冠军（1999）、CCTV 杯冠军（2001），LG 杯世界棋王战亚军（2007），现为围甲上海队教练兼队员。来源见文末“讲解老师资料来源”。
+
+Teachers: **Chen Lintao** (陈林涛), amateur 7-dan (his Bilibili profile and his Go school, promoted in 2025), national first-class athlete (self reported), men's individual Go champion of the 2023 International Traditional Sports Exchange Competition and individual winner of the 2019 Cross-Strait University Amateur Go Championship; **Hu Yaoyu** (胡耀宇), Chinese professional 8-dan, winner of the Ricoh Cup (2007), Xinren Wang (1999) and CCTV Cup (2001), runner-up of the LG Cup (2007), player-coach of the Shanghai team in the Chinese A League. Sources are listed under "Teacher facts: sources" at the end.
+
+看板有中文和英文两种界面，左栏顶部（手机在“更多”里）可以切换“中文 / English”，选择会记在浏览器里，第一次打开时跟随浏览器语言。英文界面里的日语外来词（如 joseki、sente、hane）第一次出现时会注明中文和拼音，例如 “joseki (cn: 定式 dìngshì)”。
+
+The viewer has a Chinese and an English interface. Switch with "中文 / English" at the top of the left panel (on a phone under "More"); the choice is remembered in the browser, and the first visit follows the browser language. In English, Japanese loanwords such as joseki, sente or hane are followed by the Chinese characters and pinyin at their first occurrence, for example "joseki (cn: 定式 dìngshì)".
+
 | 系列 / Series | 分组 / Groups | 说明 / Notes |
 |---|---|---|
 | 陈林涛《定式大全》 | 35 | 星位、小目、高目各类挂角与夹击，小目守角，三三与目外定式；变化按名字列出，例如“点三三”“芈氏飞刀:小尖” / Star point, 3-4 point and high point approaches and pincers; 3-4 point enclosures, 3-3 and 5-3 point joseki; variations are listed by name |
@@ -196,6 +204,16 @@ Keyboard: ←→ step, ↑↓ choose a variation. The top left shows the interfa
 老师讲解来自 B 站 UP 主 **陈林涛** 的公开视频，以及 **胡耀宇** 老师在 B 站频道“围棋研究室”发布的芈氏飞刀讲解视频的语音转写。视频和讲解的版权归原作者，讲解文字不在本仓库任何许可证的范围内，仅用于个人学习研究；**原作者或权利人提出要求时会立即移除**。README 里的动图隐藏了讲解文字。仓库不含视频、KataGo 程序和权重。
 
 The teacher's words come from transcribing the public videos of the Bilibili uploader **陈林涛** (Chen Lintao) and the 芈氏飞刀 lesson by **胡耀宇** (Hu Yaoyu) published on the Bilibili channel 围棋研究室. The copyright of the videos and the commentary stays with the author; the commentary text is outside every license of this repository and is used for personal study only. **It will be removed at once if the author or rights holder asks.** The animations in this README hide the commentary. No videos, KataGo program or weights are included.
+
+## 讲解老师资料来源 / Teacher facts: sources
+
+胡耀宇：中英文维基百科、新华网 2025-10-27 与上观新闻 2026-11 的报道（八段、教练兼队员）、新浪体育 2015 专访；理光杯冠军见维基百科“理光杯”条目。陈林涛：本人 B 站资料（业余7段、国家一级运动员，属自述）、厦门乌鹭棋院 2025-08 稿件（升业余7段）、腾讯围棋（2023 传统体育国际交流大赛冠军）、搜狐 2019-11（海峡两岸大学生赛个人第一）。“福建省冠军”的具体赛事没有可靠来源，因此没有写入。
+
+Hu Yaoyu: Wikipedia (zh, en), Xinhua 2025-10-27 and Shanghai Observer 2026-11 reports (8-dan, player-coach), a Sina Sports interview from 2015; the Ricoh Cup title is listed in the Chinese Wikipedia article on the Ricoh Cup. Chen Lintao: his Bilibili profile (amateur 7-dan and national first-class athlete, self reported), a Xiamen Wulu Go school article from 2025-08 (promotion to 7-dan), Tencent Go news (2023 competition win), Sohu 2019-11 (Cross-Strait university championship). His profile also says "Fujian champion", but no reliable source names that event, so it is left out.
+
+- https://zh.wikipedia.org/wiki/%E8%83%A1%E8%80%80%E5%AE%87 · https://en.wikipedia.org/wiki/Hu_Yaoyu · https://zh.wikipedia.org/wiki/%E7%90%86%E5%85%89%E6%9D%AF
+- https://www.news.cn/sports/20251027/b17554b3cfdc44c98af06d077683e006/c.html · https://www.shobserver.cn/sgh/detail?id=4089741 · http://sports.sina.com.cn/go/2015-06-11/17297632115.shtml
+- https://api.bilibili.com/x/web-interface/card?mid=160181458 · https://52weiqi.cn/nd.jsp?id=465 · https://news.txwq.qq.com/news/mlist/id/14873.html · https://www.sohu.com/a/356673143_764877
 
 ## 许可证与署名 / License and credit
 

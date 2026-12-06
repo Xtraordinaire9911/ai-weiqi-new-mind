@@ -3,6 +3,7 @@
 // Desktop (wide landscape windows) keeps the original three columns: every rule below sits inside a media query for the phone and tablet modes.
 (function () {
   'use strict';
+  const T = function (s) { return window.I18N ? I18N.t.apply(null, arguments) : s; }; // interface language, see i18n.js
 
   // ---------------------------------------------------------------- layout modes
   // A: stacked, for portrait windows up to 1100 px wide (phones, tablets, foldables): sticky board on top, commentary below, fixed control bar at the bottom.
@@ -146,7 +147,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     built = true;
     const more = document.createElement('div'); more.id = 'mmore';
     const scrim = document.createElement('div'); scrim.id = 'mscrim';
-    const bv = mkBtn('mvbtn', '变化', '跳到变化列表'), bm = mkBtn('mmbtn', '更多'), bd = mkBtn('mdbtn', '目录'), bc = mkBtn('mcbtn', '算力');
+    const bv = mkBtn('mvbtn', T('变化'), T('跳到变化列表')), bm = mkBtn('mmbtn', T('更多')), bd = mkBtn('mdbtn', T('目录')), bc = mkBtn('mcbtn', T('算力'));
     bv.onclick = () => { closeAll(); const v = $('vars'); if (v) v.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     bm.onclick = () => { document.body.classList.toggle('mmore'); };
     bd.onclick = () => openDrawer(false);
@@ -156,6 +157,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     const row2 = $('brt') || bar;
     row2.insertBefore(bv, $('ba') && $('ba').parentNode === row2 ? $('ba') : null); row2.appendChild(bm);
     more.appendChild(bd); more.appendChild(bc);
+    if (window.I18N) { const ls = I18N.switcher(); ls.id = 'mlang'; ls.style.gridColumn = '1/-1'; ls.style.justifySelf = 'center'; more.appendChild(ls); } // language switch on the phone too (the drawer has the other one)
     // buttons added later by other modules go into the sheet
     late = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.tagName === 'BUTTON' && !BAR_KEEP.includes(n.id) && bar.contains(n)) more.appendChild(n); })));
     late.observe(bar, { childList: true, subtree: true });
@@ -163,10 +165,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     more.addEventListener('click', e => { if (e.target.closest('button') && !/^m(d|c)btn$/.test(e.target.closest('button').id)) document.body.classList.remove('mmore'); });
     // drawer header with a close button
     const as = document.querySelector('aside');
-    if (as && !$('mdx')) { const h = document.createElement('div'); h.id = 'mdx'; h.innerHTML = '<b>目录与算力</b>'; const x = document.createElement('button'); x.textContent = '关闭'; x.onclick = closeAll; h.appendChild(x); as.insertBefore(h, as.firstChild); }
+    if (as && !$('mdx')) { const h = document.createElement('div'); h.id = 'mdx'; h.innerHTML = '<b>' + T('目录与算力') + '</b>'; const x = document.createElement('button'); x.textContent = T('关闭'); x.onclick = closeAll; h.appendChild(x); as.insertBefore(h, as.firstChild); }
     // choosing a collection closes the drawer
     const list = $('list'); if (list) list.addEventListener('click', e => { if (e.target.closest('div')) setTimeout(closeAll, 0); });
-    bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', '棋谱控制');
+    bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', T('棋谱控制'));
   }
   function unbuild() {
     const bar = document.querySelector('.bar');
@@ -175,6 +177,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if (late) { late.disconnect(); late = null; }
     // the tools go back into the desktop row first (while they can still be found), in their original order; unknown late buttons follow
     const row2 = $('brt') || bar, sheet = $('mmore');
+    const ml = $('mlang'); if (ml) ml.remove(); // the phone copy of the language switch is not a toolbar button
     const extra = sheet ? Array.from(sheet.querySelectorAll('button')).filter(b => !/^m(d|c)btn$/.test(b.id) && !TOOLS_ROW.includes(b.id)) : [];
     TOOLS_ROW.forEach(id => { const e = $(id); if (e) row2.appendChild(e); });
     extra.forEach(e => row2.appendChild(e));
@@ -198,8 +201,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function engineNote() {
     const https = location.protocol === 'https:';
     const m = $('rcm'), mode = m ? m.value : 'off';
-    const text = '手机无法连接电脑上的 127.0.0.1 KataGo:在手机上,127.0.0.1 指的是手机自己。'
-      + (https ? ' 当前页面通过 https 打开,浏览器会拦截 http 开头的桥接地址(混合内容),请使用 https 的远程 GPU 桥接地址;本机引擎只能在电脑上用本地版页面。' : ' 想在手机上用算力,请填局域网内电脑的地址或 https 的远程 GPU 桥接地址;推荐保持默认的「缓存」,不联网。');
+    const text = T('手机无法连接电脑上的 127.0.0.1 KataGo:在手机上,127.0.0.1 指的是手机自己。')
+      + (https ? T(' 当前页面通过 https 打开,浏览器会拦截 http 开头的桥接地址(混合内容),请使用 https 的远程 GPU 桥接地址;本机引擎只能在电脑上用本地版页面。') : T(' 想在手机上用算力,请填局域网内电脑的地址或 https 的远程 GPU 桥接地址;推荐保持默认的「缓存」,不联网。'));
     [$('rcn'), $('ep')].forEach((host, i) => {
       if (!host) return;
       let n = host.parentNode.querySelector(':scope > .mnote[data-k="' + i + '"]');
@@ -256,7 +259,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         else {
           qpt = { x: e.clientX, y: e.clientY }; qtime = now;
           if (cv.onmousemove) cv.onmousemove(fake(e));
-          toast('已标记这一点,再点一次同一位置确认落子;点别处可改选', 2600);
+          toast(T('已标记这一点,再点一次同一位置确认落子;点别处可改选'), 2600);
         }
         swallow = Date.now() + 500; // the browser click that follows is replaced by the logic above
         return;
