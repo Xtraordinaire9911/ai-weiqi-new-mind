@@ -172,10 +172,16 @@
     const s = ls.slice().sort((a, b) => b.path.length - a.path.length), keep = [];
     for (const l of s) {
       const pts = l.path.filter(p => p[2] === l.pc).map(p => p[0] + ',' + p[1]);
-      if (keep.some(k => k.pc === l.pc && ((l.grp && k.grp === l.grp) || pts.every(p => k._set.has(p))))) continue; // same laddered stones, or the same chase seen later
+      if (keep.some(k => k.pc === l.pc && (variant(k, l) || (l.grp && k.grp === l.grp) || pts.every(p => k._set.has(p))))) continue; // same laddered stones, or the same chase seen later
       l._set = new Set(k2(l)); keep.push(l);
     }
     return keep;
+    // the same stones chased towards the same corner with the same result, entered a step earlier or later
+    function variant(k, l) {
+      if (k.by || l.by || k.out !== l.out || !k.grp || !l.grp) return false;
+      const dir = z => { const r = z.path.filter(p => p[2] === z.pc), a = r[0], e = r[r.length - 1]; return r.length < 2 ? '' : Math.sign(e[0] - a[0]) + ',' + Math.sign(e[1] - a[1]); };
+      return dir(k) === dir(l) && stonesOf(k).some(p => stonesOf(l).some(q => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) <= 1));
+    }
     function k2(l) { return l.path.filter(p => p[2] === l.pc).map(p => p[0] + ',' + p[1]); }
   }
 
@@ -185,23 +191,58 @@
   // every other two liberty group that could in theory be chased is noise for the reader.
   // boardOf(n) -> {b,last}; moveOf(n) -> [x,y] or null; nodes are {c:[children]}.
   // own(n): the ladders that belong to node n itself (expensive, the viewer computes them in small slices so the page never freezes)
+  // Which ladders matter for choosing a line: only those whose result depends on the rest of the board. The local area is the cluster of
+  // stones around the runner (stones at most LINK lines apart belong together) plus a margin: two lines for the stone that breaks a ladder, FAR lines for the course of a ladder. A ladder that works counts
+  // when one runner stone on its course outside that area would break it; one that fails counts when the stone that breaks it stands
+  // outside. A ladder that the corner or the near edge settles by itself says nothing about the choice and is left out.
+  const LINK = 3, FAR = 3;
+  function localArea(bd, seeds, pad = 2) {
+    const st = []; for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) if (bd[x][y]) st.push([x, y]);
+    const q = seeds.slice(), seen = new Set(q.map(String)); let x0 = N, x1 = -1, y0 = N, y1 = -1;
+    while (q.length) {
+      const [x, y] = q.pop(); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      for (const t of st) if (!seen.has(t + '') && Math.abs(t[0] - x) <= LINK && Math.abs(t[1] - y) <= LINK) { seen.add(t + ''); q.push(t); }
+    }
+    return p => p[0] >= x0 - pad && p[0] <= x1 + pad && p[1] >= y0 - pad && p[1] <= y1 + pad;
+  }
+  const stonesOf = l => l.grp.split(' ').map(t => t.split(',').map(Number));
+  function decides(bd, l) {
+    if (!l || !l.grp) return false;
+    if (l.by) return !localArea(without(bd, l.by), stonesOf(l))(l.by); // a breaker next to the stones is part of the local fight
+    if (l.out === 'escape') return !!l.br && !localArea(without(bd, l.br), stonesOf(l))(l.br);
+    return l.out === 'capture' && flips(bd, l);
+  }
+  function without(bd, q) { const t = copy(bd); t[q[0]][q[1]] = 0; return t; }
+  function flips(bd, l) {
+    const inside = localArea(bd, stonesOf(l), FAR), [px, py] = stonesOf(l)[0], libs = group(bd, px, py).libs;
+    const f = libs.length === 2 ? libs.findIndex(q => q[0] === l.path[0][0] && q[1] === l.path[0][1]) : 0;
+    if (f < 0) return false;
+    const l0 = run(bd, px, py, f); if (!l0 || l0.out !== 'capture') return false;
+    return l0.path.some(p => {
+      if (inside(p) || bd[p[0]][p[1]] || Math.max(Math.abs(p[0] - px), Math.abs(p[1] - py)) < 6) return false; // at least six lines away: a chase that dies on the near edge is local too
+      const t = copy(bd); t[p[0]][p[1]] = l0.pc; if (!group(t, p[0], p[1]).libs.length) return false;
+      const r = run(t, px, py, f); return !!r && r.out !== 'capture';
+    });
+  }
+
+  // The local position of a ladder: chaser's first move plus the stones within two lines of the runner. ladder_taught.js (made by
+  // tools/ladder_taught.js) lists the positions where some group plays or explains the ladder; the same position in another group counts too.
+  function sigOf(bd, l) {
+    const st = stonesOf(l); let s = l.pc + ':' + l.path[0][0] + ',' + l.path[0][1] + ':';
+    for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) if (bd[x][y] && st.some(q => Math.abs(q[0] - x) <= 2 && Math.abs(q[1] - y) <= 2)) s += 'abcdefghijklmnopqrs'[x] + 'abcdefghijklmnopqrs'[y] + bd[x][y];
+    return s;
+  }
+  const known = new Set((typeof self !== 'undefined' && self.LADDER_TAUGHT) || []);
   const cand = new WeakMap();
   function ownAt(n, boardOf, moveOf, mentions) {
     const same = (q, p) => !!q && q[0] === p[0] && q[1] === p[1];
     const played = l => n.c.some(c => same(moveOf(c), l.path[0]) && (l.path.length < 2 || c.c.some(d => same(moveOf(d), l.path[1]))));
-    // a chase the record really plays for three ataris and two runner steps that turn (a staircase, not a straight push) is shown even
-    // when it is short, because the reader sees it on the board
-    const line = (l, k) => { let ns = [n]; for (let i = 0; i < k; i++) { const nx = []; ns.forEach(m => m.c.forEach(c => { if (same(moveOf(c), l.path[i])) nx.push(c); })); if (!nx.length) return false; ns = nx; } return ns; };
-    // the record follows the chase for two ataris and two runner steps and then ataris the runner a third time
-    const third = l => { const ns = line(l, 4), q = l.path[3]; return !!ns && ns.some(m => m.c.some(c => { const bd = boardOf(c).b; return bd[q[0]][q[1]] === l.pc && group(bd, q[0], q[1]).libs.length === 1; })); };
-    const turns = l => { const r = l.path.filter(p => p[2] === l.pc).slice(0, 2), s = r.length && (l.grp || '').split(' ').map(t => t.split(',').map(Number)).find(q => Math.abs(q[0] - r[0][0]) + Math.abs(q[1] - r[0][1]) === 1); if (r.length < 2 || !s) return false; const ax = (a, c) => a[0] === c[0] ? 'y' : a[1] === c[1] ? 'x' : '?'; const a1 = ax(s, r[0]), a2 = ax(r[0], r[1]); return a1 !== '?' && a2 !== '?' && a1 !== a2; };
-    const chased = l => !!l && l.path.length >= 4 && third(l) && noRepeat(l) && (ends(l) || (l.out === 'counter' && !l.soft)) && turns(l);
     const { b, last } = boardOf(n), talk = !!(mentions && mentions(n));
     if (!last) return [];
-    const all = atPosition(b, last, l => real(l) || edgeLadder(l) || (!!l && l.path.length >= 4 && line(l, 4)));
-    const own = all.filter(l => ((real(l) || edgeLadder(l)) && (played(l) || talk)) || chased(l));
-    cand.set(n, all.filter(l => (real(l) || edgeLadder(l)) && !own.includes(l))); // kept aside: shown when another line teaches the same ladder
-    return own.concat(changedBy(b, last));
+    const all = atPosition(b, last, l => real(l) || edgeLadder(l)).filter(l => decides(b, l));
+    const own = all.filter(l => played(l) || talk);
+    cand.set(n, all.filter(l => !own.includes(l)).map(l => { l.same = known.has(sigOf(b, l)); return l; })); // kept aside: shown when another line teaches the same ladder
+    return own.concat(changedBy(b, last).filter(l => decides(b, l)));
   }
   // Ladders of node n: its own plus every ladder of the lines below it, so a branch shows its ladder from its first move on (the user wants
   // to know from the start which ladder the line depends on). Once the line has passed the branch point that holds a ladder, it drops out.
@@ -214,7 +255,7 @@
       memo.set(n, []);
       let all = (ownCache && ownCache.has(n) ? ownCache.get(n) : ownAt(n, boardOf, moveOf, mentions)).slice();
       // the same ladder (same runner stones) that the commentary teaches in another line of this tree counts here too
-      if (taught) all = all.concat((cand.get(n) || []).filter(l => taught.has(l.key)));
+      if (taught) all = all.concat((cand.get(n) || []).filter(l => l.same || taught.has(l.key)));
       for (const c of n.c) all = all.concat(at(c));
       const r = dedupe(all); memo.set(n, r); return r;
     }
@@ -232,10 +273,11 @@
           const st = l.grp.split(' ').map(t => t.split(',').map(Number)).find(q => b[q[0]][q[1]] === l.pc); if (!st) continue; // runner taken
           const [x, y] = st;
           const r = group(b, x, y); if (r.libs.length < 1 || r.libs.length > 2) continue;
-          let k = null;
-          for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const q = run(b, x, y, f); if (q && ends(q) && q.path.length >= 2 && (!k || q.out === l.out)) k = q; }
-          if (!k) continue;
-          k.key = keyOf(k); k.start = l.start; k.grp = grpKey(r.g); if (l.by) k.by = l.by; all.push(k);
+          let k = null, most = 0;
+          for (const f of (r.libs.length === 2 ? [0, 1] : [0])) { const q = run(b, x, y, f); const ov = q ? q.path.filter(p => p[2] === l.pc && l.path.some(t => t[2] === l.pc && t[0] === p[0] && t[1] === p[1])).length : 0; if (q && ends(q) && ov > most) { k = q; most = ov; } } // the same chase, not another atari on the same stones
+          if (!k || k.out !== l.out || runs(k) < MIN_RUNS) continue; // resolved: the result is settled on the board or only its last moves are left
+          k.key = keyOf(k); k.start = k.path[0]; k.grp = grpKey(r.g); if (l.by) k.by = l.by;
+          if (decides(b, k)) all.push(k);
         }
       }
       const r = dedupe(all); pm.set(n, r); return r;
@@ -246,11 +288,11 @@
   // short Chinese description of one ladder
   function describe(l, gtp) {
     const cn = l.cc === 1 ? '黑' : '白', pn = l.pc === 1 ? '黑' : '白', s = gtp(l.start);
-    const tail = l.out === 'counter' ? pn + '可以提掉一颗叫吃的' + cn + '子逃出,征子不成立,' + cn + '不利' : l.out === 'capture' ? (l.edge ? '一路追到边上被提,征子成立,' + cn + '有利' : '被提,征子成立,' + cn + '有利')
+    const tail = l.out === 'capture' ? (l.edge ? '一路追到边上被提,征子成立,' + cn + '有利' : '被提,征子成立,' + cn + '有利')
       : '遇到' + pn + '方接应子 ' + gtp(l.br) + ',征子不成立,' + cn + '不利';
     if (l.by) return (l.by && l.out === 'escape' ? '引征 ' : '征子关系 ') + gtp(l.by) + ':' + cn + '征' + pn + '(' + s + '起,' + l.path.length + '手):' + tail;
     return cn + '征' + pn + '(' + s + '起,' + l.path.length + '手):' + tail;
   }
 
-  return { group, put, run, atPosition, changedBy, ownAt, dedupe, forTree, describe, zigzag, edgeLadder, MIN_RUNS };
+  return { group, put, run, atPosition, changedBy, ownAt, dedupe, decides, sigOf, known, forTree, describe, zigzag, edgeLadder, MIN_RUNS };
 });
