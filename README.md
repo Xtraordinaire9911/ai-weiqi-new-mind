@@ -120,9 +120,9 @@ If you want to install it: download it from https://www.python.org/downloads/ . 
 
 Teachers: **Chen Lintao** (陈林涛), amateur 7-dan (his Bilibili profile and his Go school, promoted in 2025), national first-class athlete (self reported), men's individual Go champion of the 2023 International Traditional Sports Exchange Competition and individual winner of the 2019 Cross-Strait University Amateur Go Championship; **Hu Yaoyu** (胡耀宇), Chinese professional 8-dan, winner of the Ricoh Cup (2007), Xinren Wang (1999) and CCTV Cup (2001), runner-up of the LG Cup (2007), player-coach of the Shanghai team in the Chinese A League.
 
-看板有中文和英文两种界面，左栏顶部（手机在“更多”里）可以切换“中文 / English”，选择会记在浏览器里，第一次打开时跟随浏览器语言。英文界面里的日语外来词（如 joseki、sente、hane）第一次出现时会注明中文和拼音，例如 “joseki (cn: 定式 dìngshì)”。
+看板有中文和英文两种界面，左栏顶部（手机点顶部的“☰ 定式目录”）可以切换“中文 / English”，选择会记在浏览器里，第一次打开时跟随浏览器语言。英文界面里的日语外来词（如 joseki、sente、hane）第一次出现时会注明中文和拼音，例如 “joseki (cn: 定式 dìngshì)”。
 
-The viewer has a Chinese and an English interface. Switch with "中文 / English" at the top of the left panel (on a phone under "More"); the choice is remembered in the browser, and the first visit follows the browser language. In English, Japanese loanwords such as joseki, sente or hane are followed by the Chinese characters and pinyin at their first occurrence, for example "joseki (cn: 定式 dìngshì)".
+The viewer has a Chinese and an English interface. Switch with "中文 / English" at the top of the left panel (on a phone under "☰ Joseki list" at the top); the choice is remembered in the browser, and the first visit follows the browser language. In English, Japanese loanwords such as joseki, sente or hane are followed by the Chinese characters and pinyin at their first occurrence, for example "joseki (cn: 定式 dìngshì)".
 
 | 系列 / Series | 分组 / Groups | 说明 / Notes |
 |---|---|---|
