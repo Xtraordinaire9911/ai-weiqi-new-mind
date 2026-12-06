@@ -12,7 +12,7 @@ const LOAN = ['joseki', 'sente', 'gote', 'hane', 'tenuki', 'miai', 'aji', 'kikas
 function loanErrors(s) {
   const bad = [];
   for (const w of LOAN) {
-    const re = new RegExp('\\b' + w + '\\b', 'i'), m = re.exec(s);
+    const re = new RegExp('\\b' + w + "(?:s|d|'d|’d)?\\b", 'i'), m = re.exec(s); // inflected forms (hanes, hane'd) count as the first use too
     if (!m) continue;
     const after = s.slice(m.index + m[0].length);
     if (!/^[\w'’]* \(cn: [一-鿿]+(?: [一-鿿]+)* [^()]+\)/.test(after)) bad.push(w);
