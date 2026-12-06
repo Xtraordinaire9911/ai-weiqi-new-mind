@@ -58,7 +58,31 @@ if (cmd === 'missing') {
   for (const src of Object.keys(d).sort()) Object.assign(all, d[src]);
   fs.writeFileSync(path.join(root, 'data/i18n_en.js'), 'window.LIB_EN=' + JSON.stringify(all) + ';\n', 'utf8');
   console.log('packed ' + Object.keys(all).length + ' English strings');
+} else if (cmd === 'glossary') {
+  // Translations that do not use the glossary term (data/i18n/glossary.json). One-character terms count only right after
+  // 黑/白/再/先 (a move), since characters like 长 or 接 have other meanings in running text. Longer terms hide the shorter
+  // ones they contain (连扳 hides 扳).
+  const G = JSON.parse(fs.readFileSync(path.join(root, 'data/i18n/glossary.json'), 'utf8')).terms, d = dicts(), out = [];
+  const keys = Object.keys(G).sort((a, b) => b.length - a.length);
+  for (const src in d) for (const [zh, en] of Object.entries(d[src])) {
+    let z = zh; const miss = [];
+    for (const k of keys) {
+      const re = k.length > 1 ? new RegExp(k, 'g') : new RegExp('(?<=[黑白再先])' + k, 'g');
+      if (!re.test(z)) continue;
+      z = z.replace(new RegExp(k, 'g'), '\u0000');
+      if (!G[k].check.some(w => en.toLowerCase().includes(w.toLowerCase()))) miss.push(k);
+    }
+    if (miss.length) out.push({ src, zh, en, miss });
+  }
+  if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify(out, null, 1), 'utf8');
+  const by = {}; out.forEach(o => o.miss.forEach(m => by[m] = (by[m] || 0) + 1));
+  console.log('strings off the glossary: ' + out.length, JSON.stringify(by));
+} else if (cmd === 'prune') {
+  // drop translations whose Chinese text is no longer in the library
+  const w = wanted(), d = dicts();
+  for (const src in d) { let n = 0; for (const k of Object.keys(d[src])) if (!(w[src] && w[src].has(k))) { delete d[src][k]; n++; }
+    fs.writeFileSync(path.join(root, 'data/i18n/en', src + '.json'), JSON.stringify(d[src], null, 1) + '\n', 'utf8'); console.log(src + ': ' + n + ' removed'); }
 } else {
-  console.log('usage: node tools/i18n_data.js missing [out.json] | pack | stale');
+  console.log('usage: node tools/i18n_data.js missing [out.json] | pack | stale | prune | glossary [out.json]');
 }
 module.exports = { strings };
