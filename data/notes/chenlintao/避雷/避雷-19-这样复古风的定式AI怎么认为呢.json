@@ -1,0 +1,21 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "此局面：黑二间高夹、白小尖形成的复古下法。按AI看白稍缓但并非不能下；黑应对以旧定式的小飞为主，大飞、拆二也都还行。",
+"S0.Bdn": "黑D6小飞：这是以前流行过的老定式，AI定式大全也收录。AI出现之前已有定论：白稍缓，黑这手小飞没问题，而且非常好。",
+"S0.Bdr": "黑D2：这样会让白稍好处理一点：白有靠，整形有妙手。",
+"S0.Bdr.Wcq.Bdq.Wdp.Bdo.Wep.Bbq": "黑B3：这样后续无论征子是否有利，白都可以下。",
+"S0.Bdr.Wcq.Bdq.Wdp.Bdo.Wep.Bbq.Wco.Bbp": "黑B4：白可以挡，但挡后黑可转换；设定一个前提开局来看。",
+"Bpd.Wdd.Bpp": "黑Q4：设定开局来对比：白选择二间高夹时，黑小尖属于稍缓。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl": "白D8：与大跳相比肯定稍差，与反夹相比也一样，但可下；后续还有一个有趣的棋形。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn": "黑D6：不是不能下，AI看只亏半目到一目，对人差别很小。白后续小飞稍缓，但对大部分爱好者差别不大：这子起到出头作用，方向正确，完全可下。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wfp": "白F4：黑可飞角，也可夹击，白并不怕；白飞一手较好，走小尖则稍差，是以前的老定式。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wfp.Bbq.Wjq.Bcf": "黑C14：黑挂一手后，白从这边尖，威胁黑的根。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wfp.Bbq.Wjq.Bcf.Wcm.Bqn": "黑R6：以前有个钉的棋形要点，可从外侧逼黑补活；若白直接在局部进攻，黑可以脱先。这个位置是棋形要点。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wfp.Bbq.Wjq.Bcf.Wcm.Bqn.Wdp": "白D4：较老的招法，与小尖神似，稍缓，但爱好者完全可下。日后进攻可直接托，黑应对也不简单：小尖补棋更灵活，或抢脱先。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wfp.Bbq.Wjq.Bcf.Wcm.Bqn.Wdp.Bcr": "黑C2：黑想在角里做活，白的靠、托都能用上。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wfp.Bbq.Wjq.Bcf.Wcm.Bqn.Wdp.Bcc": "黑C17：白要攻，就让白整块地攻；黑先脱先去占外面的利益，大致相当。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wcp": "白C4：不如走小飞，因为这样黑子的位置反而尚可。",
+"Bpd.Wdd.Bpp.Wdq.Bco.Wdl.Bdn.Wcp.Bbp.Wbq.Bdp.Wcq.Bfp": "黑F4：黑可以整形了，旧定式的结论由此得出。"
+}
+}

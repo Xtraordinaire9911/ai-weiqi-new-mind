@@ -579,12 +579,17 @@ The `C[]` comment of each node is joined from the following sections that start 
 | `【起手局面】` | 摆好的起始局面里有哪些子 / The stones of a laid out starting position | `merge()` |
 | `【老师讲解 @v\|m:ss】` | 老师当时说的话（转写，已改错别字）/ What the teacher said (transcript, typos fixed) | `t.json` + `fix()` |
 | `【要点与考量】` | 一句话要点 / A one line key point | `kp_<分组>.json` |
+| `【本手讲解】` 和 `MN[]` | 这一手的讲解，我们自己的话，公开数据里保留，查看器在下一手列表里显示 `MN[]` / The explanation of this move in our own words; kept in the public data, the viewer shows `MN[]` in the next move list | `data/notes/<来源>/<系列>/<分组>.json`，`pipeline/startnotes.py` |
 | `【AI局部评估】` | 候选、最优变化、老师的每一手比最优差几目 / Candidates, best line, how much worse each teacher move is | `a2.json`，`ai()` L187-206 |
 | `【周边子力影响】` | 去掉外围子力后结论是否变化 / Whether the conclusion changes without the outer stones | `a2.json` 里的 `_0` 条目 / the `_0` entries |
 
 `ai()`（L187-206）还做两件事。第一，筛选候选：保留访问次数不少于 `max(5, 最大访问次数的 8%)` 的候选，以及强制评估过的老师着法，其余的当作 KataGo 没认真看过，不展示；"局部最优"是筛选之后得分最高的那个，每个候选显示比它差几目。第二，生成 `AN` 属性：最多 10 个候选，每个是 `位置:目差:先验:胜率%:访问次数:变化`（含义见 1.4 的表）。
 
 `ai()` (L187-206) does two more things. First, it filters the candidates: it keeps those with at least `max(5, 8% of the largest visit count)` visits, and the teacher moves that were evaluated by force, and treats the rest as never seriously looked at by KataGo and does not show them. The "local best" is the one with the highest score after filtering, and every candidate shows how much worse than it is. Second, it generates the `AN` property: up to 10 candidates, each `point:loss:prior:winrate%:visits:line` (meaning in the table of 1.4).
+
+**本手讲解与起手局面 / Per move notes and the start position。** `stageB()` 在 `merge()` 之后调用 `startnotes.finish()`。第一步，把 `data/notes/<来源>/<系列>/<分组>.json` 里的讲解按路径键（从根开始的着法，如 `Bdp.Wcq.Bdq`，摆子节点写 `S` 加序号）放到对应节点：写成 `【本手讲解】` 段落放在注释最前面，同时写 `MN[]`。`strip_commentary.py` 只清空 `【老师讲解` 段落，所以这些讲解在公开数据里保留。第二步，根节点显示的棋子少于两个，或两个子不在同一个角时，把第一个起手的着法折叠成根节点的摆子，直到首屏出现定式的定义子（星位加小飞挂、星位加点三三等）；被跳过的分支和其他起手作为根节点下名为"另一起手"的变化保留，先用 `AE[]` 拿掉折叠的子。讲解文件里可以写 `"start": {"path": "Bdd.Wpp.Bgq"}` 指定按哪条线折叠（对照视频审过的起手），或 `"start": {"fold": 0}` 不折叠。
+
+`stageB()` calls `startnotes.finish()` after `merge()`. First it puts the notes from `data/notes/<source>/<series>/<group>.json` on their nodes by path key (the moves from the root, e.g. `Bdp.Wcq.Bdq`, a set-up node is `S` plus its index): as a `【本手讲解】` section at the front of the comment and as `MN[]`. `strip_commentary.py` only empties `【老师讲解` sections, so the notes stay in the public data. Second, when the root shows fewer than two stones, or two stones in different corners, the moves of the first start are folded into the root as set-up stones until the first screen shows the joseki's defining stones (星位 plus 小飞挂, 星位 plus 点三三 and so on); skipped branches and other starts stay as children of the root named 另一起手, which first take the folded stones away with `AE[]`. A notes file may say `"start": {"path": "Bdd.Wpp.Bgq"}` to fold a line checked against the video, or `"start": {"fold": 0}` to keep the root as it is.
 
 **其他的 SGF 属性 / Other SGF properties。** `PL[B]` 或 `PL[W]` 写出"轮到谁下"，来自分析里记录的 `turn`（L216），查看器画候选点的颜色就靠它。根节点有 `GN`（分组名）、`PC`（来源和视频的 BV 号）、`SZ[19]`、`KM[6.5]`、`CA[UTF-8]`、`FF[4]`，以及署名三件套 `AP`（应用和版本）、`CP`（版权和许可说明）、`SO`（来源网址），由 `credit_props()`（L161-164）生成，这样棋谱被拷走以后署名也跟着走。文字里的 `]` 和 `\` 都要加反斜杠转义（`esc()`，L154），否则会弄坏 SGF。`clean_cands()`（L155-156）会扔掉"pass"这样不是棋盘坐标的候选。变化树的子节点超过一个时写成括号包起来的多个变化，只有一个时直接接在后面（L232-234）。
 

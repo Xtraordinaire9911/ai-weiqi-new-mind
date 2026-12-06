@@ -1,0 +1,25 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "本组讲星位挂角、一间低夹、白点角后黑挡这头的定式，以前多用于三连星。AI看这个挡本稍亏，但白若走旧式扎钉补棋则回到五五开；白应改走下立或贴。",
+"S0.Wcq": "白C3点角：黑一间低夹后白点三三，黑挡这头形成此定式；以前多用于三连星的场合。",
+"Bpd.Wdd.Bpp.Wdp": "白D4：三连星布局里小飞挂、一间低夹之后，形成朝这个方向的定式，因为黑边上的空价值较大。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq": "白R3：这边空再大，这个挡也几乎总是略亏；AI甚至考虑挡另一边，两边的挡差不多。走三连星的棋友挡这头仍没问题。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp": "黑R4：这个挡现在少见：一是三连星布局少了，二是AI时代认为挡后白不必走旧式的扎钉补法。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop": "黑P4：黑长到这里，白有变化。白扎钉现代看亏，亏得不多，但没有必要；双方都按旧定式走则五五开。白可贴或下立，最推荐下立：黑若飞，白简单拐即可。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnr.Bmo": "黑N5：这个定式职业对局已多年不见。黑挡本来稍亏，但白按旧法扎钉后变成五五开，白等于没占到便宜，应当改进。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnr.Bmo.Wqc.Bqd.Wpc.Bod.Wnb": "白O18：换一个角的例子：黑没有飞，选择大飞去封白。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnr.Bmo.Wqc.Bqd.Wpc.Bod.Wnb.Blc": "黑M17：这样封肯定不好：有尖断、飞断，也不够紧凑；但白扎钉后，黑形状反而变得完整一些。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnr.Bmo.Wqc.Bqd.Wpc.Bod.Wnb.Blc.Wnc.Bme": "黑N15：现在的结论：黑这样挡稍亏，但前提是白不去扎钉；白若扎钉，黑也还可以。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wrq": "白S3：黑若压住，白可顶后扳，或者贴起；黑冲断则哪头都很尴尬，断里面就形成这个定式。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wrq.Bmo.Wrp": "白S4：黑正常要补一手，白再脱先；黑效率一般，白角上实空很实惠。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wrq.Bnp.Wmq.Bmp.Wlr": "白M2：按正确的看法，这里应当脱先；黑再扳时白可以脱先，长和拐是见合。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wrq.Bnp.Wmq.Bmp.Wlr.Bkr": "黑L2：近年江维杰老师的《AI定式大全》里也讲到这个定式：白下立，走到这里两边见合可以脱先，白不错。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnp": "白O4：所以不论白立还是贴，黑都要稍亏。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnp.Boq.Wor.Bpr.Wqr": "白R2：黑若断外头，就更不好了。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnp.Boq.Wor.Bpr.Wqr.Bnr.Wps": "白Q1：黑若走外头，是老定式，黑要再补一手，但这时再补显得有点缓。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnp.Boq.Wor.Bpr.Wqr.Bnr.Wps.Bmr": "黑N2：白退出后向上长，战斗不怕；或白把角拿住，再从中间杀出，黑外头没什么潜力，黑吃亏。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnp.Boq.Wor.Bpr.Wqr.Bnr.Wps.Bno.Wmr.Bmp.Wns": "白O1：这头也不够厚，白还有很多利用。",
+"Bpd.Wdd.Bpp.Wdp.Bpj.Wnq.Blq.Wqq.Bqp.Wpq.Bop.Wnp.Boq.Wor.Bnr.Wmr.Bpr.Wns.Bqr": "黑R2：点角、黑挡、白爬扳、黑连扳之后，这个定式多了点与贴的交换，黑肯定过分；白还可抢先扳出，迫使黑补棋。"
+}
+}

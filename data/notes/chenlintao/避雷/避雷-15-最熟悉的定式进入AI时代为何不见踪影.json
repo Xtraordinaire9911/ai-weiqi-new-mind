@@ -1,0 +1,19 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"": "本组讲星位布局中，对方小飞挂后白走小飞的旧定式为何现在少见：AI推荐点三三、挂角、脱先或守角；旧定式可下可学，但水平提高后要懂得变招。",
+"Bpd.Wdd.Bpp.Wdp": "白D4：设定开局为四连星，随后黑F3挂角。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn": "白C6小飞：以前非常正常。现在AI推荐点三三、挂角、脱先、守角都行；旧定式可以下，但不必非下，可以尝试新变化。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr": "黑D2：这个旧定式现在少见：白可以脱先，局面已变小，三三价值不大；白保留靠、尖冲、碰、夹击等多种利用，顶尖棋手一般先留着，等对方防不住再占便宜。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq": "白C3：黑若脱先，白会夹击。要在局部补一手的话，AI推荐小尖最好；以前也有小飞，与拆二差不多。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Biq": "黑J3拆：拆只是把自己走安定，双方都这样走差不多。定式可下可学，但水平提高后要懂得变招，否则对手变招时吃亏的可能是自己。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bcc.Whq": "白H3：白可跳、可尖，把这里处理好也没有问题。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bep": "黑E4：白继续走，大致变化如后图所示。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bep.Weo.Bfo.Wfn.Bgo.Weq.Bfp": "黑F4：黑这样走是走强。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bep.Wnc": "白O17：白若脱先，黑直接扳。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bep.Wnc.Bdo.Wco": "白C5：局部大致是这样的形状。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bep.Wnc.Bdo.Wco.Bdq.Wcp": "白C4：标准的五五开；甚至觉得黑这样走面很广，白效率有点尴尬，黑还可以。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bip": "黑J4大飞：可能会好一点；以前老师肯定会这样讲。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wcn.Bdr.Wcq.Bip.Wkq": "白L3：以后被逼还得补棋；但现代看来，这样走反而还可以。"
+}
+}

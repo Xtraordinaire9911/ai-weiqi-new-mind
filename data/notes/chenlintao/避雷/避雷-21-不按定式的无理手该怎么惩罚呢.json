@@ -1,0 +1,24 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"": "本组讲业余常见的棋形：星位挂角、尖顶后，黑不走小跳小飞，反而夹击（如二间高夹）。这是过分的无理手，最经典的惩罚是靠，高位反挂也行；黑扳断并不成立。",
+"Bip": "黑J4二间高夹：过分的无理手，低夹、一间夹也类似。经典应对是靠或反挂，以前人类对局就很常见，现在看仍然成立。",
+"Bip.Wdo": "白D5靠：黑一般只能扳，因为扳断不成立：征子本来就不利，即使有利也不行。",
+"Bip.Wdo.Bco": "黑C5扳：白可简单长后再断一手；黑若没有配合，这样下就是无理。喜欢战斗的白也可靠后直接连扳，记住变化就不吃亏。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wcp": "白C4：这是最常见也比较安全的解法：白靠、长、断后立一手；注意落在三路的那子要多弃一手。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wcp.Bcq.Wbp": "白B4：黑若团，白可以长，没有什么骗招要担心。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wcp.Bcq.Wbp.Bbq": "黑B3：这边先打吃，次序不要错；等黑扳完再打就打不着了。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wcp.Bcq.Wbp.Bbq.Wep.Bdq": "黑D3：再扳这头，最后简单粘上。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wcp.Bcq.Wbp.Bbq.Wep.Bdq.Wcm.Bbo.Wbn.Bap": "黑A4：其他下法多少涉及战斗，较复杂；这条线更简明。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wcp.Bcq.Wbp.Bbq.Wep.Bdq.Wcm.Bbo.Wbn.Bap.Wdm": "白D7：也可视情况虎，此时粘住即可，是对付反夹无理手最简单清晰的下法。黑夹击一子显得孤单，角上只有十多目，白处理干净可以满意；这个变化在围甲实战里也出现过。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wdm": "白D7：黑爬时，白除断之外也可选长；只要方向正确，把棋走畅，黑形很难占便宜，自己也有点紧。长过之后黑团，白可以退，推荐先把长走了再说。",
+"Bip.Wdo.Bco.Wdn.Bcn.Wdm.Bep": "黑E4：也能断，下法不止一种。",
+"Bip.Wdo.Bco.Wdn.Bep.Wfo": "白F5：黑爬后，白还可以再断，同样能继续利用。",
+"Bip.Wdo.Bco.Wdn.Bep.Wfo.Bcn.Wcp.Bcq.Wbp": "白B4：这里黑比较头疼，不好占便宜。",
+"Bip.Wdo.Bco.Wcn": "白C6：黑无法在这边断打，只能从另一边断打出来，白可以吃住；规范的应对是简单长，白也可选更直接的下法。",
+"Bip.Wdo.Bco.Wcn.Beo.Wdn.Bep.Wcp.Bcq.Wbo": "白B5：这样战斗很复杂，白也不一定得利。",
+"Bip.Wdo.Beo": "黑E5扳：所以黑正常情况下会扳。",
+"Bip.Wdo.Beo.Wep.Bdq.Wco": "白C5：这样黑也不太行，看着很勉强。",
+"Bip.Wdn": "白D6：这是另一种选择；讲解中最推荐的仍是靠。"
+}
+}
