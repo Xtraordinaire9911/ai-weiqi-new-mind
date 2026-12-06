@@ -548,7 +548,7 @@
  "白飞(不如顶)": "White knight's move (worse than the bump)",
  "学定式不久的朋友，星位挂角被夹击时点角定式一定要学；正常黑棋挡，挡另一边后面再讲；白棋爬时黑棋不可以扳": "For friends who have not studied joseki (cn: 定式 dìngshì) for long: when a star point approach is pincered, the 3-3 invasion joseki is a must-learn. Normally Black blocks (blocking on the other side comes later); when White crawls, Black must not play hane (cn: 扳 bān).",
  "挡(挂角一侧)": "Block (approach side)",
- "黑棋扳的变化作者在《AI时代避雷大法》里讲过；普通定式是长，白棋扳粘；局部白棋有可能单飞，也挺有意思": "The variation where Black plays hane (cn: 扳 bān) was covered by the author in 《AI时代避雷大法》 (Avoiding Pitfalls in the AI Era). The ordinary joseki (cn: 定式 dìngshì) is to extend, with White hane and connect; locally White may also play a single knight's move, which is quite interesting.",
+ "黑棋扳的变化作者在《AI时代避雷大法》里讲过；普通定式是长，白棋扳粘；局部白棋有可能单飞，也挺有意思": "The variation where Black plays hane (cn: 扳 bān) was covered by the author in \"Avoiding Pitfalls in the AI Era\" (AI时代避雷大法). The ordinary joseki (cn: 定式 dìngshì) is to extend, with White hane and connect; locally White may also play a single knight's move, which is quite interesting.",
  "黑扳(不推荐)": "Black hane (cn: 扳 bān) (not recommended)",
  "白棋这边简单扳粘加出去；其实不太推荐立，因为一旦黑棋走外面，白棋反而没有那么转身，这个很有意思": "On this side White simply plays hane (cn: 扳 bān) and connects, then heads out. In fact descending is not really recommended, because once Black plays outside, White does not gain as much, which is interesting.",
  "长(基本型)": "Extend (basic form)",
