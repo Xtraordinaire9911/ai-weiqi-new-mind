@@ -21,6 +21,7 @@
 "S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bbp.Wcq.Beq": "黑E3：局部白目数不多，黑还这么厚。",
 "S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bbp.Wcq.Beq.Wfs.Bgs.Wes.Bhr": "黑H2：白以后也只能补这里，里面2、4、6目；否则局部会出现双活，黑挡还是先手。",
 "S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bnq": "黑O3：白下面这块空根本没法打入；分投也不必考虑，即使分投到四路。",
-"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bnq.Wjp.Bjn": "黑K6：黑还可继续进攻；有二路硬腿在，下边白无法做出两只眼。所以现在黑很好，两头都好用。"
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bnq.Wjp.Bjn": "黑K6：黑还可继续进攻；有二路硬腿在，下边白无法做出两只眼。所以现在黑很好，两头都好用。",
+"S1.Wdq.Bcq": "黑C3：此时继续守角价值偏小，守角一方不必再花这一手。"
 }
 }

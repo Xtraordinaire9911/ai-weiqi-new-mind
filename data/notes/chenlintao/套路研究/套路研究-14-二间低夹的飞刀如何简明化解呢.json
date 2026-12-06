@@ -69,7 +69,7 @@
 "S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Wno.Bnq.Wmo.Blp.Wlo.Bjp.Wko.Biq.Wqj.Bok": "黑P9:总体黑更主动,所以不太推荐白这样走,白有更推荐的选择。喜欢乱战的人则胜负还早;这个角不大,黑两头若好处理则更满意。因人而异,胜率差别有限。",
 "S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro": "黑S5:黑可走肩一类的回应,变化非常复杂,会另做一个视频讲解。",
 "S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm": "黑S7:白怎么利用两个头,之后再讲。",
-"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wqm.Bqo": "黑R5：这样的下法肯定不成立了，白的形状也不太对。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wqm.Bqo": "黑R5：像以前那种直接碰的下法，这时已经不成立，白的形状也不对。",
 "S0.Wqq.Bqr.Wqp": "白R4:黑若走普通的扳,AI中也有这一变化,白可R4回应。",
 "S0.Wqq.Bqr.Wqp.Bor": "黑P2:大致会形成战斗局面。",
 "S0.Wqq.Bqr.Wqp.Bor.Wnq.Bop": "黑P4尖出:不过老师反而更推荐白方这边的下法。",
@@ -78,6 +78,18 @@
 "S1.Wpo.Bqm.Wqq.Bqp.Wpp.Brq.Wqr.Boq": "黑P3:白若打下去;面对一间低夹,白的破解方法就是直接断打。",
 "S1.Wpo.Bqm.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wqn.Bro": "黑S5长:接着看这个局面出现在二间低夹之下时的情形。",
 "S1.Wpo.Bqm.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wqn.Bro.Wrn": "白S6:然后把黑打成裂形。",
-"S1.Wpo.Bqm.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wqn.Bro.Wrn.Bsp.Wpm": "白Q7:角上黑若不走,就成打劫;外头无论怎样打劫,外面黑子的位置肯定不好。"
+"S1.Wpo.Bqm.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wqn.Bro.Wrn.Bsp.Wpm": "白Q7:角上黑若不走,就成打劫;外头无论怎样打劫,外面黑子的位置肯定不好。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Woo": "白P5弯：白两种出动方式之一，黑可压两下再跳出，黑不差。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp": "白O4跳：白另一种出动方式，黑此时要用碰的手筋应对。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Won": "白P6扳：白不能扳到这边，会被黑直接打死，是普通的征子。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Wno": "白O5长：转换不成，扳又会被征吃，白只能长。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Wno.Bnq.Wmo": "白N5拐：白若拐，黑就在M4再长，白这个形并不舒服。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Wno.Bnq.Wmo.Blp.Wlo": "白M5压：白再压，黑就K4跳出；白也不能说完全不能下。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Won.Boo": "黑P5打吃：白扳到这头，黑一打就成普通征子，白被吃死。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Wnq.Bop.Wno": "白O5长：白若长出，这样的结果对白也不太好。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bnq.Won": "白P6扳：黑只是爬而没走出手筋，白扳一下再长，黑就不对劲了。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wqn.Bro.Wrn.Bsp.Wpm.Bpl.Wrr.Bsr.Wsn.Bso.Wss": "白T1扑：扑后角上是二手劫，白要花好几手才能消劫，黑反而不急。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr": "黑S2：黑大致要把角吃住，白便可轻灵地飞到二路。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Bnq": "黑O3爬：这里爬不太好，白可以再飞一手。"
 }
 }

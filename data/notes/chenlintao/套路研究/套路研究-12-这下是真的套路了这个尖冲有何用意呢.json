@@ -78,6 +78,10 @@
 "S0.Wlq": "白M3:这是一种标准的应对,黑可走N2。",
 "S0.Wlq.Bmr": "黑N2:可以看成这样的形状,接着白N5。",
 "S1": "错小目的开局：白小飞挂，黑尖顶之后一般接着跳，而不是飞。",
-"S1.Bnq": "黑O3飞:不建议,因为飞完之后白有靠断的手段。"
+"S1.Bnq": "黑O3飞:不建议,因为飞完之后白有靠断的手段。",
+"S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq.Wor.Bop.Wnr.Bmr.Wmq.Blr.Wlq": "白M3压：断过之后简单压住，再往外面扳。",
+"S0.Wmo.Bno.Woq.Bop.Wpp.Bqq.Wnq.Bmq.Wmr.Bmp": "黑N4粘：黑若粘住，白就M2长出，黑角上迟早还欠一手。",
+"S0.Wmo.Bmp.Wlp.Blq.Wkq.Bkp.Wlo.Bjq.Wkr.Blr.Wjr.Biq.Woq.Bop.Wpp.Bqq.Wnr.Bir": "黑J2：黑补外面，白就在角上简单扳、长，黑只好跟着补。",
+"S0.Wmo.Bmp.Wlp.Blq.Wkq.Bkp.Wlo.Bjq.Wkr.Blr.Wjr.Biq.Woq.Bop.Wpp.Bqq.Wnr.Bir.Wpr.Bqr.Wrp.Brq": "黑S3：角上黑只能补回，外面还要被白先手利用。"
 }
 }

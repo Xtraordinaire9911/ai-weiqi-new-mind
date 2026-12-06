@@ -25,6 +25,8 @@
 "S1": "白点角之后,黑不必飞:可以单长,也可扳后连扳。黑若想走芈氏飞刀才飞;不想走就别飞,改选扳或长。",
 "S1.Bep": "黑E4:都一样,已经避开芈氏飞刀。",
 "S1.Beq.Wer.Bfr": "黑F2:这样的定式都是非常简明的变化。",
-"S1.Beq.Wer.Bfr.Wfq.Bep.Wgr.Bdr.Wfs.Bcr": "黑C2:单长可直接避开芈氏飞刀,不论白之后是爬、跳还是飞。"
+"S1.Beq.Wer.Bfr.Wfq.Bep.Wgr.Bdr.Wfs.Bcr": "黑C2:单长可直接避开芈氏飞刀,不论白之后是爬、跳还是飞。",
+"S0.Wfr.Bgr.Wer.Bgp.Wep.Beq.Wbp.Bbo.Wbq.Beo.Wco": "白C5断打：黑若去吃一子，白就断打，从这一边出头。",
+"S0.Wfr.Bgr.Wer.Bgq.Wep.Beq.Wbp.Bbo.Wbq": "白B3粘：白先扳一下再粘上，这样定型没有问题。"
 }
 }

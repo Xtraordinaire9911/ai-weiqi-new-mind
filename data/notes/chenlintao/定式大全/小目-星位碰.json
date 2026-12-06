@@ -81,7 +81,7 @@
 "Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Wdr.Beq.Wer.Bfq.Wbr": "白B2：弃掉两三个子，黑也不错，吃子既有利用也可引征。",
 "Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq.Bdr": "黑D2：这样白可以直接把黑吃掉。",
 "Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq.Bdr.Wbr.Ber.Wfr.Bfq.Wgr": "白G2：走到这里，黑只能强行滚打包收。",
-"Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq.Bdr.Wbr.Ber.Wfr.Bfq.Wgr.Bfo": "黑F5：这样走之后，白另有粘的下法，见下一手白F3。",
+"Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq.Bdr.Wbr.Ber.Wfr.Bfq.Wgr.Bfo": "黑F5：黑只能强行滚包弃子；白虽是愚形，但黑的实空损失实在太大。",
 "Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq.Bdr.Wbr.Ber.Wfr.Bfq.Wgr.Bfo.Wfp.Bgp.Wgq.Beo.Wfq": "白F3：白虽是愚形，但黑的实空损失太大，一般情况不能接受。",
 "Bcp.Wdp.Bdo.Wcq.Bco": "黑C5：什么时候才能这样走？一般的配合还不够，因为这个角太大，只有很特殊的局面才行。",
 "Bcp.Wdp.Bdo.Wcq.Bco.Wdq.Bfo.Wgq": "白G3：这样一般无法接受，除非局面很特殊。",
@@ -93,6 +93,13 @@
 "Bcp.Wdp.Bco.Wdo": "白D5：形成还原的变化，黑扳也是一样。",
 "Bcp.Wdp.Bco.Wdo.Bdn.Wcq.Bdq": "黑D3：还原成小雪崩，这手没有必要。",
 "Bcp.Wdp.Bco.Wdo.Bdn.Wcq.Bcm.Wdq.Bfn.Whp": "白H4：这个变化在定式书里出现过，但要走到这里需要特定的局面，要结合实战判断，一般不建议。",
-"Bcp.Wdp.Bcq": "黑C3内长：会变成三三尖冲爬的形，具体看三三定式；三三之后才讲，这里不专门展开。"
+"Bcp.Wdp.Bcq": "黑C3内长：会变成三三尖冲爬的形，具体看三三定式；三三之后才讲，这里不专门展开。",
+"Bcp.Wdp.Bco.Wdq.Bcq.Wcr.Bbr.Wer": "白E2虎：在中国流的配置下，白可能先扳再虎，然后出头。",
+"Bcp.Wdp.Bdq.Weq.Bep.Wdo.Bfq.Wer": "白E2立：黑打下去，白一般是立下，然后黑粘住。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bem.Wip": "白J4拆：黑飞住以后白拆一手，这样大致两分。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Wdm.Beo.Wfo.Bfp.Wer.Bfq.Wiq.Bhp.Wip.Bho.Wio": "白J5：白连着压缩黑两下之后，另一头还有一连串弃子手筋。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Wdm.Beo.Wfo.Bfp.Wer.Bhp.Wco": "白C5断：断了以后白一边可以跳出，一边威胁吃角，黑只能紧气。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bhp.Whr": "白H2：如果这一头是黑子，白可以稳一点在此蹲住。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bhp.Wfr.Bgq.Wdr.Bcr.Wiq.Bgr.Weo": "白E5：白先点一下再出来战斗，次序好，不给黑转换的机会。"
 }
 }

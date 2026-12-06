@@ -14,7 +14,7 @@
 "Wdp.Bcp.Wdo.Bco": "黑C5再爬：白长后黑可继续爬；若这一头是黑子，最好继续爬，白跳后黑挖粘，相当于此处价值不大，多爬一手后可不再走。",
 "Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn": "黑C6：白虎之后，黑先点刺一下再飞，继续整形。",
 "Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn.Wfm.Bfo.Weo.Ber": "黑E2：走到这里，白有挡下的选择（见F3）。",
-"Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn.Wfm.Bfo.Weo.Ber.Wfq": "白F3挡下：到此大致成为两分的定式结果。",
+"Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn.Wfm.Bfo.Weo.Ber.Wfq": "白F3挡下：黑飞到此本是大致两分；白再挡下就复杂很多，形成难解的战斗。",
 "Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn.Wfm.Bfo.Wdq": "白D3挡下（难解）：白若在这一带继续长出，局面转入复杂战斗，属难解之变。",
 "Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn.Wfm.Bfo.Wdq.Beo": "黑E5：接着走后变化复杂得多，形成难解的战斗。",
 "Wdp.Bcp.Wdo.Bco.Wdm.Bdn.Wen.Bcn.Wfm.Bfo.Wdq.Beo.Wfq.Bhp.Wcr": "白C2：举例来说，白在此处理属于俗手，算不上好选择。",
@@ -118,6 +118,17 @@
 "Wep.Bdo.Wdq.Bdp": "黑D4：黑形状较舒服。",
 "Wep.Bdo.Wdq.Bdp.Weq.Bcr": "黑C2：白若拆，黑可拐头。",
 "Wep.Bdo.Wdq.Bdp.Weq.Bcr.Wip.Beo": "黑E5：黑较好处理，拐头有力，白略显局促。",
-"Wep.Bcn.Whp": "白H4：黑这样走偏松，白较满意；白在高位对外面更有利。三三定式不多，但要看配合与实际使用。"
+"Wep.Bcn.Whp": "白H4：黑这样走偏松，白较满意；白在高位对外面更有利。三三定式不多，但要看配合与实际使用。",
+"Wep.Bcn": "黑C6拆：白一间高挂时黑这样拆显得松，白会满意一些。",
+"Wfp.Bhp": "黑H4反夹：这样夹有点紧，白子在高位，处理起来轻松。",
+"Wfp.Bdo.Wdq.Bcp": "黑C4长：白碰靠后黑不好夹断，只能长。",
+"Wfp.Bdo.Wdq.Bdr.Wcp": "白C4反扳：黑若扳二路，白就反扳，给角上留点借用。",
+"Wfp.Bdo.Wdq.Bdr.Wcp.Bdp.Weq.Bbq.Wer": "白E2拐：留下角上借用后拐下，白外面很厚。",
+"Wfp.Bdo.Wdq.Bcp.Wen": "白E6飞：黑长之后白先飞一下，再轻灵地拆边。",
+"Wfq.Biq.Wdp.Bcp.Wdn": "白D6跳：黑反夹时，白大致飞完再跳，把黑压低。",
+"Wfq.Bcn.Wdo.Bdn": "黑D6粘：稍差，白简单靠一下就脱先，等于先手获利。",
+"Wfq.Bcn.Wdo.Bep.Wdp.Beq.Wdq.Bdr.Wcr.Bbr": "黑B2打吃：即使征子有利黑也不这样打，后面的战斗未必有成算。",
+"Wdp.Bcp.Wdo.Ber.Wgp.Bbn": "黑B6飞：老定式里黑飞出很大；此时白宜脱先，照旧走下去太缓。",
+"Wdp.Bcp.Wdo.Bdq.Wfp.Beq.Wpp": "白Q4脱先：黑E3长，白甚至可以转身他投，黑再冲则子效重复。"
 }
 }

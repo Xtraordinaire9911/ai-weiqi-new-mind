@@ -66,7 +66,7 @@
 "S0.Wpj": "白Q10:和立二拆三相比差别不大。",
 "S1.Bqp.Wpn": "白Q6:此时白走飞,下一手黑O3。",
 "S1.Bqp.Wpn.Bnq": "黑O3:白大致走一个普通定式。",
-"S2": "本局面：黑立后拆三回来，白走高挂；黑的应法有托退，也有飞。",
+"S2": "本局面：黑立后拆三回来，白走高挂，黑托退之后飞。",
 "S2.Wpo": "白Q5:普通小飞挂角;与前一课同理,黑飞,白不拆一手也没有太大差别。",
 "Bqd.Wdp.Bpq.Wdd.Bnd": "黑O16:有人可能会想到另一种应对。",
 "Bqd.Wdp.Bpq.Wdd.Bnd.Wqo": "白R5:可以走这个变化。",
@@ -75,6 +75,8 @@
 "Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bqp.Wpo.Bnp.Wpk": "白Q9:对方可能会补。",
 "Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bqp.Wpo.Bnp.Wpk.Bkq": "黑L3:对方补了你也没吃亏,很正常。",
 "Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bnp": "黑O4:现在还早,这里只是推荐一个套路。",
-"Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bnp.Wpk": "白Q9:黑补一手时,白可坚定地拆一手。"
+"Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bnp.Wpk": "白Q9:黑补一手时,白可坚定地拆一手。",
+"S0.Wlo.Blp.Wko.Bmp.Wpj": "白Q10拆：黑走了N4，白就不必再挂，先拆过来。",
+"S0.Wlo.Blp.Wko.Bmp.Wpj.Bfc.Whp.Bhq.Wip.Biq.Wkp.Bkq": "黑L3挡：黑若挡住，被白在K5打一下，也没什么办法。"
 }
 }

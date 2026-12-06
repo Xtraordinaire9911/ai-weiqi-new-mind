@@ -2,7 +2,7 @@
 "_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
 "notes": {
 "S0": "本课讲大飞守角被碰之后的定式变招（实为无理手）：近来越来越多棋友遇到，专门讲简明化解的办法；黑可打吃取角，白如何应对。",
-"S0.Bop": "黑P4：黑直接打吃，最简单的处理是把角上的实地取下来。",
+"S0.Bop": "黑P4打吃：内扳之后，最简单的定式就是打完再立，把角上实利取下来。",
 "S0.Bop.Wpo.Brp": "黑S4：最流行的定式是白断、黑拐一下吃回，结果大致均势；注意千万不要打外面。",
 "S0.Bop.Wpo.Brp.Wqq": "白R3：这是最简单的定式。",
 "S0.Bop.Wpo.Brp.Wqq.Bro.Wqm.Bqr": "黑R2：还有白拐等变化，或断后拐回来，大致就这几种。",

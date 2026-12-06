@@ -36,7 +36,7 @@
 "S0.Bnq.Wnr.Bpq.Woq.Blr.Wop.Blp.Wqr.Bpr.Wps.Brq.Won.Bpl.Wnm.Bmn.Wmm.Blm.Wll.Bkl.Wln.Bkm.Wmo.Blo": "黑M5：这头滚包后包扎住，很舒服。",
 "S0.Bnq.Wnr.Bpq.Woq.Blr.Wop.Blp.Wqr.Bpr.Wps.Brq.Won.Bpl.Wnm.Bmn.Wmm.Blm.Wll.Bkl.Wln.Bkm.Wmo.Blo.Wkn.Bjn": "黑K6：白很容易走成局促的形。",
 "S0.Bnq.Wnr.Bpq.Woq.Bop.Wmq.Bnp": "黑O4：白挺舒服，黑肯定不满意。",
-"S0.Bnq.Wnr.Bpq.Woq.Bop.Wmq.Bnp.Wjq": "白K3：黑这边什么也没捞着，左下那个子必须处理，否则白以后坚定很舒服，所以黑别随手挡。",
+"S0.Bnq.Wnr.Bpq.Woq.Bop.Wmq.Bnp.Wjq": "白K3：黑若挡住，被白打完出去就什么也没捞着；左下那个子又得处理，否则白以后尖顶很舒服。",
 "S0.Bnq.Wqq": "白R3：黑挡住即可；白若直接做活角，则另有变化。",
 "S0.Bnq.Wqq.Bqp.Wrq.Bnr.Woq": "白P3：黑挡住是先手，随后继续扩张即可。",
 "S0.Bnq.Wqq.Bqp.Wrq.Bnr.Woq.Bop.Wpq.Bfo": "黑F5：这也是黑较满意的变化，白活得偏小；白必须粘，不粘则黑简单一扳，眼位就死。",
@@ -58,7 +58,7 @@
 "S2.Bpq.Wdp.Bnc.Wqo.Bnp.Wre": "白S15：二五侵分试应手的意思：黑若顶住，白也能往外走；黑若走外面，则不一样。",
 "S2.Bpq.Wdp.Bnc.Wqo.Bnp.Wre.Brd": "黑S16：比如白希望黑靠住，靠住后白再拆过来。",
 "S2.Bpq.Wdp.Bnc.Wqo.Bnp.Wre.Brd.Wpk.Bqi": "黑R11：黑逼时白可以挖，因为白若先拆，黑就逼。",
-"S2.Bpq.Wdp.Bnc.Wqo.Bnp.Wre.Brd.Wpk.Bqi.Wqd": "白R16挖：白从黑Q16与S16之间挖入；老师说若再走二五侵分，黑会顶住。",
+"S2.Bpq.Wdp.Bnc.Wqo.Bnp.Wre.Brd.Wpk.Bqi.Wqd": "白R16挖：黑逼时白可以挖；白若先拆、等黑逼了再走二五侵分，黑会顶住。",
 "S2.Bpq.Wdp.Bnc.Wqo.Bnp.Wre.Bqf": "黑R14：与前面思路相近；二五侵分在不少场合就是一种试探。",
 "S2.Bpp": "黑Q4：关键在于黑如何应对。"
 }

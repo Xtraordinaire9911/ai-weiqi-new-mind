@@ -17,7 +17,7 @@
 "Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq.Bcr.Wfp.Bdr.Wgp.Bem.Wer": "白E2：黑棋获利明显更大。",
 "Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq.Bcr.Wfp.Bdr.Wgp.Bem.Wer.Bbq": "黑B3：左边的目数仍然不少。",
 "Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcq": "黑C3：亏多亏少都是亏，先忍回去，白棋有点舒服。",
-"Beq.Wco.Bdo.Wcn.Bdp": "黑D4粘：黑也可以这样粘住；老师说这样黑棋受白棋威胁的余地就小了。",
+"Beq.Wco.Bdo.Wcn.Bdp": "黑D4粘：也可以粘，但过于厚重，对白的威胁变小。",
 "Beq.Wco.Bdo.Wcn.Bdp.Wck": "白C9：白棋走得过于厚重，一般来说是亏的。",
 "Beq.Wco.Bdp": "黑D4退：直接退可能比扳了再粘更好；这时白棋一般拆三。",
 "Beq.Wco.Bdp.Wcl": "白C8：这样等于黑棋拐了一下，白棋就拆。",
@@ -70,6 +70,14 @@
 "Beq.Wbp.Bbq.Wdp.Bcq": "黑C3：基本走法是外扳，扳后单长最满意，打完再长则变五五开；战斗中黑没有不放心之处，白这样走不对。",
 "Beq.Wgq.Bpq.Wbp.Bbo": "黑B5：简单点，甚至忍回去也没太亏。",
 "Beq.Wgq.Bpq.Wbp.Bbo.Wco.Bdo": "黑D5：这样走当然也行。",
-"Beq.Wgq.Bpq.Wbp.Bbo.Wco.Bdo.Wcn.Bbn": "黑B6：这样就可以随机应变了。"
+"Beq.Wgq.Bpq.Wbp.Bbo.Wco.Bdo.Wcn.Bbn": "黑B6：这样就可以随机应变了。",
+"Beq.Wbp.Bco": "黑C5外长：这样应不紧凑，白可以直接拉出。",
+"Beq.Wbp.Bco.Wbo.Bbq.Wcn.Bcl.Wen.Bel.Wfp.Bfq.Wgq": "白G3：白棋轻灵处理后不易受攻，黑棋没法发力，白棋有活有腾挪。",
+"Beq.Wbp.Bbo.Wco.Bbn.Wdp.Bcq.Wdq": "白D3冲下：黑棋扳完长外面时白棋可以冲下，但这头会被黑棋攻击，白棋不好。",
+"Beq.Wbp.Bbo.Wco.Bbn.Wdp.Bcq.Wdq.Bcr.Wdr.Bgq.Wfo.Bip.Wcn": "白C6压：白棋压会被黑棋扳住，形状成愚形，眼位也不好做。",
+"Beq.Wfp.Bfq.Wco.Bdo": "黑D5扳：扳完黑棋大致还得忍回去，若不忍，断打之后是白棋明显获利。",
+"Beq.Wfp.Bfq.Wco.Bdo.Wdn.Ben.Wdp.Beo.Wep.Bdq.Wcq.Bbp.Wgp": "白G4：形状和大飞守角里的某个形相通，黑目看似多，但白棋在这头利用不少。",
+"Beq.Wfp.Bfq.Wco.Bdo.Wdn.Bcn.Wbo.Bbn.Wdp.Beo.Wbp.Bep": "黑E4：黑棋若在这里忍住，外面虽厚，但白棋先手活角，目数获利不小。",
+"Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq.Bcr.Wfp.Bdr.Wgp": "白G4：黑棋两头都撑住了，获利明显更大，左边的目数不少。"
 }
 }

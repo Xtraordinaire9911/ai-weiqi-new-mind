@@ -33,7 +33,7 @@
 "Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq": "黑C3：白大致靠出，老定式里还有白虎的走法。",
 "Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Whp.Bip.Who.Biq": "黑J3：这是现在较推荐的下法。",
 "Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Whp.Bip.Who.Biq.Wfn.Bcm.Wjn.Blp": "黑M4：白稍好；黑既跳又想夹击，两头都不肯放，白处理得好，这种用法很少适用。",
-"Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr": "白G2：这样应对白也不错；早年这里还有走扳的下法。",
+"Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr": "白G2虎：老定式里也有这种虎，白不错；黑拆、白跳出，白速度更快。",
 "Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr.Bjq.Wfn.Bdm": "黑D7：这样白速度更快。",
 "Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr.Bfo": "黑F5：这是以前老定式的走法；白角上要扳出去反击。",
 "Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr.Bfo.Whp.Bgo.Wip": "白J4：这样的话，白确实一般。",
@@ -85,7 +85,7 @@
 "Wfq.Bhq.Wfo": "白F5：飞则压力不足，这里建议刺一下之后再跳。",
 "Wfq.Bhq.Wfo.Bdq": "黑D3：白若跳，仍回到小尖。",
 "Wfq.Bhq.Wfo.Bdq.Wdo.Bbn.Wip": "白J4：也还行，但偏松，黑日后有冲断的可能。",
-"Wfq.Bhq.Wfo.Bep.Wfp": "白F4先挡住黑E4；老师说黑应以左边出路为重，或者把脚牢牢守住。",
+"Wfq.Bhq.Wfo.Bep.Wfp": "白F4挡住黑E4：黑应以左边出路为重。",
 "Wfq.Bhq.Wfo.Bep.Wfp.Bdm": "黑D7：这样白略显偏重。",
 "Wfq.Bhq.Wfo.Bep.Wfp.Bho.Wdr": "白D2：黑不易威胁白，但这一头随时可能被抢，不太好。",
 "Wfq.Bhq.Wcq.Bdp.Wdq": "白D3：这就是另一个定式了。",
@@ -102,6 +102,17 @@
 "Wfq.Bpd.Wdp.Bdq.Wcq.Bcr.Wbq.Beq.Wep": "白E4：被黑爬到这里，白要崩。",
 "Wfq.Bpd.Wdo": "白D5：可以尖冲到这里，不过压力也不太足。",
 "Wfq.Bpd.Wdo.Bco.Wdn.Bcn.Wdm.Beq.Wep.Ber.Wgp": "白G4：黑角上补得很饱满，黑满意，所以白不推荐。",
-"Wfq.Bpd.Wcq": "白C3：前面已经讲过，黑只是获利多少的差别。"
+"Wfq.Bpd.Wcq": "白C3：前面已经讲过，黑只是获利多少的差别。",
+"Wfq.Bpd.Wdp.Bdq.Wcq.Bcr.Wbq.Beq.Wbr": "白B2拐：白拐住避免崩溃，局面还原，仍是黑有利。",
+"Wfq.Bpd.Wdp.Bcq.Wdn": "白D6跳：白碰、黑往里长之后，白跳出，大致两分。",
+"Wfq.Bhq.Wfo.Bep": "黑E4刺：黑刺一下再拆，白显得有点重。",
+"Wfq.Bhq.Wdp.Bdo.Wcq": "白C3扳：黑夹在近处时，白不必断，直接扳角即可。",
+"Wfq.Biq.Wdp.Bdq": "黑D3扳：黑若扳，白可以反扳，黑只能补角；硬打出来白就吃角。",
+"Wfq.Bep.Wdr.Bhp.Wfp.Bcq.Wiq.Beq": "黑E3冲：黑若冲下便形成转换，一般是白比较满意。",
+"Wfq.Bep.Wdr.Bhq.Wfp.Beq": "黑E3冲：按老定式黑冲完再并，白大致靠出应对。",
+"Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr.Bjq": "黑K3拆：黑拆边，白就F6跳出，白的速度更快。",
+"Wfq.Bep.Wdr.Bhq.Wfp.Beq.Wer.Bcq.Wgr.Bfo.Wgo.Bgp.Whr": "白H2爬：黑断也没关系，白在二路爬一下，黑打完长白就再爬。",
+"Wfq.Bep.Wdr.Bfp.Wgq.Bip.Wgp.Bgo.Who": "白H5：黑大跳略过分，这里打起来，白棋并不惧怕战斗。",
+"Wfq.Bep.Wdr.Bfp.Wgq.Bgp.Whq": "白H3：黑连压虽然可行，但合不合算还得看周围配合。"
 }
 }
