@@ -227,7 +227,7 @@
       });
       root.document.documentElement.lang = 'en';
     },
-    // The 中文 / English switch; a change reloads the page so every panel is drawn in the new language.
+    // The 中文 / English switch; a change reloads the page so every panel is drawn in the new language. The viewer keeps the group and move in the URL hash, so the reload lands on the same position.
     switcher: function () {
       var d = root.document.createElement('div'); d.className = 'lang'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Language / 语言');
       [['zh', '中文'], ['en', 'English']].forEach(function (p) {
