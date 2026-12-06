@@ -77,14 +77,14 @@ function parse(s){let i=0;
 const N=19,L='ABCDEFGHJKLMNOPQRST',pt=v=>v&&v.length>=2?[v.charCodeAt(0)-97,v.charCodeAt(1)-97]:null;
 const gtp=([x,y])=>L[x]+(N-y),fromGtp=t=>/^[A-HJ-T]([1-9]|1[0-9])$/.test(t)?[L.indexOf(t[0]),N-+t.slice(1)]:null;
 function expand(v){if(!v.includes(':'))return[v];const[a,b]=v.split(':'),A=pt(a),B=pt(b),o=[];for(let x=A[0];x<=B[0];x++)for(let y=A[1];y<=B[1];y++)o.push(String.fromCharCode(97+x,97+y));return o}
-function replay(node,upto){const path=[];for(let n=node;n;n=n.up)path.unshift(n);const b=Array.from({length:N},()=>Array(N).fill(0)),num=new Map();let last=null,k=0;
+function replay(node,upto){const path=[];for(let n=node;n;n=n.up)path.unshift(n);const b=Array.from({length:N},()=>Array(N).fill(0)),num=new Map(),nos=new Map();let last=null,k=0;
  const nb=(x,y)=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,c])=>a>=0&&c>=0&&a<N&&c<N);
  function grp(x,y){const c=b[x][y],seen=new Set([x+','+y]),st=[[x,y]],g=[];let lib=0;while(st.length){const[a,d]=st.pop();g.push([a,d]);for(const[e,f]of nb(a,d)){if(b[e][f]===0)lib++;else if(b[e][f]===c&&!seen.has(e+','+f)){seen.add(e+','+f);st.push([e,f])}}}return{g,lib}}
- for(const n of path){for(const[key,c]of[['AB',1],['AW',2],['AE',0]])(n.p[key]||[]).flatMap(expand).forEach(v=>{const q=pt(v);b[q[0]][q[1]]=c});
-  for(const[key,c]of[['B',1],['W',2]]){if(!n.p[key])continue;const q=pt(n.p[key][0]);if(!q||q[0]>=N)continue;b[q[0]][q[1]]=c;k++;num.set(q[0]+','+q[1],k);last=q;
+ for(const n of path){for(const[key,c]of[['AB',1],['AW',2],['AE',0]])(n.p[key]||[]).flatMap(expand).forEach(v=>{const q=pt(v);if(b[q[0]][q[1]]!==c)num.delete(q[0]+','+q[1]);b[q[0]][q[1]]=c});
+  for(const[key,c]of[['B',1],['W',2]]){if(!n.p[key])continue;const q=pt(n.p[key][0]);if(!q||q[0]>=N)continue;b[q[0]][q[1]]=c;k++;num.set(q[0]+','+q[1],k);nos.set(n,k);last=q;
    for(const[e,f]of nb(q[0],q[1]))if(b[e][f]===3-c){const r=grp(e,f);if(!r.lib)r.g.forEach(([a,d])=>{b[a][d]=0;num.delete(a+','+d)})}
    const r=grp(q[0],q[1]);if(!r.lib)r.g.forEach(([a,d])=>b[a][d]=0)}}
- return{b,num,last,k}}
+ return{b,num,nos,last,k}} // num: point -> number on its stone, nos: node -> number of its move (the same count, a move played elsewhere has none)
 // ---- 状态 ----
 const TOUCH=matchMedia('(hover:none),(pointer:coarse)'); // no hover on this device: the texts describe taps and long presses (mobile.js) instead
 const T=I18N.t,TD=I18N.d,$=id=>document.getElementById(id),_i18n=(()=>{I18N.apply(document.body);document.title=T('定式库');if(TOUCH.matches)document.getElementById('vh').textContent=T('变化(点一下进入)');const lb=document.getElementById('langbox');if(lb)lb.appendChild(I18N.switcher());const th=document.getElementById('tch');if(th)th.innerHTML='<details><summary>'+I18N.TEACHERS.zhShort+'<br><span lang="en">'+I18N.TEACHERS.enShort+'</span></summary><p>讲解老师：'+I18N.TEACHERS.zh+'</p><p lang="en">Teachers: '+I18N.TEACHERS.en+'</p></details>';return 1})(),cv=$('cv'),g=cv.getContext('2d');let chipHov=[],chipCol='#2e8b57',candPts=[],hoverG=[],hoverB=null,bvNow=null,pvNow=null,pinAI=null,hitP=[],cur,tree,col,showN=true,showAI=true,sel=0,hot=[],ghost=[],view;
@@ -120,7 +120,7 @@ function ladStart(){const job=++ladJob,t0=tree,ns=[],own=new Map();(function w(n
   if(i<ns.length){setTimeout(step,0);return}ladAt=LD.forTree(ladB,bMove,ladTalk,own);ladBusy=false;if(tree===t0)draw()};setTimeout(step,0)}
 function ladNow(){if(!cur||!ladAt)return[];try{return ladAt(cur)}catch(e){return[]}}
 function ladderDemo(){if(window.QZ&&QZ.on)return;ladOn=!ladOn&&ladNow().length>0;ladderMsg=ladOn?T('演示征子: {0}处 · 粉色半透明子=被征方逃跑路线(带序号),淡色子=追方叫吃',ladNow().length):'';drawBoard()}
-function draw(){panel(drawBoard())}
+function draw(){drawBoard();panel()}
 function anOf(n){const l=window.RC&&RC.live(n);return l?l.an:(n.c.length?(n.p.AN||[''])[0]:'')} // candidate-point data: live results from the compute switch take priority, otherwise use the cached AN
 function nextCol(n){const lv=window.RC&&RC.live(n);if(lv)return lv.pl=='B'?1:2;const pl=(n.p.PL||[''])[0];if(pl)return pl=='B'?1:2;for(let x=n;x;x=x.up)if(x.p.B||x.p.W)return x.p.B?2:1;return 1} // live analysis knows the side to move (pl), so prefer it over inferring from the tree
 const sameSide=(col,n)=>col===nextCol(n); // col 1 black, 2 white. anOf(n) holds losses of the side to move of n only: a variation that starts with the other colour (one side played elsewhere) has no loss of its own, even when its point is in the list
@@ -229,7 +229,7 @@ function setZoom(m){if(m===viewMode)return;viewMode=m;NC.saveZoom(store,NC.STORE
 function noteOf(n){const mn=(n.p.MN||[''])[0].trim();if(mn)return TD(mn);const co=(n.p.C||[''])[0];if(!co)return'';
  const sec=co.split(/\n?(?=【)/).map(s=>{const m=/^【([^】]+)】/.exec(s);return{h:m?m[1].replace(/\s*@\S+/,''):'',t:(m?s.slice(m[0].length):s).replace(/@(?:\d+\|)?\d+:\d\d/g,'').replace(/[⟨⟩]/g,'').trim()}}).filter(x=>x.t&&!/讲解文字已省略/.test(x.t)&&!/AI|起手局面|周边/.test(x.h));
  const pick=sec.find(x=>/着法|本手|说明/.test(x.h))||sec.find(x=>/要点/.test(x.h))||sec[0];if(!pick)return'';const t=TD(pick.t).replace(/\s+/g,' ');if(t.length<=90)return t;let e=88;const o=t.lastIndexOf('(cn:',e);if(o>=0&&t.indexOf(')',o)>=e)e=t.indexOf(')',o)+1;return t.slice(0,e)+'…'} // never cut an English "(cn: ...)" annotation in half
-function panel(k){const co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
+function panel(){const{k,nos}=rpOf(cur),co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
  const secs=co.split(/\n(?=【)/).filter(s=>s.trim());
  secs.filter(s=>!/^【起手局面】/.test(s)).forEach(s=>{const mt=/^【([^】]+)】/.exec(s),h=mt?mt[1].replace(/\s*@\S+/,''):'',cls=h.includes('要点')?'kp':h.includes('周边')?'ctx':h.includes('AI')?'ai':'';let body=((mt&&/@\S+/.test(mt[1])?'@'+/@(\S+)/.exec(mt[1])[1]+' ':'')+TD((mt?s.slice(mt[0].length):s).trim())).trim();
   body=body.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/⟨([^⟩]+)⟩/g,(a,t)=>{const ps=t.trim().split(/\s+/);return ps.length>1?`<span class="chip pv" data-pv="${ps.join(' ')}">${ps[0]}…${T('{0}手',ps.length)}</span>`:`<span class="chip" data-pv="${ps[0]}">${ps[0]}</span>`}).replace(/@(?:(\d+)\|)?(\d+):(\d\d)/g,(a,v,mm,ss)=>`<span class="t" data-v="${v||0}" data-t="${+mm*60+ +ss}">▶${v?T('视频{0}',+v+1)+' ':''}${mm}:${ss}</span>`);
@@ -247,7 +247,7 @@ function panel(k){const co=(cur.p.C||[''])[0],box=$('cm');box.innerHTML='';
   const nt=noteOf(c)||(su?noteOf(mn):'');if(nt){const d=document.createElement('span');d.className='nt';d.textContent=nt;bt.appendChild(d)}
   bt.onclick=()=>go(c);if(i==sel)bt.classList.add('on');vs.appendChild(bt)});
  // 手顺
- const ns=[];for(let n=cur;n;n=n.up)ns.unshift(n);$('path').innerHTML='';ns.forEach((n,i)=>{const mv=n.p.B||n.p.W;if(!mv)return;const s=document.createElement('span'),q=pt(mv[0]);s.textContent=`${i}.${n.p.B?'●':'○'}${gtp(q)}`;if(n===cur)s.className='cur';s.onclick=()=>go(n);$('path').appendChild(s)});$('path').scrollTop=$('path').scrollHeight;$('path').scrollLeft=$('path').scrollWidth; // keep the current move (the last chip) in view
+ const ns=[];for(let n=cur;n;n=n.up)ns.unshift(n);$('path').innerHTML='';ns.forEach(n=>{const mv=n.p.B||n.p.W;if(!mv)return;const s=document.createElement('span'),q=pt(mv[0]),no=nos.get(n);s.textContent=`${no?no+'.':''}${n.p.B?'●':'○'}${no?gtp(q):T('脱先/他处')}`;if(n===cur)s.className='cur';s.onclick=()=>go(n);$('path').appendChild(s)});$('path').scrollTop=$('path').scrollHeight;$('path').scrollLeft=$('path').scrollWidth; // keep the current move (the last chip) in view
  const names=ns.map(n=>(n.p.N||[''])[0]).filter(Boolean).map(TD); // the named variations on the way to this node, e.g. 点三三 › 芈氏飞刀
  $('info').textContent=`${names.length?names.join(' › ')+' · ':''}${T('第{0}手',k)} · ${cur.c.length?T('{0}个后续',cur.c.length):T('终点')}`}
 function go(n){cur=n;sel=0;hot=[];ghost=[];hoverG=[];chipHov=[];tipFor=null;ladderMsg='';if(ladOn){const nl=ladNow().length;if(nl)ladderMsg=T('演示征子: {0}处 · 粉色半透明子=被征方逃跑路线(带序号),淡色子=追方叫吃',nl);else ladOn=false}draw();window.RC&&RC.onGo();window.EnginePanel&&EnginePanel.onGo();posSave()} // let the compute switch auto-analyze the new node; the engine panel cancels a running search
@@ -317,7 +317,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),V=Vnow,span=Math.max(V.x1-V.x0
  const key=gtp([x,y]);document.querySelectorAll('.chip').forEach(c=>{const h=c.dataset.pv.split(' ').includes(key);c.classList.toggle('hot',h);if(h)c.scrollIntoView({block:'nearest'})});window.RC&&RC.click(x,y)}; // compute switch: trial move on an empty point
 // ---- Credit properties for "copy SGF" ----
 // The licenses make credit a condition of reuse, so a copied game record carries it too. AP, CP and SO are added to the root node, but only the ones the file does not have yet. The stored SGF text is never changed, only the copy.
-const VIEWER_VER='4.22',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
+const VIEWER_VER='4.23',REPO_URL='https://github.com/Xtraordinaire9911/ai-weiqi-new-mind';
 const CREDIT_CP='Based on ai-weiqi-new-mind by Xtraordinaire9911 ('+REPO_URL+'), licensed under PolyForm Noncommercial 1.0.0 (code) and CC BY-NC-SA 4.0 (data and docs). The teacher commentary text belongs to the teacher named in PC and is not covered by these licenses.'; // a file without CP (all generated ones have it, naming their teacher)
 const sgfEsc=v=>v.replace(/[\]\\]/g,'\\$&'); // inside a property value, ] and \ must be escaped
 function withCredit(sgf){
