@@ -11,6 +11,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var LET = 'ABCDEFGHJKLMNOPQRST';
+  // Interface text: the Chinese string is the key of the dictionary in i18n.js / i18n_tools.js ({0} {1} = placeholders). Without a page (node tests) it stays Chinese.
+  var T = function (s) { var a = arguments; return (typeof window !== 'undefined' && window.I18N) ? window.I18N.t.apply(null, a) : s.replace(/\{(\d)\}/g, function (m, i) { var v = a[+i + 1]; return v === undefined ? '' : String(v); }); };
 
   // ---------------------------------------------------------------- NDJSON with partial chunks
   // push(text) returns the complete lines parsed so far; a line that is cut in the middle of a chunk waits for the next one. end() flushes a last line without newline.
@@ -40,12 +42,12 @@
   }
   function validateEndpoint(s) {
     s = String(s == null ? '' : s).trim();
-    if (!s) return { ok: false, code: 'empty', error: '请先填写桥接地址' };
+    if (!s) return { ok: false, code: 'empty', error: T('请先填写桥接地址') };
     var u;
-    try { u = new URL(s); } catch (e) { return { ok: false, code: 'syntax', error: '地址格式不对,例如 http://127.0.0.1:8787' }; }
-    if (u.protocol !== 'http:' && u.protocol !== 'https:') return { ok: false, code: 'scheme', error: '地址要以 http:// 或 https:// 开头' };
-    if (u.username || u.password) return { ok: false, code: 'creds', error: '地址里不要写用户名或密码;token 填在 token 栏' };
-    if (u.search || u.hash) return { ok: false, code: 'query', error: '地址里不要带参数或 #;token 只填在 token 栏,不会出现在地址里' };
+    try { u = new URL(s); } catch (e) { return { ok: false, code: 'syntax', error: T('地址格式不对,例如 http://127.0.0.1:8787') }; }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return { ok: false, code: 'scheme', error: T('地址要以 http:// 或 https:// 开头') };
+    if (u.username || u.password) return { ok: false, code: 'creds', error: T('地址里不要写用户名或密码;token 填在 token 栏') };
+    if (u.search || u.hash) return { ok: false, code: 'query', error: T('地址里不要带参数或 #;token 只填在 token 栏,不会出现在地址里') };
     return { ok: true, base: u.origin + u.pathname.replace(/\/+$/, ''), host: u.host, hostname: u.hostname, protocol: u.protocol, loopback: isLoopback(u.hostname) };
   }
   var PATHS = { '/health': 1, '/models': 1, '/analyze': 1, '/stream': 1, '/terminate': 1, '/switch': 1 };
@@ -56,35 +58,35 @@
   function mapError(info) {
     var i = info || {}, pg = i.page || {}, ep = i.endpoint || {}, origin = pg.origin && pg.origin !== 'null' ? pg.origin : 'http://localhost:8765', m = i.message ? String(i.message).slice(0, 160) : '';
     switch (i.kind) {
-      case 'abort': return { code: 'abort', text: '已取消', fix: '' };
-      case 'endpoint': return { code: 'endpoint', text: m || '地址不对', fix: '检查左侧「算力」里的桥接地址' };
-      case 'timeout': return { code: 'timeout', text: '桥没有响应(超时)', fix: '确认桥还在运行,网络通畅' };
-      case 'perspective': return { code: 'perspective', text: '响应没有声明黑方视角,已拒绝(避免视角错误)', fix: '确认连的是本项目的 katago_bridge.py' };
-      case 'old': return { code: 'old', text: '这个桥不支持实时推演(版本太旧)', fix: '更新 remote/katago_bridge.py 到 v2' };
-      case 'protocol': return { code: 'protocol', text: '桥的响应格式不对', fix: '确认连的是本项目的 katago_bridge.py(v2)' };
+      case 'abort': return { code: 'abort', text: T('已取消'), fix: '' };
+      case 'endpoint': return { code: 'endpoint', text: m || T('地址不对'), fix: T('检查左侧「算力」里的桥接地址') };
+      case 'timeout': return { code: 'timeout', text: T('桥没有响应(超时)'), fix: T('确认桥还在运行,网络通畅') };
+      case 'perspective': return { code: 'perspective', text: T('响应没有声明黑方视角,已拒绝(避免视角错误)'), fix: T('确认连的是本项目的 katago_bridge.py') };
+      case 'old': return { code: 'old', text: T('这个桥不支持实时推演(版本太旧)'), fix: T('更新 remote/katago_bridge.py 到 v2') };
+      case 'protocol': return { code: 'protocol', text: T('桥的响应格式不对'), fix: T('确认连的是本项目的 katago_bridge.py(v2)') };
       case 'network':
-        if (pg.protocol === 'https:' && ep.protocol === 'http:' && !ep.loopback) return { code: 'mixed', text: '浏览器拦截了:https 页面不能访问 http 地址', fix: '改用 https 地址;或用 SSH 转发后填 http://127.0.0.1:8787' };
-        if (pg.protocol === 'file:' || pg.origin === 'null') return { code: 'file-origin', text: '无法连接(桥没启动,或桥不接受 file:// 页面)', fix: '启动桥时加 --allow-file-origin,或改从 http://localhost:8765 打开页面' };
-        return { code: 'network', text: '无法连接(桥没启动、地址错、或来源未放行)', fix: '确认桥已启动且地址端口正确;页面来源不是 ' + origin + ' 时,启动桥要加 --allow-origin ' + origin };
+        if (pg.protocol === 'https:' && ep.protocol === 'http:' && !ep.loopback) return { code: 'mixed', text: T('浏览器拦截了:https 页面不能访问 http 地址'), fix: T('改用 https 地址;或用 SSH 转发后填 http://127.0.0.1:8787') };
+        if (pg.protocol === 'file:' || pg.origin === 'null') return { code: 'file-origin', text: T('无法连接(桥没启动,或桥不接受 file:// 页面)'), fix: T('启动桥时加 --allow-file-origin,或改从 http://localhost:8765 打开页面') };
+        return { code: 'network', text: T('无法连接(桥没启动、地址错、或来源未放行)'), fix: T('确认桥已启动且地址端口正确;页面来源不是 {0} 时,启动桥要加 --allow-origin {0}', origin) };
       case 'http':
         switch (i.status) {
-          case 401: return { code: 'token', text: 'token 不对', fix: '重新复制桥启动时打印的 token' };
-          case 403: return { code: 'origin', text: '桥拒绝了这个页面的来源', fix: '启动桥时加 --allow-origin ' + origin };
-          case 404: return { code: 'notfound', text: '找不到接口,这可能不是本项目的桥', fix: '检查地址;推演需要 katago_bridge.py v2' };
-          case 409: return { code: 'busy', text: '桥正在切换网络', fix: '等切换结束再试' };
-          case 429: return { code: 'busy', text: '桥正忙(并发已满)', fix: '稍后再试,或先停止其他分析' };
-          case 503: return { code: 'unavailable', text: i.state === 'switching' ? '桥正在加载网络' : '引擎还没准备好', fix: '等几秒再开始' };
-          case 502: return { code: 'engine', text: '引擎出错' + (m ? ':' + m : ''), fix: '看桥的终端输出,必要时重启桥' };
-          case 504: return { code: 'timeout', text: '这次搜索超时', fix: '降低次数上限' };
-          case 400: case 413: return { code: 'rejected', text: '桥拒绝了请求' + (m ? ':' + m : ''), fix: '把页面和桥都更新到最新版' };
-          default: return { code: 'http', text: (m || '桥返回错误') + ' (HTTP ' + i.status + ')', fix: '看桥的终端输出' };
+          case 401: return { code: 'token', text: T('token 不对'), fix: T('重新复制桥启动时打印的 token') };
+          case 403: return { code: 'origin', text: T('桥拒绝了这个页面的来源'), fix: T('启动桥时加 --allow-origin {0}', origin) };
+          case 404: return { code: 'notfound', text: T('找不到接口,这可能不是本项目的桥'), fix: T('检查地址;推演需要 katago_bridge.py v2') };
+          case 409: return { code: 'busy', text: T('桥正在切换网络'), fix: T('等切换结束再试') };
+          case 429: return { code: 'busy', text: T('桥正忙(并发已满)'), fix: T('稍后再试,或先停止其他分析') };
+          case 503: return { code: 'unavailable', text: i.state === 'switching' ? T('桥正在加载网络') : T('引擎还没准备好'), fix: T('等几秒再开始') };
+          case 502: return { code: 'engine', text: m ? T('引擎出错:{0}', m) : T('引擎出错'), fix: T('看桥的终端输出,必要时重启桥') };
+          case 504: return { code: 'timeout', text: T('这次搜索超时'), fix: T('降低次数上限') };
+          case 400: case 413: return { code: 'rejected', text: m ? T('桥拒绝了请求:{0}', m) : T('桥拒绝了请求'), fix: T('把页面和桥都更新到最新版') };
+          default: return { code: 'http', text: (m || T('桥返回错误')) + ' (HTTP ' + i.status + ')', fix: T('看桥的终端输出') };
         }
-      default: return { code: 'unknown', text: m || '出错了', fix: '' };
+      default: return { code: 'unknown', text: m || T('出错了'), fix: '' };
     }
   }
   // An Error that carries the mapped info (engine_net.js throws these). message = text plus the fix; "已取消" stays exactly that (RC compares it).
   function netError(info) {
-    var r = mapError(info), e = new Error(r.code === 'abort' ? r.text : r.text + (r.fix ? ' → ' + r.fix : ''));
+    var r = mapError(info), e = new Error(r.code === 'abort' ? '已取消' : r.text + (r.fix ? ' → ' + r.fix : ''));
     e.info = info; e.code = r.code; e.text = r.text; e.fix = r.fix;
     return e;
   }
@@ -94,10 +96,10 @@
   // limits: the bridge's /health "limits" ({ streamMaxVisits, streamMaxSeconds }). "until stopped" means the bridge's own ceiling, never really unlimited.
   function effectiveCap(sel, limits) {
     var top = limits && limits.streamMaxVisits > 0 ? limits.streamMaxVisits : 20000, secs = limits && limits.streamMaxSeconds > 0 ? limits.streamMaxSeconds : 900;
-    if (sel === 'max') return { visits: top, capped: true, note: '直到停止(桥的上限:' + top + ' 次或 ' + secs + ' 秒)' };
+    if (sel === 'max') return { visits: top, capped: true, note: T('直到停止(桥的上限:{0} 次或 {1} 秒)', top, secs) };
     var n = Math.round(Number(sel));
     if (!(n >= 1)) n = 200;
-    if (n > top) return { visits: top, capped: true, note: '已按桥的上限降到 ' + top + ' 次' };
+    if (n > top) return { visits: top, capped: true, note: T('已按桥的上限降到 {0} 次', top) };
     return { visits: n, capped: false, note: '' };
   }
 
@@ -140,16 +142,16 @@
         if (!same) return { state: s, fx: fx };
         if (s.phase === 'stopping') { n.phase = s.after || 'idle'; n.after = null; n.end = ev.end || null; break; }
         if (!live(s.phase)) return { state: s, fx: fx };
-        if (ev.t === 'closed') { n.phase = 'error'; n.err = { code: 'closed', text: '连接中断', fix: '检查网络和桥,然后重新开始' }; break; }
+        if (ev.t === 'closed') { n.phase = 'error'; n.err = { code: 'closed', text: T('连接中断'), fix: T('检查网络和桥,然后重新开始') }; break; }
         n.end = ev.end || 'finished';
-        if (n.end === 'finished' || n.end === 'timeout') { n.phase = 'done'; n.note = n.end === 'timeout' ? '已到桥的时间上限' : ''; }
-        else { n.phase = 'idle'; n.note = n.end === 'preempted' ? '被另一次搜索取代' : n.end === 'switch' ? '切换网络时已结束' : '搜索已结束'; }
+        if (n.end === 'finished' || n.end === 'timeout') { n.phase = 'done'; n.note = n.end === 'timeout' ? T('已到桥的时间上限') : ''; }
+        else { n.phase = 'idle'; n.note = n.end === 'preempted' ? T('被另一次搜索取代') : n.end === 'switch' ? T('切换网络时已结束') : T('搜索已结束'); }
         break;
       case 'fail':
         if (!same) return { state: s, fx: fx };
         if (s.phase === 'stopping') { n.phase = s.after || 'idle'; n.after = null; break; } // we wanted it to stop anyway
         if (!live(s.phase)) return { state: s, fx: fx };
-        n.phase = 'error'; n.err = ev.err || { code: 'unknown', text: '出错了', fix: '' }; n.after = null;
+        n.phase = 'error'; n.err = ev.err || { code: 'unknown', text: T('出错了'), fix: '' }; n.after = null;
         fx.push({ t: 'abort', job: s.job });
         break;
       default: return { state: s, fx: fx };
@@ -196,7 +198,7 @@
     rows.sort(function (a, b) { return b.loss - a.loss || b.visits - a.visits; });
     return rows;
   }
-  function fmtLoss(l) { return l > -0.05 ? '最优' : l.toFixed(1); }
+  function fmtLoss(l) { return l > -0.05 ? T('最优') : l.toFixed(1); }
   function fmtN(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
   // ---------------------------------------------------------------- "adopt this line": an SGF with the position, the moves so far, and the AI line as the continuation
@@ -209,10 +211,10 @@
     if (b.length) out += 'AB' + b.join('');
     if (w.length) out += 'AW' + w.join('');
     if (!(q.moves || []).length && (q.initialPlayer || first)) out += 'PL[' + (q.initialPlayer || first) + ']';
-    out += 'C[' + esc(note || 'KataGo 局部推演') + ']';
+    out += 'C[' + esc(note || T('KataGo 局部推演')) + ']';
     (q.moves || []).forEach(function (m) { out += ';' + m[0] + '[' + gtpToSgf(m[1]) + ']'; });
     var col = first === 'W' ? 'W' : 'B';
-    (pv || []).forEach(function (m, i) { out += ';' + col + '[' + gtpToSgf(m) + ']' + (i === 0 ? 'C[' + esc('以下为 KataGo 推演的最佳线,不是老师的讲解') + ']' : ''); col = col === 'B' ? 'W' : 'B'; });
+    (pv || []).forEach(function (m, i) { out += ';' + col + '[' + gtpToSgf(m) + ']' + (i === 0 ? 'C[' + esc(T('以下为 KataGo 推演的最佳线,不是老师的讲解')) + ']' : ''); col = col === 'B' ? 'W' : 'B'; });
     return out + ')';
   }
 

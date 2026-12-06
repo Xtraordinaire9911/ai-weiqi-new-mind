@@ -7,6 +7,8 @@
   else root.QC = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+  // Interface text: the Chinese string is the key of the dictionary in i18n.js / i18n_tools.js ({0} {1} = placeholders). Without a page (node tests) it stays Chinese.
+  const T = function (s) { return (typeof window !== 'undefined' && window.I18N) ? window.I18N.t.apply(null, arguments) : s.replace(/\{(\d)\}/g, (m, i) => { const v = arguments[+i + 1]; return v === undefined ? '' : String(v); }); };
 
   // ---------- constants ----------
   const N = 19, M = N - 1, LETTERS = 'ABCDEFGHJKLMNOPQRST', EPS = 1e-9;
@@ -225,7 +227,7 @@
     ([x, y]) => [x, y], ([x, y]) => [M - y, x], ([x, y]) => [M - x, M - y], ([x, y]) => [y, M - x],
     ([x, y]) => [M - x, y], ([x, y]) => [x, M - y], ([x, y]) => [y, x], ([x, y]) => [M - y, M - x]
   ];
-  const SYM_NAMES = ['原方向', '顺时针旋转90度', '旋转180度', '逆时针旋转90度', '左右镜像', '上下镜像', '沿主对角线翻转', '沿副对角线翻转'];
+  const SYM_NAMES = ['原方向', '顺时针旋转90度', '旋转180度', '逆时针旋转90度', '左右镜像', '上下镜像', '沿主对角线翻转', '沿副对角线翻转']; // dictionary keys, shown through T() in quiz.js
   const symPoint = (t, p) => SYM[t](p);
   const sameP = (a, b) => a[0] === b[0] && a[1] === b[1];
   const PROBES = [[0, 0], [1, 5], [18, 3], [7, 12]]; // enough to tell the 8 maps apart
@@ -383,9 +385,9 @@
   // mode 'replace': the file replaces everything. Returns {ok, P, error, count}.
   function importProgress(text, cur, mode) {
     let j;
-    try { j = JSON.parse(text); } catch (e) { return { ok: false, error: '不是有效的 JSON 文件' }; }
-    if (!j || j.app !== EXPORT_APP || !j.data) return { ok: false, error: '这不是本训练模块导出的进度文件' };
-    if (j.v !== 1) return { ok: false, error: '进度文件版本不支持: ' + j.v };
+    try { j = JSON.parse(text); } catch (e) { return { ok: false, error: T('不是有效的 JSON 文件') }; }
+    if (!j || j.app !== EXPORT_APP || !j.data) return { ok: false, error: T('这不是本训练模块导出的进度文件') };
+    if (j.v !== 1) return { ok: false, error: T('进度文件版本不支持: {0}', j.v) };
     const inc = sanitize(j.data);
     if (mode === 'replace' || !cur) return { ok: true, P: inc, count: Object.keys(inc.q).length };
     const out = sanitize(cur);
