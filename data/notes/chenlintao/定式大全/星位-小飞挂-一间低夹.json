@@ -351,7 +351,7 @@
 "Wdm.Ben.Wcq.Bdq.Wcp.Bdo.Wco.Bcr.Wbr.Bdr.Wdn": "白D6：黑棋外面会被征掉。",
 "Wdm.Ben.Wcq.Bdq.Wcp.Bdo.Wco.Bcr.Wbr.Bdr.Wdn.Bho": "黑H5：黑棋这样不是特别舒服。",
 "Wdm.Ben.Wcq.Bdq.Wcp.Bco.Wdo.Bdn": "黑D6：这里黑棋不能扳下去，但征子有利时情况不同。",
-"Wdm.Ben.Wcq.Bdq.Wcp.Bco.Wdo.Bdn.Weo.Bcn.Wdr": "白D2扳：从C3下边扳过来，黑D3、D4在角里被吃，所以黑在C5扳下会亏。",
+"Wdm.Ben.Wcq.Bdq.Wcp.Bco.Wdo.Bdn.Weo.Bcn.Wdr": "白D2扳：从C3下边扳过来，黑D3、D4在角里被吃。所以黑征子不利时不能在C5扳下，会亏。",
 "Wdm.Ben.Wcq.Bdq.Wcp.Bco.Wdo.Bdn.Weo.Bcr": "黑C2：黑棋可以强行带着这些子一起走。",
 "Wdm.Ben.Wcq.Bdq.Wcp.Bco.Wdo.Bdn.Weo.Bcr.Wbr.Bdr.Wcn.Bbo": "黑B5：外面吃不了黑棋，白棋这样不太行。",
 "Wgo": "白G5小飞出：白棋小飞出头，黑棋只要简单尖顶即可；这类是零散的小下法。",

@@ -141,3 +141,11 @@ test('a ladder stays pending down the line until it is played out', () => {
   assert.ok(au(nth(u, 1)).length >= 1);
   assert.equal(au(nth(u, 4)).length, 0, 'white got out to three liberties, nothing pending');
 });
+
+test('a note that mentions a ladder shows the one the next move runs in, not every readable one', () => {
+  // 星位-点三三, video 1 at 12:59: black E6 ataris D6 and the teacher says D6 cannot be caught; white runs at D7. G5 can be chased too, but he does not mean it
+  const b = board('D4 D3 C6 D5 B5 B4 B3 B7 C7 F6 H4 G4 F5'.split(' '), 'C3 C4 C5 B6 B2 D2 C1 C2 D6 F3 Q4 G5 F4 E5'.split(' '));
+  const read = moves => { const t = line(b, moves); return LD.ownAt(nth(t, 1), t.boardOf, t.moveOf, () => true).map(l => gtp(l.start)).sort(); };
+  assert.deepEqual(read([['E6', 1], ['D7', 2]]), ['D7']);
+  assert.ok(read([['E6', 1]]).length > 1, 'without a next move nothing tells them apart');
+});
