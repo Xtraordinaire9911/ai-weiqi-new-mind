@@ -12,6 +12,8 @@
 (function (root) {
   'use strict';
   var C = root.EngineCore, NET = root.EngineNet, H = null, KEY = 'josekiapp.ep.v1';
+  // Interface text: the Chinese string is the key of the dictionary in i18n.js / i18n_tools.js ({0} {1} = placeholders). Without I18N it stays Chinese.
+  var T = function (s) { var a = arguments; return (typeof window !== 'undefined' && window.I18N) ? window.I18N.t.apply(null, a) : s.replace(/\{(\d)\}/g, function (m, i) { var v = a[+i + 1]; return v === undefined ? '' : String(v); }); };
   var S = { cap: 1000, region: true, best: true, open: false };
   try { var o = JSON.parse(root.localStorage.getItem(KEY) || 'null'); if (o) { if (o.cap === 'max' || [200, 1000, 5000].indexOf(o.cap) >= 0) S.cap = o.cap; S.region = o.region !== false; S.best = o.best !== false; S.open = !!o.open; } } catch (e) { /* storage blocked: defaults */ }
   function save() { try { root.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -20,7 +22,9 @@
   var follow = C.createDebouncer(300), box = null, pauseTimer = null, netDirty = false;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var MODES = { off: '缓存', local: '本机', remote: '远程' };
+  var MODES = { off: '缓存', local: '本机', remote: '远程' }; // keys of the dictionary: shown through T(MODES[mode])
+  // the viewer (RC) keeps the Chinese text '连接中…' in cfg().msg while it connects; compare with both spellings
+  var connecting = function (c) { return c.msg === '连接中…' || c.msg === T('连接中…'); };
 
   var CSS = '#ep .ep{border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:6px;padding:8px 10px;margin:8px 0;line-height:1.5;background:var(--pn);font-size:13px}' +
     '#ep h5{margin:0 0 2px;font-size:12px;color:var(--ac)}#ep .ept{font-weight:600;margin-bottom:3px}' +
@@ -114,7 +118,7 @@
   async function finishJob(j, end) {
     j.done = true;
     if (end === 'finished' && j.last && j.node.c.length) { // a node with teacher moves: evaluate the ones the search did not visit enough, like the single-shot analysis
-      note = '补充评估老师的着法…'; render();
+      note = T('补充评估老师的着法…'); render();
       try { await H.RC.forceTeacher(j.node, j.last.cand, j.last.tv, j.ctl.signal); j.node.live.an = H.RC.mkAN(j.last.cand, j.last.tv); } catch (e) { /* the search result stays */ }
       note = '';
     }
@@ -150,11 +154,11 @@
     var failed = '';
     try {
       await NET.request({ endpoint: c.endpoint, token: c.token, path: '/switch', body: { model: id }, ms: 200000, onLine: function (m) {
-        switching.state = m.state || switching.state; if (m.state === 'failed' || m.state === 'error') failed = m.error || '切换失败'; render();
+        switching.state = m.state || switching.state; if (m.state === 'failed' || m.state === 'error') failed = m.error || T('切换失败'); render();
       } });
     } catch (e) { failed = e.text || e.message; }
     switching = null; modelsKey = ''; models = null;
-    note = failed ? '切换没有成功,仍在使用原来的网络:' + failed : '';
+    note = failed ? T('切换没有成功,仍在使用原来的网络:{0}', failed) : '';
     H.RC.refresh(); // /health again: backend, model id, state
     render();
   }
@@ -168,7 +172,7 @@
     var n = H.cur(), l = curLive(), rows = l ? C.parseAN(l.an) : [];
     if (!rows.length || !rows[0].pv.length) return;
     var q = H.RC.query(n, 1, 'sgf'), best = rows[0];
-    sgfText = C.sgfSnippet(q, l.pl, best.pv, 'KataGo 局部推演(只搜讲解区域),' + C.fmtN(l.vis) + ' 次');
+    sgfText = C.sgfSnippet(q, l.pl, best.pv, T('KataGo 局部推演(只搜讲解区域),{0} 次', C.fmtN(l.vis)));
     copied = (await copyText(sgfText)) ? 'ok' : 'manual';
     render();
   }
@@ -176,20 +180,20 @@
   // ------------------------------------------------------------------ rendering
   function stateText() {
     var c = cfg(), l = curLive(), vis = st.visits || (l && l.vis) || 0, j = jobs[st.job], secs = j ? ((performance.now() - j.t0) / 1000).toFixed(1) : '0.0';
-    if (switching) return '切换网络:' + ({ stopping: '停止中', loading: '加载中', rollback: '恢复原网络', ready: '完成' }[switching.state] || '加载中') + '…';
+    if (switching) return { stopping: T('切换网络:停止中…'), loading: T('切换网络:加载中…'), rollback: T('切换网络:恢复原网络…'), ready: T('切换网络:完成…') }[switching.state] || T('切换网络:加载中…');
     switch (st.phase) {
-      case 'connecting': return '连接中…';
-      case 'running': return '搜索中 ' + C.fmtN(vis) + ' 次 · ' + secs + ' 秒' + (note ? ' · ' + note : '');
-      case 'stopping': return '正在停止…';
-      case 'paused': return '已暂停 · ' + C.fmtN(vis) + ' 次';
-      case 'done': return '已完成 · ' + C.fmtN(vis) + ' 次' + (st.note ? ' · ' + st.note : '');
-      case 'error': return '出错';
-      default: return c.mode === 'off' ? '缓存,不联网' : c.ok ? (l ? '上次结果 ' + C.fmtN(l.vis) + ' 次' : '空闲') : '未连接';
+      case 'connecting': return T('连接中…');
+      case 'running': return T('搜索中 {0} 次 · {1} 秒', C.fmtN(vis), secs) + (note ? ' · ' + note : '');
+      case 'stopping': return T('正在停止…');
+      case 'paused': return T('已暂停 · {0} 次', C.fmtN(vis));
+      case 'done': return T('已完成 · {0} 次', C.fmtN(vis)) + (st.note ? ' · ' + st.note : '');
+      case 'error': return T('出错');
+      default: return c.mode === 'off' ? T('缓存,不联网') : c.ok ? (l ? T('上次结果 {0} 次', C.fmtN(l.vis)) : T('空闲')) : T('未连接');
     }
   }
   function dotClass() {
     var c = cfg();
-    if (st.phase === 'error' || (c.mode !== 'off' && !c.ok && c.msg && c.msg !== '连接中…')) return 'bad';
+    if (st.phase === 'error' || (c.mode !== 'off' && !c.ok && c.msg && !connecting(c))) return 'bad';
     if (switching || st.phase === 'running' || st.phase === 'connecting' || st.phase === 'stopping') return 'busy';
     return c.mode !== 'off' && c.ok ? 'ok' : '';
   }
@@ -202,8 +206,8 @@
   function netRows() {
     return NET.log.slice(-40).reverse().map(function (e) {
       var t = new Date(e.t), hh = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + ':' + ('0' + t.getSeconds()).slice(-2);
-      return '<div title="' + esc(e.purpose + ' · 发送 ' + e.sent + ' 字节 · 收到 ' + e.recv + ' 字节' + (e.ms != null ? ' · ' + e.ms + ' 毫秒' : '')) + '"><span>' + hh + '</span><span>' + esc(e.host) + esc(e.path) + ' · ' + esc(e.purpose) + '</span><span>' + (e.sent + e.recv) + ' B</span><span>' + esc(e.status) + '</span></div>';
-    }).join('') || '<div><span>本页还没有发出任何请求</span></div>';
+      return '<div title="' + esc(T('{0} · 发送 {1} 字节 · 收到 {2} 字节', T(String(e.purpose)), e.sent, e.recv) + (e.ms != null ? T(' · {0} 毫秒', e.ms) : '')) + '"><span>' + hh + '</span><span>' + esc(e.host) + esc(e.path) + ' · ' + esc(T(String(e.purpose))) + '</span><span>' + (e.sent + e.recv) + ' B</span><span>' + esc(T(String(e.status))) + '</span></div>';
+    }).join('') || '<div><span>' + T('本页还没有发出任何请求') + '</span></div>';
   }
   function render() {
     if (!box) return;
@@ -211,37 +215,37 @@
     var bt = $('bep'); if (bt) bt.classList.toggle('on', S.open && !leaf);
     box.style.display = show ? '' : 'none';
     if (!show) return;
-    $('ept').textContent = leaf ? '这条变化到此为止?用 KataGo 继续推演' : '用 KataGo 推演这个局面';
+    $('ept').textContent = leaf ? T('这条变化到此为止?用 KataGo 继续推演') : T('用 KataGo 推演这个局面');
     $('epd').className = dotClass();
-    $('epst').textContent = MODES[c.mode] + ' · ' + modelLabel() + ' · ' + ((b && b.backend) || '-') + ' · ' + stateText();
+    $('epst').textContent = T(MODES[c.mode]) + ' · ' + modelLabel() + ' · ' + ((b && b.backend) || '-') + ' · ' + stateText();
     var bs = C.buttons(st.phase, !!(l && l.eng), ok), set = function (id, v) { $(id).disabled = !v; };
     set('epgo', bs.start); set('eppa', bs.pause); set('eprs', bs.resume); set('epsp', bs.stop);
     $('epm').value = c.mode; $('epcap').value = String(S.cap); $('epre').checked = S.region; $('epbl').checked = S.best;
     var busy = st.phase === 'running' || st.phase === 'connecting' || st.phase === 'stopping', ms = $('epmo');
     var opts = models && models.models && models.models.length ? models.models : null;
     if (!ms.dataset.sig || ms.dataset.sig !== (opts ? opts.map(function (x) { return x.id + x.active; }).join() : '-')) {
-      ms.innerHTML = opts ? opts.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.active ? ' selected' : '') + '>' + esc(x.label) + (x.active ? ' ✓' : '') + '</option>'; }).join('') : '<option>' + (b ? '(桥没有提供网络列表)' : '(未连接)') + '</option>';
+      ms.innerHTML = opts ? opts.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.active ? ' selected' : '') + '>' + esc(x.label) + (x.active ? ' ✓' : '') + '</option>'; }).join('') : '<option>' + (b ? T('(桥没有提供网络列表)') : T('(未连接)')) + '</option>';
       ms.dataset.sig = opts ? opts.map(function (x) { return x.id + x.active; }).join() : '-';
     }
     ms.disabled = !opts || busy || !!switching;
     $('epcap').title = C.effectiveCap(S.cap, b && b.limits).note || '';
     var msg = '';
     if (st.err) msg = '<div class="epe"><b>' + esc(st.err.text) + '</b>' + (st.err.fix ? '<br>→ ' + esc(st.err.fix) : '') + '</div>';
-    else if (c.mode === 'off') msg = '<div class="epn">现在用的是缓存(不联网)。把「算力」换成「本机」或「远程」后才能推演。</div>';
-    else if (!c.ok) msg = '<div class="epn">' + (c.msg === '连接中…' ? '连接中…' : '未连接' + (c.msg ? ':' + esc(c.msg) : '') + '。') + ' <button id="epcfg">打开算力设置</button></div>';
-    else if (b && b.features && b.features.indexOf('stream') < 0) msg = '<div class="epe"><b>这个桥不支持实时推演(版本太旧)</b><br>→ 更新 remote/katago_bridge.py 到 v2</div>';
-    else if (b && b.state && b.state !== 'ready') msg = '<div class="epn">桥的引擎状态:' + esc(b.state) + (b.error ? '(' + esc(b.error) + ')' : '') + '</div>';
+    else if (c.mode === 'off') msg = '<div class="epn">' + T('现在用的是缓存(不联网)。把「算力」换成「本机」或「远程」后才能推演。') + '</div>';
+    else if (!c.ok) msg = '<div class="epn">' + (connecting(c) ? T('连接中…') : c.msg ? T('未连接:{0}。', esc(T(c.msg))) : T('未连接。')) + ' <button id="epcfg">' + T('打开算力设置') + '</button></div>';
+    else if (b && b.features && b.features.indexOf('stream') < 0) msg = '<div class="epe"><b>' + T('这个桥不支持实时推演(版本太旧)') + '</b><br>→ ' + T('更新 remote/katago_bridge.py 到 v2') + '</div>';
+    else if (b && b.state && b.state !== 'ready') msg = '<div class="epn">' + T('桥的引擎状态:{0}', esc(b.state)) + (b.error ? T('({0})', esc(b.error)) : '') + '</div>';
     if (note && st.phase !== 'running') msg += '<div class="epn">' + esc(note) + '</div>';
-    if (copied === 'ok') msg += '<div class="epn">已复制 SGF(没有联网)。</div>';
-    else if (copied === 'manual') msg += '<div class="epn">浏览器不让自动复制,请手动复制:</div><textarea readonly id="epsgf">' + esc(sgfText) + '</textarea>';
+    if (copied === 'ok') msg += '<div class="epn">' + T('已复制 SGF(没有联网)。') + '</div>';
+    else if (copied === 'manual') msg += '<div class="epn">' + T('浏览器不让自动复制,请手动复制:') + '</div><textarea readonly id="epsgf">' + esc(sgfText) + '</textarea>';
     $('epmsg').innerHTML = msg;
     // candidates: points lost vs the local best (never a whole-board win rate), visits, the line as chips
     var shown = rows.slice(0, 5);
-    $('eptb').innerHTML = shown.length ? '<table><tr><th>着手</th><th>比最优差(目)</th><th>次数</th><th>变化</th><th></th></tr>' + shown.map(function (r, i) {
+    $('eptb').innerHTML = shown.length ? '<table><tr><th>' + T('着手') + '</th><th>' + T('比最优差(目)') + '</th><th>' + T('次数') + '</th><th>' + T('变化') + '</th><th></th></tr>' + shown.map(function (r, i) {
       return '<tr data-i="' + i + '"><td><span class="chip" data-pv="' + r.move + '">' + r.move + '</span></td><td class="l">' + C.fmtLoss(r.loss) + '</td><td class="l">' + C.fmtN(r.visits) + (r.forced ? '*' : '') + '</td><td>' +
-        (r.pv.length > 1 ? '<span class="chip pv" data-pv="' + r.pv.join(' ') + '">' + r.pv.length + '手</span>' : '') + '</td><td><button class="epw" data-mv="' + r.move + '" title="在棋盘上试下这一手">走</button></td></tr>';
-    }).join('') + '</table>' + (shown.some(function (r) { return r.forced; }) ? '<div class="epn">* 老师的着法,单独评估</div>' : '') : '';
-    $('epbest').innerHTML = shown.length && shown[0].pv.length ? '最佳线:' + shown[0].pv.map(function (m) { return '<span class="chip" data-pv="' + m + '">' + m + '</span>'; }).join('') + ' <button id="epad" title="把当前局面加这条线复制成 SGF,不联网">采用这条线</button>' : '';
+        (r.pv.length > 1 ? '<span class="chip pv" data-pv="' + r.pv.join(' ') + '">' + T('{0}手', r.pv.length) + '</span>' : '') + '</td><td><button class="epw" data-mv="' + r.move + '" title="' + T('在棋盘上试下这一手') + '">' + T('走') + '</button></td></tr>';
+    }).join('') + '</table>' + (shown.some(function (r) { return r.forced; }) ? '<div class="epn">* ' + T('老师的着法,单独评估') + '</div>' : '') : '';
+    $('epbest').innerHTML = shown.length && shown[0].pv.length ? T('最佳线:') + shown[0].pv.map(function (m) { return '<span class="chip" data-pv="' + m + '">' + m + '</span>'; }).join('') + ' <button id="epad" title="' + T('把当前局面加这条线复制成 SGF,不联网') + '">' + T('采用这条线') + '</button>' : '';
     $('epnetc').textContent = String(NET.log.length);
     if ($('epnet').open) $('epnl').innerHTML = netRows();
   }
@@ -251,16 +255,16 @@
     var css = document.createElement('style'); css.textContent = CSS; document.head.appendChild(css);
     box = $('ep');
     if (!box) { box = document.createElement('div'); box.id = 'ep'; var cm = $('cm'); cm.parentNode.insertBefore(box, cm.nextSibling); } // the card goes right under the commentary cards; index.html has no markup for it
-    box.innerHTML = '<div class="ep"><h5>KataGo 继续推演</h5><div class="ept" id="ept"></div><div class="eps"><i id="epd"></i><span id="epst"></span></div>' +
-      '<div class="epr"><button id="epgo">开始</button><button id="eppa">暂停</button><button id="eprs">继续</button><button id="epsp">停止</button></div>' +
-      '<div class="epg"><label>算力<select id="epm"><option value="off">缓存(不联网)</option><option value="local">本机</option><option value="remote">远程 GPU</option></select></label>' +
-      '<label>网络<select id="epmo"></select></label><label>次数上限<select id="epcap">' + C.CAPS.map(function (x) { return '<option value="' + x.v + '">' + x.label + '</option>'; }).join('') + '</select></label></div>' +
-      '<div class="epk"><label><input type="checkbox" id="epre"> 只搜讲解区域</label><label><input type="checkbox" id="epbl"> 显示最佳线</label></div>' +
+    box.innerHTML = '<div class="ep"><h5>' + T('KataGo 继续推演') + '</h5><div class="ept" id="ept"></div><div class="eps"><i id="epd"></i><span id="epst"></span></div>' +
+      '<div class="epr"><button id="epgo">' + T('开始') + '</button><button id="eppa">' + T('暂停') + '</button><button id="eprs">' + T('继续') + '</button><button id="epsp">' + T('停止') + '</button></div>' +
+      '<div class="epg"><label>' + T('算力') + '<select id="epm"><option value="off">' + T('缓存(不联网)') + '</option><option value="local">' + T('本机') + '</option><option value="remote">' + T('远程 GPU') + '</option></select></label>' +
+      '<label>' + T('网络') + '<select id="epmo"></select></label><label>' + T('次数上限') + '<select id="epcap">' + C.CAPS.map(function (x) { return '<option value="' + x.v + '">' + T(x.label) + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="epk"><label><input type="checkbox" id="epre"> ' + T('只搜讲解区域') + '</label><label><input type="checkbox" id="epbl"> ' + T('显示最佳线') + '</label></div>' +
       '<div id="epmsg"></div><div id="eptb"></div><div class="epb" id="epbest"></div>' +
-      '<div class="epp">隐私:不含统计、第三方请求或 cookie;地址、token、设置只存在本浏览器的 localStorage。只有选了「本机/远程」,才会把当前局面的坐标发到你自己填的地址(token 只放在 Authorization 头里),作者收不到任何数据。' +
-      '联网代码只在 engine_net.js,可自行审计,自动测试(tests/privacy.test.js)会检查这一点。</div>' +
-      '<details id="epnet"><summary>网络活动(<span id="epnetc">0</span>)</summary><div class="epl" id="epnl"></div></details>' +
-      '<div class="epn"><a href="docs/ENGINE-SETUP.md" target="_blank" rel="noopener">设置说明:本机 KataGo / 远程 GPU</a></div></div>';
+      '<div class="epp">' + T('隐私:不含统计、第三方请求或 cookie;地址、token、设置只存在本浏览器的 localStorage。只有选了「本机/远程」,才会把当前局面的坐标发到你自己填的地址(token 只放在 Authorization 头里),作者收不到任何数据。') +
+      T('联网代码只在 engine_net.js,可自行审计,自动测试(tests/privacy.test.js)会检查这一点。') + '</div>' +
+      '<details id="epnet"><summary>' + T('网络活动({0})', '<span id="epnetc">0</span>') + '</summary><div class="epl" id="epnl"></div></details>' +
+      '<div class="epn"><a href="docs/ENGINE-SETUP.md" target="_blank" rel="noopener">' + T('设置说明:本机 KataGo / 远程 GPU') + '</a></div></div>';
     // the viewer's arrow keys navigate the tree; while a select or a field of this card has the focus they belong to that control
     box.addEventListener('keydown', function (e) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) e.stopPropagation(); });
     box.addEventListener('click', function (e) {
@@ -278,7 +282,7 @@
       var t = e.target;
       if (t.id === 'epm') H.RC.setMode(t.value);
       else if (t.id === 'epcap') { S.cap = t.value === 'max' ? 'max' : Number(t.value); save(); render(); }
-      else if (t.id === 'epre') { S.region = t.checked; save(); if (!S.region) note = '不限区域时候选点可能在当前视野之外,可点棋盘下方的「－」缩小视野查看'; render(); }
+      else if (t.id === 'epre') { S.region = t.checked; save(); if (!S.region) note = T('不限区域时候选点可能在当前视野之外,可点棋盘下方的「－」缩小视野查看'); render(); }
       else if (t.id === 'epbl') { S.best = t.checked; save(); if (!S.best && myGhost && H.getGhost() === myGhost) { H.setGhost([]); myGhost = null; H.draw(); } else if (S.best && curLive()) { autoGhost(H.cur()); H.draw(); } render(); }
       else if (t.id === 'epmo') switchModel(t.value);
     });
@@ -289,7 +293,7 @@
     $('epnet').addEventListener('toggle', function () { if ($('epnet').open) $('epnl').innerHTML = netRows(); });
     var bar = document.querySelector('.bar');
     // the button joins the tools row of the control bar (fixed width class "s", same as the other two character buttons) so the bar keeps its geometry; without that row it goes to the end of the bar as before
-    if (bar) { var bt = document.createElement('button'); bt.id = 'bep'; bt.className = 's'; bt.textContent = '推演'; bt.title = '用 KataGo 继续推演这个局面(终点会自动显示)'; bt.onclick = function () { S.open = !S.open; save(); render(); }; (document.getElementById('brt') || bar).appendChild(bt); }
+    if (bar) { var bt = document.createElement('button'); bt.id = 'bep'; bt.className = 's'; bt.textContent = T('推演'); bt.title = T('用 KataGo 继续推演这个局面(终点会自动显示)'); bt.onclick = function () { S.open = !S.open; save(); render(); }; (document.getElementById('brt') || bar).appendChild(bt); }
   }
   // 走: play the candidate as a trial node (the viewer's RC.click: region check, suicide check, not added to the tree) and, if a search was active, continue there after a short pause
   function playMove(mv) {

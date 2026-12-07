@@ -1,0 +1,18 @@
+﻿{
+ "source": "huyaoyu",
+ "name": "胡耀宇",
+ "bvBase": "https://www.bilibili.com/video/",
+ "series": {
+  "1": "芈氏飞刀"
+ },
+ "merge": {
+  "1": [
+   [
+    "芈氏飞刀-详细分析",
+    [
+     1
+    ]
+   ]
+  ]
+ }
+}

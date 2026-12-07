@@ -1,0 +1,31 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"": "本组讲星位挂角、靠压、扳长后白拆（K3）的局面里，黑断上一子送死：白应打下方，忍住别吃上面，这是个经典手筋骗招；之后白简单渡过即可，实战不必走那些手筋。",
+"Bfp.Wgp.Bfo.Weq.Bdq": "黑D3：黑挡住，白拆。新变化里白可虎、贴、脱先，甚至去下旁边，可能都比拆好一点点。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq": "白K3拆：现在这个拆较少见，但爱好者对局很常见，也可以下，不必在意AI那一点点胜率。之后黑可能断；黑另有夹、点、拐等利用，外面有子时还可点进去、碰进去。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq": "黑G3断：白打上还是打下差别不小，正确的是打下方。这是一个经典技巧，也可视为一种骗招。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr": "白G2：要忍住不吃上面这一子；打下方没有上打的几处毛病，还把白走得更厚。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr": "白H2：这样黑仍有毛病：白之后还能吃回来，目数损失很有限，还留有冲断，先扳一下再冲的选择也多；旧变化里黑可顶。所以这个断黑不好，白一定要打下面。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq": "黑J3：现代看白直接渡过即可，扳并非好棋，不必那样走。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wir": "白J2：不需要太多操作，渡过即可。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wir.Bho": "黑H5：这样白活得好好的，将来黑还有断点，白两头还有利用；黑断这一子其实有损失。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip": "白J4：黑可能拐，其次黑可打。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp": "黑H4：白仍得回来补。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp.Who.Bir.Wjr.Bis": "黑J1：这里有个很多棋友学过的经典手筋，白可以靠在这个位置。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp.Who.Bir.Wjr.Bis.Wgo": "白G5：白粘完后有一个征子，想破这个征子。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp.Who.Bir.Wjr.Bis.Weo": "白E5：这是破征子的经典手筋；不过现代看来，手筋虽然有，实战未必要这样走。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp.Who.Bir.Wjr.Bis.Weo.Bio": "黑J5：但被黑吃出来，白有点吃亏。所以这只作为手筋存在，实战中没必要这样走。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Whq": "白H3:白挡在这里,乍看能吃掉断上来的子,黑却似乎很舒服;老师让大家先想一想这是怎么回事。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Whq.Bgr": "黑G2：白拆边的这子效率太低。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Whq.Bgr.Whr": "白H2：上打吃子计算无误，但格局偏小：白原先拆边的子显得很重复，黑无论打掉还是飞，各种包扎都重复；白目数没有增多，黑却得到两头先手，没有断点，走厚了，还压缩了白的空。所以吃掉这子反而不赚。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Whq.Bgr.Whr.Bgo": "黑G5打吃白G4：这是之后黑棋可能打到的位置。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Whq.Bgr.Whr.Bgo.Whp.Ber.Wfr.Bep.Wgs": "白G1：黑不会先走这里，因为黑棋可能还要用到别的手段。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgo.Whp": "白H4：就这几个变化做对比，只是举例，让大家算一算目数。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgo.Whp.Bho.Wip": "白J4：与黑拐掉相比，白目数甚至有可能还略减；当然实战不会下成这样。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp.Who.Bir.Wjr.Bis.Wgo.Bio.Wjp.Bhn": "黑H6：白粘后征子不利，会被这样征；想破征可用靠的手筋。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Whq.Bgr.Whr.Bgo.Whp": "白H4：G4被打吃，白接回H3。黑外面处处包扎，白先前拆在K3的子离得太近，重复了。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq": "黑H3长：白从下边打，黑只好往右长。白以后还能吃回来，目数损失有限，还留着冲断。",
+"Bfp.Wgp.Bfo.Weq.Bdq.Wjq.Bgq.Wgr.Bhq.Whr.Biq.Wip.Bhp.Who.Bir.Wjr": "白K2打吃：从K3下来挡住J2，把下边一串黑子打吃，黑接着要在J1应。"
+}
+}

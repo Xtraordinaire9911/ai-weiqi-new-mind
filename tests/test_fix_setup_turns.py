@@ -126,6 +126,21 @@ def test_backup_is_never_overwritten_and_an_identical_one_is_reused(tmp_path):
     assert sorted(os.listdir(bk)) == ["g_x.a2.json", "g_x.a2.json.2"]
 
 
+def test_backup_of_a_same_size_edit_with_the_same_time_stamp_is_still_new(tmp_path):
+    """Two writes inside one clock tick leave the same size and mtime. filecmp caches by those and called the files equal,
+    so the changed file was not backed up (seen as a rare failure of the test above on a busy machine)."""
+    src = tmp_path / "g_x.a2.json"
+    bk = str(tmp_path / "bk")
+    src.write_text('{"a": 1}', encoding="utf-8")
+    st = os.stat(src)
+    first = fixturns.backup_copy(str(src), bk)
+    assert fixturns.backup_copy(str(src), bk) == first
+    src.write_text('{"a": 2}', encoding="utf-8")
+    os.utime(src, ns=(st.st_atime_ns, st.st_mtime_ns))
+    second = fixturns.backup_copy(str(src), bk)
+    assert second != first and open(second, encoding="utf-8").read() == '{"a": 2}'
+
+
 def test_only_asks_the_engine_about_the_wrong_nodes(work, monkeypatch):
     log = os.path.join(work, "reqs.log")
     monkeypatch.setenv("FAKE_REQUEST_LOG", log)

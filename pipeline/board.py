@@ -34,6 +34,7 @@ FPS = 6
 ANG = np.linspace(0, 2 * np.pi, 8, endpoint=False)
 OX, OY = (9 * np.cos(ANG)).round().astype(int), (9 * np.sin(ANG)).round().astype(int)
 PTS = [(int(round(X0 + D * c)), int(round(Y0 + D * r))) for r in range(ROWS) for c in range(COLS)]
+PTS_T = [(int(round(X0 + D * COLS)), int(round(Y0 + D * r))) for r in range(ROWS)]   # the T line, appended after the 342 points so their numbers stay
 
 # ---- self check limits (real videos: board visible in 99.6..100% of frames, grid score 46..91, median 6..23 stones; other layouts score 0..2)
 MIN_BOARD_RATIO = float(os.environ.get('WEIQI_MIN_BOARD_RATIO', '0.5'))   # share of frames that show the board background
@@ -51,9 +52,9 @@ def board_visible(f):
 
 
 def read_board(f):
-    """One frame -> string of COLS*ROWS characters: B, W or '.'"""
+    """One frame -> COLS*ROWS characters B, W or '.', then 19 more for the T line (index 342 + row), read the same way."""
     s = []
-    for x, y in PTS:
+    for x, y in PTS + PTS_T:
         v = f[y + OY, x + OX].astype(int)
         lum = np.median(v.sum(1) / 3)
         sat = np.median(v.max(1) - v.min(1))

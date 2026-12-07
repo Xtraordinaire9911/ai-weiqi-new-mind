@@ -1,0 +1,28 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "此局面：托角之后，这个变化越早走越差，因为黑太厚。",
+"S0.Bdo.Wcr.Ber": "黑E2：务必留意，现代不推荐这个变化，托角一方不宜走；结果是黑明显得利。",
+"S0.Bdo.Wcr.Ber.Wbo.Bbn": "黑B6：白选择在局部做活的下法，曾一度非常流行，旧理解是五五开。现代AI看黑赚很多，局部下完黑几乎赚一个贴目，胜率差二三十；职业对局里已完全不见。白千万不要走，尤其开局，越早走黑外势越好。",
+"S1": "此局面：星位小飞守角，对方不托的话怎么走：可以挂角、尖冲；嫌黑角空太大，二五侵分、二四侵分现在也都可下。",
+"S1.Wdq": "白D3：黑外扳、白内扳，黑退一步不让白打出，白再虎；开局先付出十几目，换来外面一大片厚势。",
+"S1.Wfq": "白F3：小飞挂角、对方小飞应时，白可脱先；黑将来尖顶也无妨，白按需应对、处理妥当即可。",
+"S1.Wfq.Beq.Wfp": "白F4：也没问题，这也是一种可选择的下法。",
+"S1.Wdm": "白D7：黑若贴，白有跳或贴下去；黑若走别处，白也有其他战斗方式，非常正常。",
+"S1.Wdr": "白D2：相对偏场合一点；早下当然可以，总比托好。",
+"S2.Bfq": "黑F3小飞守角：即使守在这个方向，白若托角，黑一样可以应对；星位的话，这一头的小飞守角用得更多。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr": "黑F2：这样走完，白仍然差很多。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr": "白C2：黑两头都挡到二路，外面很厚；虽有断点，也不怕白去点。两头都好用，白很糟糕；黑的二路算一个小硬腿。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bcf.Wdn": "白D6：黑肯定不怕，立到二路，跳都可以走大跳。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bcf.Wdn.Bcl": "黑C8：白再断，黑再走，白会死进去；白想利用很难，断就更不用说。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bcf.Wdo": "白D5：这个局部白还有点小危险。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bcf.Wdo.Bem": "黑E7：黑绝对厚；再来看白的目数。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bbp.Wcq": "白C3：将来白即使断，被黑挤掉，也只能尖，形状大致如此。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bbp.Wcq.Beq": "黑E3：局部白目数不多，黑还这么厚。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bbp.Wcq.Beq.Wfs.Bgs.Wes.Bhr": "黑H2：白以后也只能补这里，里面2、4、6目；否则局部会出现双活，黑挡还是先手。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bnq": "黑O3：白下面这块空根本没法打入；分投也不必考虑，即使分投到四路。",
+"S2.Bfq.Wcp.Bco.Wdq.Bep.Wbq.Bbo.Wer.Bfr.Wcr.Bnq.Wjp.Bjn": "黑K6：黑还可继续进攻；有二路硬腿在，下边白无法做出两只眼。所以现在黑很好，两头都好用。",
+"S1.Wdq.Bcq": "黑C3：此时继续守角价值偏小，守角一方不必再花这一手。",
+"S0.Bdo.Wcr.Ber.Wbo.Bbn.Wbr": "白B2：在角里补活只得十几目，却让黑外面成了大厚势，开局这样走是黑得利。"
+}
+}

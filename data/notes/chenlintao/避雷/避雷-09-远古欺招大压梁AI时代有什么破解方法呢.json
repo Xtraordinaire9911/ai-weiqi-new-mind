@@ -1,0 +1,32 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"": "本组讲大压梁这个远古骗招：旧时多用于上手对付下手，意在取势，常配合三连星等势力。现代看稍差，普通走法就够。黑最简明的应对是退，白粘后黑再长；也可打后粘，征子不利时要留意。",
+"S0": "此局面是大压梁的起点：黑靠压后连扳，意在取势。这招现在少见但对局中仍能见到，现代看稍差，普通走法即可。",
+"S1": "此局面：双方星位，白挂角，黑靠压后选择连扳，下一手黑F4。",
+"S1.Bfp": "黑F4靠压：黑在白挂角子F3上方靠压，准备连扳。这个旧招法现代怎么评价，后面结合具体变化来讲。",
+"S2.Bdo.Wbq.Bcr.Wbr.Bgq.Wgr.Bhp.Whr": "白H2：按现代看法，走到这里黑可以脱先，白出不了头。若是空旷局面，一定是黑好：白虽有近二十目实地，但黑外势实在太厚。",
+"Bpd.Wdd.Bpp.Wdp": "白D4：换成另一个布局来举例，走成这样也是取势一方稍优。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo": "白G5：黑最简明的应对是退一手；白若粘上，黑再长即可，有无白子都行。打后粘多用于该处无白子、断上去战斗有利时。单退基本都没问题，但征子不利要小心。打后冲出也可，连扳差别不大。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo": "白F5：黑基本两种选择：长，或打后粘，打后粘在很多情况下可行；最简单的是长与打粘。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Bdq.Weo": "白E5：大多数情况下，取实地的一方并不占便宜，因为白外围确实太厚。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Bdq.Weo.Beq.Wcq.Bcp.Wdo.Bbq.Wcr.Bbr.Wgq": "白G3：这样也是取势一方略优，是目前的暂时结论。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Bdq.Weo.Beq.Wcq.Bcp.Wdo.Bbq.Wcr.Bbr.Wgq.Bgr.Whp.Bhr": "黑H2：暂时结论：AI虽偏爱实地，但外势厚到这种程度，还是外势稍好；后续白有飞、打等先手可用。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beq": "黑E3：意思是让白挡，黑再退；把选择交给对手：白敢不敢挡？",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beq.Weo.Bhp": "黑H4：白若敢挡，黑就敢断，白会明显差一点。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo": "黑E5：打后冲出去也可以，不过后续相当复杂。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq": "黑D3：白必然会断，黑若长，被白一挡就出大事；冲出去的变化适合喜欢战斗的棋友研究。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq.Wer": "白E2：黑挡住后，白基本只有拐吃，黑再打，白若提子，则形成转换。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq.Wer.Bdr.Wfr.Bcp": "黑C4：白若跑出来，变化又很复杂，进入战斗。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq.Wer.Bdr.Wfr.Bcp.Wgq.Ben": "黑E6：形成转换，结果居然是五五开，但从感觉上黑更不错。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq.Wer.Bdr.Wfr.Bcp.Wdo.Ben.Wco.Bgq.Wgr": "白G2：具体计算不逐一讲解，要靠实战解决。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq.Wer.Bcq.Wcp": "白C4：后续会出大事，比如走成这样。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bep.Wfo.Beo.Weq.Bdq.Wer.Bcq.Wcp.Bbp.Wen.Bdo.Wco.Bdn.Wbq": "白B3：白断后一拐一打，黑绝对崩掉。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bhp": "黑H4：黑退后白若虎，黑就把外面的子征吃，相当于黑外面多了征子；若征子不成立，就别选这个下法，改走打后粘。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bhp.Weq.Bfo.Wep.Bgn": "黑G6：虽有引征的手段，黑仍然不错，整体仍是黑较好。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bhp.Wfo.Beq.Wdq": "白D3：该处有白子时，黑也不差，相当于长了再长掉，白被拐一下；无子时白更糟，黑可直接冲断。即使白是三连星，黑单退也没问题，再把这头拐起来。",
+"Bpd.Wdd.Bpp.Wdp.Bfq.Wfp.Bgp.Wgo.Bhp.Wfo.Beq.Wdq.Bep.Weo.Bdo": "黑D5：附近无白子时黑可直接冲断：白无先手，只能打下面，外势没有，角上又被拐住，白肯定不好。",
+"Bpd.Wdd.Bpp.Wdp.Bnc.Wdj.Bfq.Wfp.Bgp.Wgo": "白G5：附近无子时，只有选择连扳，黑可打后粘上。",
+"Bpd.Wdd.Bpp.Wdp.Bnc.Wdj.Bfq.Wfp.Bgp.Wgo.Bhp.Wfo.Beq.Wdq.Bho.Wdm": "白D7：白若补一手也算正常，黑肯定不错，白前面的配合也配不起来。"
+}
+}

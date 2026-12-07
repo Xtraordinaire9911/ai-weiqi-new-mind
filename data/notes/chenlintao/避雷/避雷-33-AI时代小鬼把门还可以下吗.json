@@ -1,0 +1,26 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"": "本组讲星位被挂角后的小飞守角“小鬼把门”：这步小飞仍可下，但对手选择太多，黑难占便宜，所以AI和职业棋手很少用。",
+"Bdp.Wfq": "白F3挂角：星位被挂角后，黑可选小飞守角；本课比较两种守法的位置。",
+"Bdp.Wfq.Bcn": "黑C6小飞守角：本期讲的不是守在这里，而是从二路飞守，叫作小鬼把门。",
+"Bdp.Wfq.Ber": "黑E2小鬼把门：这步小飞仍可下，但留给对手的选择太多（双飞燕、脱先、往外走都行），黑难占便宜，还可能吃亏；AI和职业少用。",
+"Bdp.Wfq.Ber.Wcn": "白C6双飞燕：站在业余棋手的角度，这个形仍值得一下。",
+"Bdp.Wfq.Ber.Wcn.Bco.Wdn": "白D6：此形白可选择直接尖断战斗。",
+"Bdp.Wfq.Ber.Wcn.Bco.Wdn.Bfo.Wep.Beo.Wdo": "白D5：这样黑角上要补，外头也不容易得力。",
+"Bdp.Wfq.Ber.Wcn.Bco.Wdn.Bfo.Wep.Beo.Wdo.Bcp.Wfr": "白F2：白虽被分成两块，但两块都好处理；战斗往后细算，黑不太好下。",
+"Bdp.Wfq.Ber.Wcn.Beo.Wcq": "白C3点三三：轻松把角拿掉，黑挡则白有二二小尖的妙手，黑补一手白也能连回，黑不舒服；AI胜率差对爱好者很小，顶尖棋手不走也正常。",
+"Bdp.Wfq.Ber.Wcn.Beo.Wcq.Bcp.Wbr": "白B2：这里冲、这里扳，两处见合，白就很舒服；后续还可挤到这里，让黑形状不好。",
+"Bdp.Wfq.Ber.Wcn.Beo.Wcq.Bcp.Wbr.Bdq.Wdr": "白D2：黑再飞等也不行，之前白B2那手二二尖显得更漂亮了。",
+"Bdp.Wfq.Ber.Wcn.Beo.Wcq.Bbo.Wbr": "白B2：两头都有冲，大致是这样。",
+"Bdp.Wfq.Ber.Wcn.Beo.Wcq.Beq.Wcp": "白C4：这样黑总有点落空。",
+"Bdp.Wfq.Ber.Wfr": "白F2挡下：黑此处不需要夹击；夹击的话白直接贴下即可，后续无论长还是跳都行。",
+"Bdp.Wfq.Ber.Wfr.Biq.Wdq": "白D3：老定式里面对各种走法；此形白若直接挡并不好。",
+"Bdp.Wfq.Ber.Wfr.Biq.Wdq.Bcq.Weq.Bcr": "黑C2：黑粘住后白扳，白也不会差。",
+"Bdp.Wfq.Ber.Wfr.Biq.Wdq.Bcq.Weq.Bcr.Wdn": "白D6：逼住等手段；黑一般，因为角上目数损失不少，白这块棋很好处理。",
+"Bdp.Wfq.Ber.Wfr.Beq.Wfo": "白F5：黑简简单单把角守住，这个有点像尖顶。",
+"Bdp.Wfq.Ber.Wfr.Beq.Wfo.Bdn": "黑D6：与尖顶相似，但黑多立一子，角更扎实；白边上略好，但角上效率更高，所以白一般不宜这样挡。",
+"Bdp.Wfq.Ber.Wjp": "白K4：黑这一步与尖顶相比同样守角，但这一头仍然薄弱，黑还得再花一手去围。",
+"Bdp.Wfq.Ber.Wjp.Bcn": "黑C6：可能还不如尖顶：白日后在这边靠等利用多，速度快、棋形轻灵，所以如今小鬼把门少见。"
+}
+}

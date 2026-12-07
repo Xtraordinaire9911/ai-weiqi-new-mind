@@ -85,7 +85,7 @@ Principle: only facts you can see yourself after logging in. Do not pass on pass
 | 问题 / Question | 为什么重要 / Why it matters |
 |---|---|
 | 当前网络能不能打开 colab.research.google.com、kaggle.com 和 huggingface.co? / Can the current network open colab.research.google.com, kaggle.com and huggingface.co? | 决定先试哪一个 / Decides which one to try first |
-| `kata1-tf3-b11c768-s12752M-d6531M.bin.gz`(262 MB)是从哪里下载的? / Where was `kata1-tf3-b11c768-s12752M-d6531M.bin.gz` (262 MB) downloaded from? | 要据此确认它的许可证,见 `docs/LICENSE-ADVICE.md` 第 5 节 / Needed to confirm its license, see `docs/LICENSE-ADVICE.md` section 5 |
+| `kata1-tf3-b11c768-s12752M-d6531M.bin.gz`(262 MB)是从哪里下载的? / Where was `kata1-tf3-b11c768-s12752M-d6531M.bin.gz` (262 MB) downloaded from? | 要据此确认它的许可证,见 `docs/legal-notes.md` 第 5 节 / Needed to confirm its license, see `docs/legal-notes.md` section 5 |
 | `n_json.zip` 有多少 MB? / How big is `n_json.zip` in MB? | 决定传到哪里 / Decides where to upload it |
 | 预算上限(一个数字,比如"5 美元"),以及能不能接受绑定付款方式 / A budget limit (one number such as "5 dollars") and whether adding a payment method is acceptable | 决定能不能用付费兜底 / Decides whether the paid fallback is on the table |
 | 是人在场短时间试跑,还是提交后走开? / A short trial while present, or submit and walk away? | 决定选 Colab 还是 Kaggle / Decides between Colab and Kaggle |
@@ -201,9 +201,9 @@ Note whether you have an LRZ account, whether you were added to a project with A
 
   RunPod and Vast.ai: stop and delete the instance when done, because disks keep billing. Never sign in to personal accounts or leave private keys on a rented machine.
 
-- 所有平台通用:只上传棋盘坐标(`n.json`)和权重,不要上传视频或转写文字(版权问题,见 `docs/LICENSE-ADVICE.md`)。下载完结果后,清掉凭据和临时文件。
+- 所有平台通用:只上传棋盘坐标(`n.json`)和权重,不要上传视频或转写文字(版权问题,见 `docs/legal-notes.md`)。下载完结果后,清掉凭据和临时文件。
 
-  Everywhere: upload only board coordinates (`n.json`) and the weights. Do not upload videos or transcripts (copyright, see `docs/LICENSE-ADVICE.md`). Clear credentials and temporary files after downloading the results.
+  Everywhere: upload only board coordinates (`n.json`) and the weights. Do not upload videos or transcripts (copyright, see `docs/legal-notes.md`). Clear credentials and temporary files after downloading the results.
 
 - 权重:KataGo 官方网络的许可证很宽松,但其他贡献者的网络可能没有明确条款([网络许可证](https://katagotraining.org/network_license/))。放到任何公开的地方之前,先确认你的文件属于哪一类。私有的 Dataset 和仓库不受影响。
 

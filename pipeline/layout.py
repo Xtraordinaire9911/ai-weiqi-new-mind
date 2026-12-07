@@ -328,6 +328,7 @@ class GridReader:
         self.lb, self.lw, self.sw = lum_black, lum_white, sat_white
         self.px = np.rint(lay.x0 + lay.dx * np.arange(COLS)).astype(int)   # x of the columns A..S (the T line is not read)
         self.py = np.rint(lay.y0 + lay.dy * np.arange(ROWS)).astype(int)   # y of the rows 19..1
+        self.pxt = int(np.rint(lay.x0 + lay.dx * COLS))                    # x of the T line, read after the 342 points (index 342 + row)
         pitch = (lay.dx + lay.dy) / 2
         ang = np.linspace(0, 2 * np.pi, 8, endpoint=False)
         self.ox, self.oy = np.rint(RING * pitch * np.cos(ang)).astype(int), np.rint(RING * pitch * np.sin(ang)).astype(int)
@@ -350,10 +351,10 @@ class GridReader:
         return self.wood_share(f) >= WOOD_MIN_CELLS
 
     def fill(self, f, r, c, black):
-        """Share of the annulus around point (row r, column c) that has the colour of a black (or white) stone."""
+        """Share of the annulus around point (row r, column c) that has the colour of a black (or white) stone (c = 18: the T line)."""
         h, w = f.shape[:2]
         ys = np.clip(self.py[r] + self.dy_, 0, h - 1)
-        xs = np.clip(self.px[c] + self.dx_, 0, w - 1)
+        xs = np.clip((self.pxt if c == COLS else self.px[c]) + self.dx_, 0, w - 1)
         v = f[ys, xs].astype(np.int32)
         lum = v.sum(1) / 3
         if black:
@@ -378,7 +379,20 @@ class GridReader:
             b = bool(black[r, c])
             if self.fill(f, r, c, b) >= FILL_MIN:
                 out[r, c] = 'B' if b else 'W'
-        return ''.join(out.ravel())
+        return ''.join(out.ravel()) + self.read_t(f)
+
+    def read_t(self, f):
+        """The T line, same two tests, 19 characters (row 19 first)."""
+        h, w = f.shape[:2]
+        t = []
+        for r in range(ROWS):
+            ys = np.clip(self.py[r] + self.oy, 0, h - 1)
+            xs = np.clip(self.pxt + self.ox, 0, w - 1)
+            v = f[ys, xs].astype(np.int32)
+            lum, sat = np.median(v.sum(1) / 3), np.median(v.max(1) - v.min(1))
+            b, wh = lum < self.lb, (lum > self.lw) and (sat < self.sw)
+            t.append(('B' if b else 'W') if (b or wh) and self.fill(f, r, COLS, bool(b)) >= FILL_MIN else '.')
+        return ''.join(t)
 
     def grid(self, f):
         """How much darker are the grid lines than the cells between them? Median over the lines of both axes, the

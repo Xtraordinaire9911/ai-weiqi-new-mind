@@ -20,7 +20,13 @@ from common import L, REV, load_index  # noqa: E402
 from treesync import pos_key  # noqa: E402
 
 DRY = '--dry-run' in sys.argv
-C = 18   # the pipeline's point index is row * 18 + col (column T is not represented)
+C = 18   # the pipeline's point index is row * 18 + col for A to S, 342 + row for column T
+
+
+def point_index(m):
+    """Pipeline index of a matched point (letter, row number). Column T used to be rejected here."""
+    row, col = 19 - int(m.group(2)), L.index(m.group(1))
+    return 342 + row if col == C else row * C + col
 
 
 def safe_name(name):
@@ -97,37 +103,37 @@ def main():
             elif op == 'move':
                 m = re.fullmatch(r'([A-HJ-T])(\d{1,2})', (fx.get('point') or '').upper())
                 col = (fx.get('colour') or '').upper()[:1]
-                if not m or col not in 'BW' or not col or L.index(m.group(1)) >= C or not 1 <= int(m.group(2)) <= 19:
-                    report['manual'].append({'key': key, 'node': sid, 'kind': f.get('kind'), 'fix': fx, 'problem': 'move not representable (column T or bad point)', 'evidence': f.get('evidence', '')[:400]})
+                if not m or col not in 'BW' or not col or not 1 <= int(m.group(2)) <= 19:
+                    report['manual'].append({'key': key, 'node': sid, 'kind': f.get('kind'), 'fix': fx, 'problem': 'move not representable (bad point or colour)', 'evidence': f.get('evidence', '')[:400]})
                     rep['manual'] += 1
                     continue
-                p = (19 - int(m.group(2))) * C + L.index(m.group(1))
+                p = point_index(m)
                 new = {'op': 'move', 'id': k, 'mv': [p, col], 'guard': pos_key(N[k])}
             elif op == 'label':
                 txt = str(fx.get('text', '')).strip()
                 if not txt:
                     continue
                 new = {'op': 'label', 'id': k, 'guard': pos_key(N[k]), 'text': txt[:24]}
-            elif op in ('append', 'graft'):
+            elif op in ('append', 'graft', 'insert'):
                 mvs, ok = [], True
                 for mv in fx.get('moves') or []:
                     m = re.fullmatch(r'([A-HJ-T])(\d{1,2})', str(mv.get('point', '')).upper())
                     col = str(mv.get('colour', '')).upper()[:1]
                     at = re.fullmatch(r'v?(\d+)@(\d+):(\d+(?:\.\d+)?)', str(mv.get('at', '')).strip())
-                    if not m or col not in ('B', 'W') or L.index(m.group(1)) >= C or not at:
+                    if not m or col not in ('B', 'W') or not 1 <= int(m.group(2)) <= 19 or not at:
                         ok = False
                         break
                     vn = int(at.group(1))
                     if not 1 <= vn <= len(G['videos']):
                         ok = False
                         break
-                    mvs.append([(19 - int(m.group(2))) * C + L.index(m.group(1)), col, G['videos'][vn - 1]['idx'], int(at.group(2)) * 60 + float(at.group(3))])   # video by its index.json idx, so a regrouping cannot point to another video
-                if not ok or (op == 'append' and not mvs):
+                    mvs.append([point_index(m), col, G['videos'][vn - 1]['idx'], int(at.group(2)) * 60 + float(at.group(3))])   # video by its index.json idx, so a regrouping cannot point to another video
+                if not ok or (op in ('append', 'insert') and not mvs):
                     report['manual'].append({'key': key, 'node': sid, 'fix': fx, 'problem': 'moves not usable (point, colour or time)'})
                     rep['manual'] += 1
                     continue
-                if op == 'append':
-                    new = {'op': 'append', 'id': k, 'guard': pos_key(N[k]), 'moves': mvs}
+                if op in ('append', 'insert'):
+                    new = {'op': op, 'id': k, 'guard': pos_key(N[k]), 'moves': mvs}
                 else:
                     ku = mp.get(str(fx.get('under')))
                     if ku is None:
@@ -157,7 +163,7 @@ def main():
             cur = json.load(open(tf, encoding='utf-8')) if os.path.exists(tf) else {'ops': []}
             have = {json.dumps(o, sort_keys=True) for o in cur['ops']}
             cur['ops'] += [o for o in ops.values() if json.dumps(o, sort_keys=True) not in have]
-            order = {'move': 0, 'append': 1, 'graft': 2, 'dead': 3, 'text_to': 4, 'label': 5}   # a graft must see its subtree alive; moves first so appends play on the corrected line
+            order = {'move': 0, 'insert': 0, 'append': 1, 'graft': 2, 'dead': 3, 'text_to': 4, 'label': 5}   # a graft must see its subtree alive; moves first so appends play on the corrected line
             cur['ops'].sort(key=lambda o: order.get(o['op'], 9))
             cur['source'] = 'D:\\tmp\\review (adjudicated review against the videos)'
             wjson(tf, cur)

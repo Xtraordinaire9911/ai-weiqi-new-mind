@@ -30,7 +30,7 @@ BUILTIN = [('黑旗', '黑棋'), ('白旗', '白棋'), ('黑鸡', '黑棋'), ('�
            ('拖', '托')]   # was a special case after the loop; 拖延 is protected by KEEP
 
 # Correct words that contain a shorter rule's key ('拖延' has 拖, '黑棋力量' has the key of 黑棋力).
-KEEP = ['拖延', '黑棋力量', '白棋力量']
+KEEP = ['拖延', '黑棋力量', '白棋力量', '除非', '难度']
 
 MAX_PASSES = 8   # a sane dictionary settles in 2 or 3 passes
 REPLACEMENT_CHAR = '�'   # whisper emits it for a character it could not decode; there is nothing to restore, so it is dropped

@@ -1,0 +1,33 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "本组为学生实战复盘：白二间高夹，黑大跳是很好的选择，能把白压低；白不甘心，靠上来甚至扳断，看黑如何应对。",
+"S0.Wcm": "白C7：白若只是普通大跳，黑可跟着走过来，也可反夹，处理办法很多。",
+"S0.Wep.Bfp": "黑F4：白靠E4后黑在F4应；但实战中白在这里下得非常凶。",
+"S0.Wep.Bfp.Wfo": "白F5扳断：白若只是顶，黑简单挡住即可；直接扳断可说非常无理。黑应从星位一侧打吃出来，白不成立；学生实战打错了方向，有些可惜。",
+"S0.Wep.Bfp.Wfo.Bdp": "黑D4：从星位一侧打吃，白基本崩溃，只能粘上；黑冲出，虽然黑自身也有不少断点。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo": "黑D5：白无法硬断（会被征掉），断吃则黑粘住；白气太紧，后面仍可简明处理。提前知道后就好对付：简单打后穿出，白绝对过分；二间低夹时也会遇到。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wfq.Bdq": "黑D3：白若断，黑最简单把角牢牢吃住；白若断在这头，黑简单粘上就行。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wfq.Bdq.Wdn.Bco": "黑C5：这个白棋完全不成立，形状太糟糕。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdn.Bdq": "黑D3：白若不渡过去，角上就基本死绝了。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdn.Bdq.Wco": "白C5渡过：白渡过后，黑打完再立。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdn.Bdq.Wco.Bcn": "黑C6：这个局部白是绝对的无理手。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdn.Bdq.Wco.Bcn.Wdm.Bbn": "黑B6：白还是不可以，原因看后面。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdn.Bdq.Wco.Bcn.Wdm.Bbn.Wcq": "白C3爬角：爬角或不爬角，角上都已死；黑简单一压即可。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdn.Bdq.Wco.Bcn.Wdm.Bbn.Wcq.Bem": "黑E7：要么吃这头，要么征吃那边，白怎么看都是崩溃的态势。",
+"S0.Wep.Bfp.Wfo.Beo": "黑E5：下面把这个棋形单独抽出来分析；换作是你，会如何选择？",
+"S0.Wep.Bfp.Wfo.Beo.Wdp": "白D4：即使此时黑顶，黑也略差；这盘棋后来黑下得不错，最终赢了。",
+"S0.Wep.Bfp.Wfo.Beo.Wdp.Bgo": "黑G5：黑断吃了这头，却被白从下面渡回去。",
+"S0.Wep.Bfp.Wfo.Beo.Wdp.Bgo.Wfq.Bfn.Wgq": "白G3：这样反而黑太差：大跳的一子很尴尬，只做出一个假眼，白下面实地很舒服，黑绝对不能接受。",
+"S0.Wep.Bfp.Wfo.Beo.Wdp.Bgp.Wgo.Bho.Wfm": "白F7：黑这样仍不太满意；这盘棋后来左下出现双活反杀，是最终能赢棋的关键（业余三段对局）。",
+"S0.Wep.Bfp.Wfo.Beo.Wdp.Bgp.Wgo.Bho.Wfm.Bio": "黑J5：就算黑能吃掉这个子，仍然不太好。",
+"S0.Wep.Bfp.Weo.Bfo": "黑F5：黑要么在局部做活，要么杀出去；白若断，黑不怕，长进去即可，战斗对黑好下。",
+"S0.Wep.Bfp.Weo.Bfo.Wfn": "白F6：选择不止一种；黑征子也有利。",
+"S1": "本图：对局最后左下的局部很神奇；白本应顶一手，实战白尖了反而吃亏。",
+"S1.Wcq": "白C3：这样黑是假眼，白是真眼。",
+"S1.Wbq.Bbr.Wdq.Bdr": "黑D2：瞬间下成双活。",
+"S1.Wbq.Bbr.Wdq.Bdr.War.Bbs.Wes.Bds.Wfs.Bcq": "黑C3：这个形很神奇；此前白在左下赚得太多，黑形势一直不好，最后翻盘，可见计算的重要。",
+"S0.Wep.Bfp.Wfo.Bdp.Weo.Bdo.Wdq.Bgo": "黑G5打吃：白去断下边，黑从右边打E4、E5、F5三子，征子黑有利，白崩溃。",
+"S1.Wbq.Bbr.Wdq.Bdr.War.Bbs.Wes.Bds.Wfs": "白F1粘：E1被打吃只好接回；前一步尖错了，角里变成双活，全局因此翻盘。"
+}
+}

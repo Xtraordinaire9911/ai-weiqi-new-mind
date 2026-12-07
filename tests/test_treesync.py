@@ -156,7 +156,8 @@ def read_status(toy):
     return read_json(os.path.join(toy.W, "status_toy-group.json"))
 
 
-def test_stage_b_merges_matching_analysis(toy):
+def test_stage_b_merges_matching_analysis(toy, monkeypatch):
+    monkeypatch.setenv("WEIQI_START_FOLD", "0")   # checks the builder itself; the start fold has its own tests
     write_a2(toy, stamped(toy))
     toy.o.stageB("toy-group", [1])
     sgf = open(toy.sgf_file, encoding="utf-8").read()

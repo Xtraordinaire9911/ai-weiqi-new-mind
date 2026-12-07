@@ -10,7 +10,7 @@ import pytest
 import layout
 from synth import LAYOUTS, make_lesson, truth
 
-STONES = {0: 'B', 17: 'W', 69: 'B', 106: 'W', 52: 'B', 87: 'W', 324: 'B', 341: 'W', 200: 'W', 201: 'B', 250: 'B', 251: 'W', 252: 'B'}
+STONES = {0: 'B', 17: 'W', 69: 'B', 106: 'W', 52: 'B', 87: 'W', 324: 'B', 341: 'W', 200: 'W', 201: 'B', 250: 'B', 251: 'W', 252: 'B', 342 + 3: 'B', 342 + 16: 'W'}   # the last two: T16, T3 on the T line
 NAMES = sorted(LAYOUTS)
 BLACK, WHITE, SAT = 75, 185, 45   # the colour limits used by the recogniser
 

@@ -1,0 +1,26 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "本组讲小目遇小飞挂、三间低夹,飞压、爬、跳之后走三三托:以前常见,AI出现后少见。AI结论是黑应拐下吃住拿角,粘偏缓。",
+"S0.Bcn": "黑C6：黑粘住后，原本小目的一方肯定亏。",
+"S0.Bcn.Wdq": "白D3：白不要角多少亏一些，效率也低，但安定得很舒服；黑无论拆还是点到中间，白都不会差。老定式里贴起的变化，白也不错。",
+"S0.Bcn.Wdq.Bcj": "黑C10：这个形在旧时很常见，贴起更常见：白一般贴，黑跳。",
+"S0.Bdm.Wdp": "白D4：白扳差不多；若黑跳起，按旧变化基本五五开。",
+"S0.Bdm.Wdp.Bfm": "黑F7：后续白一般冲后立，或冲断抢先手。进入AI时代，空旷局面里职业对局几乎不见此托，外面有子时仍可能出现。",
+"S0.Bdm.Wdp.Bfm.Wcn.Bbn": "黑B6：以前人类结论是五五开；现代若要分高下，应是白稍好：拿了角、安定、实地多、可以立。黑本可直接吃角，粘上就缓了。",
+"S0.Bdm.Wdp.Bfm.Wcn.Bbn.Wpp.Bdd": "黑D16：不建议白断，因为断后黑太厚；这里先总结老定式的贴起。",
+"S0.Bdp.Wep.Bdq": "黑D3：这个变化以前较少，是因为觉得白冲下来后黑不太好。",
+"S0.Bdp.Wep.Bdq.Wcn": "白C6：黑首先不太能挡，挡的话白可渡过；黑打完似乎也不太好。",
+"S0.Bdp.Wep.Bdq.Wcn.Bbn.Wdr.Bcr.Wbq": "白B3：其实并不是这样：现在白若走冲，黑直接反扳就可以。",
+"S0.Bdp.Wep.Bdq.Wcn.Ber": "黑E2反扳：很简明。渡过也行，但要看征子，不推荐学。白只能扳下，黑直接脱先；征子有利时也可断。",
+"S0.Bdp.Wep.Bdq.Wcn.Ber.Wbo.Bbp.Wbm": "白B7：以前看似白不错，穿掉黑一子；现在结合AI胜率分析，应是黑不错：黑局部至少八九目很扎实，白外围没想象中厚。黑可小飞，不让白来挂。",
+"S0.Bdp.Wep.Bdq.Wcn.Ber.Wbo.Bbp.Wbm.Bdd.Wpd.Bcf": "黑C14：白走完后，黑可继续脱先，或在旁边跳一下，看周围配合。",
+"S0.Bdp.Wep.Bdq.Wcn.Ber.Wbo.Bbp.Wbm.Bdd.Wpd.Bcf.Wfr.Bdr": "黑D2：白若先扳一下再冲，黑直接打吃即可。",
+"S0.Bdp.Wep.Bdq.Wcn.Ber.Wbo.Bbp.Wbm.Bdd.Wpd.Bcf.Wfr.Bdr.Wgq.Bio": "黑J5：黑不错，局部实地扎实，白外头并不厚，关键就在白不厚。",
+"S0.Bdp.Wep.Bdq.Wdr.Bcr.Wcn.Ber.Wbo.Bbp.Wap": "白A4：黑打后正常提，这个局部仍可脱先，之后白打也不是先手。",
+"S0.Bdp.Wep.Bdq.Wdr.Bcr.Wcn.Ber.Wbo.Bbp.Wap.Bbq.Wbm": "白B7：这是遇到对方托时的现代变化。",
+"S0.Bdp.Wdq": "白D3：这样走，大部分情况下白不太对。",
+"S0.Bdp.Wdq.Bep": "黑E4：白虽拿了角，但本来也能安定；外头被割成这样，不好处理。",
+"Bcp.Weq": "白E3：黑多爬一手的下法也有，但以前也认为亏，托角一方不太成立；以往常见黑爬后跳、白托三三。"
+}
+}

@@ -13,9 +13,9 @@ You may use, change and share this project for noncommercial purposes. When you 
 | 部分 / Part | 许可 / License |
 | --- | --- |
 | 源代码：`index.html`、`pipeline/`、`remote/`、`tools/`、`tests/` 及其它脚本 / Source code: `index.html`, `pipeline/`, `remote/`, `tools/`, `tests/` and other scripts | PolyForm Noncommercial License 1.0.0，见 [LICENSE](LICENSE) / PolyForm Noncommercial License 1.0.0, see [LICENSE](LICENSE) |
-| 我们自己产出的数据和文档：变化图的树状结构、AI 评估数值、用我们自己的话写的要点、`docs/`、README、CHANGELOG / Our own data and documents: variation tree structure, AI evaluation numbers, key point summaries written in our own words, `docs/`, README, CHANGELOG | 知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0），见 [LICENSE-DATA.txt](LICENSE-DATA.txt) / Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0), see [LICENSE-DATA.txt](LICENSE-DATA.txt) |
+| 我们自己产出的数据和文档：变化图的树状结构、AI 评估数值、用我们自己的话写的要点、`docs/`、README、CHANGELOG / Our own data and documents: variation tree structure, AI evaluation numbers, key point summaries written in our own words, `docs/`, README, CHANGELOG | 知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0），见 [licenses/LICENSE-DATA.txt](licenses/LICENSE-DATA.txt) / Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0), see [licenses/LICENSE-DATA.txt](licenses/LICENSE-DATA.txt) |
 | 两者混合的文件，例如 `data/sgf/` 里的 SGF 文件和打包文件 `data/library.js` / Files that mix both, such as the SGF files in `data/sgf/` and the packed `data/library.js` | 按内容区分：结构和我们自己的内容适用上面的数据一行，老师的讲解适用下面的讲解一行 / Split by content: the structure and our own notes follow the data row above, the teacher's commentary follows the commentary row below |
-| 老师的讲解文字：SGF 文件里以“【老师讲解”开头的部分，以及他视频的任何转写文字 / The teacher's commentary: the sections that start with 【老师讲解 in the SGF files, and any transcript of his videos | 不在本项目任何许可的范围内，版权属于原作者陈林涛 / Not licensed by this project. It belongs to its original author, 陈林涛 |
+| 老师的讲解文字：SGF 文件里以“【老师讲解”开头的部分，以及他视频的任何转写文字 / The teacher's commentary: the sections that start with 【老师讲解 in the SGF files, and any transcript of his videos | 不在本项目任何许可的范围内，版权属于原作者陈林涛和胡耀宇 / Not licensed by this project. It belongs to its original authors, 陈林涛 and 胡耀宇 |
 | 第三方软件（KataGo、网络权重、yt-dlp、faster-whisper、OpenCV、numpy 等） / Third party software (KataGo, network weights, yt-dlp, faster-whisper, OpenCV, numpy and so on) | 适用各自的许可，本仓库不分发它们 / Their own licenses. This repository does not distribute them |
 
 ## 两个许可的实际含义 / What the licenses mean in practice
@@ -66,9 +66,9 @@ When you give out copies of the code, include the [LICENSE](LICENSE) file, or at
 
 In an SGF file the credit travels with the game record, in the root node properties `AP` (application), `CP` (copyright) and `SO` (source). Newer versions of the pipeline and the "copy SGF" button of the viewer add them. If you edit or convert an SGF file, keep these properties.
 
-老师的讲解文字是另一回事。这部分文字的署名归原作者陈林涛，本项目不对它授予任何许可，本说明和许可文件都不允许你复用它。如果你想引用或转载这些文字，请询问他本人，而不是我们。
+老师的讲解文字是另一回事。这部分文字的署名归原作者陈林涛和胡耀宇，本项目不对它授予任何许可，本说明和许可文件都不允许你复用它。如果你想引用或转载这些文字，请询问他本人，而不是我们。
 
-The teacher's commentary is a separate matter. The credit for that text goes to its original author, 陈林涛, and this project does not license it. Nothing in this notice or in the license files lets you reuse it. If you want to quote or republish that text, ask him, not us.
+The teacher's commentary is a separate matter. The credit for that text goes to its original authors, 陈林涛 and 胡耀宇, and this project does not license it. Nothing in this notice or in the license files lets you reuse it. If you want to quote or republish that text, ask them, not us.
 
 ## 商业使用与其它授权 / Commercial use and other permissions
 

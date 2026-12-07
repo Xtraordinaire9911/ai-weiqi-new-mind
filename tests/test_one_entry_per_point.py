@@ -95,3 +95,35 @@ def test_analyze2_does_not_force_a_search_for_the_side_not_to_move(eng):
     for node, children in (("9", [10, 11]), ("14", [16])):
         forced = [m["m"] for m in A[node]["cand"] if m.get("f")]
         assert forced == [an.gtp(N[c]["mv"][0] % an.C, N[c]["mv"][0] // an.C) for c in children]
+
+
+# ------------------------------------------------------------------ teacher moves ranked low, local priors
+
+def test_merge_keeps_a_forced_teacher_move_ranked_below_the_first_ten(toy):
+    """Incident: AN was cut at the 10 best candidates by score, so 548 of 6211 teacher moves lost their score."""
+    first = toy.N[toy.N[1]["ch"][0]]["mv"][0]
+    m = toy.o.gtp(first)
+    spots = [p for p in ("Q3", "R3", "Q4", "R4", "P3", "P4", "O3", "O4", "S3", "S4", "N3", "N4") if p != m]
+    entries = [dict(cand(p, 5.0 - i * 0.1), p=0.001) for i, p in enumerate(spots)] + [cand(m, -4.0, forced=True)]
+    loss, points, text = merged(toy, toy.N, entries, "W")
+    assert toy.o.sg(first) in points and len(points) == 11
+    assert "⟨%s⟩-9.0目(老师走的)" % m in text
+
+
+def test_merge_writes_priors_as_share_among_local_candidates(toy):
+    entries = [dict(cand("Q3", 3.0), p=0.003), dict(cand("R3", 2.0), p=0.001)]
+    A = {"1": {"turn": "W", "score": 3.0, "wr": 0.5, "cand": entries}}
+    nodes, problems = sc.parse(toy.o.merge(toy.N, A, [1], "toy-group"))
+    node = next(n for n in nodes if "AN" in n)
+    priors = {e.split(":")[0]: e.split(":")[2] for e in node["AN"][0].split(";")}
+    assert priors == {"pq": "0.75", "qq": "0.25"}   # Q3, R3
+
+
+def test_merge_keeps_a_searched_teacher_move_ranked_below_the_first_ten(toy):
+    """The teacher move had enough visits to skip the forced search but ranked 11th: it must still be in AN."""
+    first = toy.N[toy.N[1]["ch"][0]]["mv"][0]
+    m = toy.o.gtp(first)
+    spots = [p for p in ("Q3", "R3", "Q4", "R4", "P3", "P4", "O3", "O4", "S3", "S4", "N3", "N4") if p != m]
+    entries = [cand(p, 5.0 - i * 0.1) for i, p in enumerate(spots)] + [cand(m, -4.0)]
+    loss, points, text = merged(toy, toy.N, entries, "W")
+    assert toy.o.sg(first) in points

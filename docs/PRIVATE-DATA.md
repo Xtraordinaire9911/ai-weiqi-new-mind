@@ -38,6 +38,10 @@ git -C D:\workspace\fun\Weiqi\ai-weiqi-new-mind-data push
 
 The sync script only reads the working clone and only copies into and commits in the private clone. It does not push, never deletes a file in the private clone and never copies an empty or half written file (a file that is being written is read again up to 3 times, and skipped and listed if it keeps changing). The remote of the destination must end in `-data`, otherwise the script refuses to run, so the full data cannot be copied into the public repository by mistake.
 
+写入之前脚本会先把每个文件和私有副本比较:老师讲解的文字、`library.js` 的条目或 JSON 的键只要会变少,就列出这些文件、一个字节都不写、以退出码 3 结束。确实要缩短某个文件时用 `-AllowShorter <路径>` 点名放行。`-WorkDir` 指向不存在的文件夹会报错。
+
+Before writing, the script compares every file with its private copy. If teacher text, `library.js` entries or JSON keys would be lost, it lists those files, writes nothing and exits with 3. Name a file with `-AllowShorter <path>` to shorten it on purpose. A `-WorkDir` that does not exist is an error.
+
 生成公开副本(输入文件夹只读,输出必须是另一个文件夹):
 
 To make the public copy (the input folder is read only, the output must be a different folder):

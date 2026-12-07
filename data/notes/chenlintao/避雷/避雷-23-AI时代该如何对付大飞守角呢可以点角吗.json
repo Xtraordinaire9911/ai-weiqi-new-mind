@@ -1,0 +1,32 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"Bdd.Wpp": "白Q4：设定开局：黑D16，白Q4。大飞守角比较少见。",
+"Bdd.Wpp.Bgq": "黑G3大飞守角：对手大飞守角怎么破？脱先可以，挂角没问题；点角在外围有子时没问题，空旷时稍差一点但可下；二四、二五侵分没太大必要，要看周围配合。",
+"Bdd.Wpp.Bgq.Wcq": "白C3点角：比其他下法稍差一点，感兴趣的话可以用AI跑一跑，会发现还可以考虑别的下法。",
+"Bdd.Wpp.Bgq.Wcq.Bcp.Wdq.Beq.Wer.Bfr.Wep.Bfq.Wbp.Bbo": "黑B5：这是老定式里白在角里做活的走法。",
+"Bdd.Wpp.Bgq.Wcq.Bcp.Wdq.Beq.Wer.Bfr.Wep.Bfq.Wbp.Bbo.Wbq.Bcn.Wdr.Beo": "黑E5：与点角之前相比，白稍差一点，但对大部分爱好者完全没问题：最多亏一目左右、十来个胜率，除非顶尖棋手，差别很小。",
+"Bdd.Wpp.Bgq.Wcp": "白C4托角：这是意外可行的下法，没有AI验证一般想不到；脱先可以，开局空旷时直接托也可以。",
+"Bdd.Wpp.Bgq.Wcp.Bcq.Wco": "白C5：这样白可以选择直接拆边。",
+"Bdd.Wpp.Bgq.Wcp.Bcq.Wco.Bbq.Wck": "白C9：可参考星位直接托角的变化。黑即使先拆一手，白还有点、夹、碰等利用，白也还可以。",
+"Bdd.Wpp.Bgq.Wcp.Bco.Wcq": "白C3：白简单把角活掉即可。",
+"Bdd.Wpp.Bgq.Wcp.Bco.Wcq.Bbo.Wdq.Bep.Wfr": "白F2：脱先的一方不会差。",
+"Bdd.Wpp.Bgq.Wcn": "白C6挂角：没问题，但要留意黑可能直接选择战斗；黑若只是扎钉，白肯定不会差。",
+"Bdd.Wpp.Bgq.Wcn.Bco.Wdn.Bcj": "黑C10：选择挂角要有准备：对方若只想战斗，你要会飞、碰等各种手段，对后续战斗有把握才这样下。",
+"Bdd.Wpp.Bgq.Wcn.Bcp.Wck": "白C9：普通拆二就可以。",
+"Bdd.Wpp.Bgq.Wfo": "白F5：AI出现之后才有的下法，难度挺高，爱好者了解即可；守角方遇到时，直接补一手也行。",
+"Bdd.Wpp.Bgq.Wfo.Bfp.Wco": "白C5：大部分爱好者不推荐这样下。",
+"Bdd.Wpp.Bgq.Wfo.Bfp.Wco.Bcp.Wbp.Bbq.Wgp": "白G4：外面多了两个子怎么运用，难度很大。",
+"Bdd.Wpp.Bgq.Wfo.Bfp.Wco.Bcp.Wbp.Bbq.Wgp.Bfq": "黑F3：有一定棋力的棋友可以慢慢尝试，想想自己能否理解，看效果如何。",
+"Bdd.Wpp.Bgq.Wfo.Beq": "黑E3：白操作难度大，黑很扎实。",
+"Bdd.Wpp.Bgq.Wfo.Beq.Wcp": "白C4：将来大致设想白点到这里。",
+"Bdd.Wpp.Bgq.Wfo.Beq.Wco.Bcp": "黑C4：黑围得很扎实，白这两子怎么用，需要一定棋力才能用好。",
+"Bdd.Wpp.Bgq.Wbo.Bcp": "黑C4：面对白B5二五侵分，老师认为没太大必要，可下但不如别的下法好用。",
+"Bdd.Wpp.Bgq.Wiq": "白J3：假设这头有子，将来有可能点进去。",
+"Bdd.Wpp.Bgq.Wcq.Bcp": "黑C4挡：白点三三，黑挡在左边，白按老定式求活，比点角之前稍亏，但最多差一目左右。",
+"Bdd.Wpp.Bgq.Wiq.Bfc": "黑F17飞：白在左下走了J3，黑脱先，从D16小飞守住左上角。"
+},
+"start": {
+"path": "Bdd.Wpp.Bgq"
+}
+}

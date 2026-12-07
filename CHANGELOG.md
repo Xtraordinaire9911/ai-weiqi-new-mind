@@ -6,6 +6,78 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## 未发布 / [Unreleased]
 
+## [0.3] - 2026-12-07
+
+### 新增 / Added
+
+- 英文界面:桌面版左栏顶部、手机版“☰ 定式目录”里可切换 中文 / English,按钮、提示、组名和逐手讲解都有英文版,围棋术语统一用一份对照表(定式 joseki、星位 star point、三三 3-3 point、小飞挂 small knight approach、夹击 pincer、征子 ladder、引征 ladder breaker 等),英文译文已全部通读,有疑问的由第二人复核。README 和左栏写明两位讲解老师的段位与荣誉。
+
+  English interface: a 中文 / English switch at the top of the left panel (in the ☰ 定式目录 drawer on a phone). Buttons, hints, group names and the per move notes all have an English version, Go terms follow one glossary (joseki, star point, 3-3 point, small knight approach, pincer, ladder, ladder breaker and so on), and all of the English text was read through, with a second reader on every doubtful entry. The README and the left panel give both teachers' ranks and titles.
+
+- 逐手讲解:陈林涛三个系列和胡耀宇一课中老师讲到的着法,配有我们自己写的简短说明(没有可靠依据的留空),按手数逐步给出理由,不再只显示“讲解文字已省略”。老师原话仍只在私有数据里。
+
+  Per move notes: the moves the teacher talks about in the three 陈林涛 series and the 胡耀宇 lesson have a short note in our own words (left empty where the source is unclear), giving the reasoning step by step, instead of a bare "commentary omitted". The teacher's own words stay in the private data.
+
+- 新课程:胡耀宇《芈氏飞刀》一课,排在《定式大全》和《套路研究》之间,起手局面有名字和要点。
+
+  New lesson: 胡耀宇's 芈氏飞刀, listed between 定式大全 and 套路研究, with named start positions and key points.
+
+- 征子演示:只显示会影响选择的征子,也就是远处有没有子会改变结果、从而影响选哪个变化的征子;死在近处边角的不再列出。变化开头就有提示,按“演示征子”后用半透明粉色子画出逃跑路线。
+
+  Ladder display: only ladders that matter to the choice are shown, meaning those where a distant stone changes the result and so the branch to pick. Ladders that end in the nearby corner or side are no longer listed. The hint appears from the start of a branch, and 演示征子 draws the escape path in translucent pink.
+
+- 切换语言或刷新页面后停留在原来的组、原来的变化和手数,演示征子和训练模式的开关也保留(网址里记下组和局面)。
+
+  Switching the language or reloading the page keeps the same group, branch and move, and keeps 演示征子 and training mode on if they were on (the group and position are kept in the address).
+
+### 修复 / Fixed
+
+- 棋盘下方手顺的编号、棋子上的数字和“第N手”现在一致,起手局面和脱先不再占号。
+
+  The numbers in the move path, on the stones and in the move line now agree; start positions and tenuki no longer use up a number.
+
+- 中文讲解又复核了一轮,改正数百处黑白说反、招法名称不对等错误,并补齐老师讲到而没有说明的约 2460 手。
+
+  The Chinese notes were reviewed again: several hundred mistakes such as swapped colours and wrong move names are fixed, and about 2460 moves the teacher talks about that had no note now have one.
+
+- 打包的网站补上了英文和征子需要的文件。
+
+  The packaged site now includes the files that English and the ladders need.
+
+- 手机上找不到左栏:以前要先点“更多”再点“目录”。现在顶部一直有“☰ 定式目录”按钮和当前组名,点开是整屏高的抽屉,语言、老师、搜索、全部分组、版本和算力都在里面,返回键、点外面或 ✕ 都能关闭。横屏补上了说明条、手顺和当前手数;触摸屏上的说明改成“长按 / 点一下”;长按出现的说明框不再被棋盘挡住。棋子上的数字重新居中。
+
+  The left panel was hard to find on a phone, behind 更多 and then 目录. A "☰ 定式目录" button next to the current group name is now always in view and opens a full height drawer with the language switch, teachers, search, every group, the version and compute. The back button, a tap outside or ✕ closes it. Landscape phones get the legend, the path and the move line back, the legend talks about taps and long presses on touch screens, and the long press text no longer hides behind the board. The numbers on the stones are centred again.
+
+- 第一次打开时默认显示左侧列表的第一组(《定式大全》第一组)的起手局面,不再是“星位-点三三”。
+
+  On first open the viewer shows the start position of the first group in the list on the left (the first group of 定式大全) instead of 星位-点三三.
+
+- 24 组棋谱对照视频修正:补回被提掉的扑和打入、T 线的棋子,以及被误切成单独起手的变化。
+
+  24 groups corrected against the video: captured throw-ins and T line stones are back, and lines wrongly cut off as separate start positions are joined again.
+
+- 拆分后的组丢失的要点已恢复;识谱漏掉的着法可以在节点前补插。
+
+  Key points lost when groups were split are back, and moves the board reader missed can be inserted before a node.
+
+- 分析节点上老师的下一手有 548 个（共 6211 个）不显示目差：强制评估其实做过，但写 SGF 时候选列表按目数只保留前 10 个，排得靠后的老师着法被截掉了。现在老师的着法总是保留。候选的先验原来是全盘策略的份额，四个空角还在时局部着法几乎都是 0%，现在显示为局部候选之间的份额（局部先验）。
+
+  548 of the 6211 teacher moves at analysed nodes showed no score: the forced evaluation had been done, but the SGF writer kept only the 10 best candidates by score and cut the teacher moves ranked lower. Teacher moves now always stay. The prior shown for a candidate was its share of the whole board policy, which is about 0% for every local move while corners are still empty; it is now the share among the local candidates (局部先验).
+
+- 棋盘上的列字母和行数字又小又淡（浅绿色、小字号），在木色棋盘上几乎看不清，手机上更小。现在改为深褐色粗体，字号约为一格的 0.4 倍（手机上不小于 10 像素），外加一圈浅色描边；棋盘左侧和上侧的边距加宽了 0.3 格，两位数的行号不会再压到第一条线上的棋子（界面 4.11）。
+
+  The column letters and row numbers on the board were small and pale green, nearly unreadable on the wooden board and even smaller on a phone. They are now dark brown bold text about 0.4 cell high (at least 10 px on a phone) with a thin light outline, and the left and top margins are 0.3 cell wider so two digit row numbers no longer run into stones on the first visible line (interface 4.11).
+
+### 变更 / Changed
+
+- 看板重新整理:右侧只列当前局面的下一手(在根节点列出每个起手局面的第一手),用方向键或点击进入;每组的起手局面都摆出定式的关键棋子;AI 候选点悬停时在棋盘上醒目高亮,点击进入对应变化。
+
+  The viewer is reorganised: the right panel lists only the next moves of the current position (at the root, the first move of each start position), entered with the arrow keys or a click; every group's start position shows the stones that define the joseki; hovering an AI candidate highlights its point clearly on the board, and a click enters that branch.
+
+- 内容：《定式大全》重新分组为 35 组（“小目-小飞挂-三间低夹”和“小目-高挂-妖刀”各并入三间高夹，新增“星位-托角与一间高挂”），9 个视频按棋盘 T 列重新识谱，三个系列共 98 组重新做了 KataGo 局部分析。
+
+  Content: 定式大全 is regrouped into 35 groups (the 3-4 point low approach with a three space low pincer and the high approach 妖刀 group now also cover the three space high pincer, and a new group covers the star point attach and one space high approach). Nine videos were read again including the T line of the board, and all 98 groups of the three series were analysed again with KataGo.
+
 ## [0.2] - 2026-12-05
 
 ### 新增 / Added
@@ -62,9 +134,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
   `tools/check_repo.py`, a local check that needs only Python 3: references in `index.html`, JSON files, `data/library.js` against the SGF files, SGF syntax, Python syntax, files that should not be committed, and a rough token scan.
 
-- `docs/LICENSE-ADVICE.md`:许可证的决定(代码用 PolyForm Noncommercial,我们自己的数据和文档用 CC BY-NC-SA,要求署名,老师的讲解文字除外;更严的 PolyForm Strict 和 CC BY-NC-ND 考虑过但没有采用)以及背后的对比分析;`docs/COMPUTE-PLATFORMS.md`:云 GPU 方案清单,附 LRZ 说明。LICENSE 文件本身放在单独的 PR 里。
+- `docs/legal-notes.md`:许可证的决定(代码用 PolyForm Noncommercial,我们自己的数据和文档用 CC BY-NC-SA,要求署名,老师的讲解文字除外;更严的 PolyForm Strict 和 CC BY-NC-ND 考虑过但没有采用)以及背后的对比分析;`docs/COMPUTE-PLATFORMS.md`:云 GPU 方案清单,附 LRZ 说明。LICENSE 文件本身放在单独的 PR 里。
 
-  `docs/LICENSE-ADVICE.md`, the license decision (PolyForm Noncommercial for the code, CC BY-NC-SA for our own data and docs, credit required, the teacher's commentary excluded; the stricter PolyForm Strict and CC BY-NC-ND were considered and not chosen) with the comparison behind it, and `docs/COMPUTE-PLATFORMS.md`, a list of cloud GPU options with notes on LRZ. The LICENSE files themselves come in a separate pull request.
+  `docs/legal-notes.md`, the license decision (PolyForm Noncommercial for the code, CC BY-NC-SA for our own data and docs, credit required, the teacher's commentary excluded; the stricter PolyForm Strict and CC BY-NC-ND were considered and not chosen) with the comparison behind it, and `docs/COMPUTE-PLATFORMS.md`, a list of cloud GPU options with notes on LRZ. The LICENSE files themselves come in a separate pull request.
 
 - 文档采用双语形式:一段中文,紧跟对应的英文。
 
@@ -164,5 +236,7 @@ First snapshot. Earlier changes were not versioned and cannot be rebuilt, so the
 
   Serious mistakes found along the way: (1) KataGo scores are from Black's point of view and were not converted, so the "best" move was wrong; (2) stone colors in variation previews were swapped; (3) the teacher's moves were not shown; (4) caching served an old page; (5) the whole board winrate is meaningless under a local search and was removed.
 
-[Unreleased]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/compare/v0.1...develop
+[Unreleased]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/compare/v0.3...develop
+[0.3]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/releases/tag/v0.3
+[0.2]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/releases/tag/v0.2
 [0.1]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/releases/tag/v0.1

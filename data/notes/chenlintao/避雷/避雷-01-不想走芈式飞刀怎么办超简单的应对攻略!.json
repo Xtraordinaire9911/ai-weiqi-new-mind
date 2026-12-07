@@ -1,0 +1,32 @@
+{
+"_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
+"notes": {
+"S0": "本组讲如何避开AI时代最复杂的定式芈氏飞刀,变化量大、过程复杂,棋友和高手都容易崩。办法很清晰:不去托,改走单顶。",
+"S0.Weq": "白E3顶:对方挡住则白扳,很正常;对方若长,白可选局部安定的下法;白若去托,就是敢于尝试芈氏飞刀。",
+"S0.Weq.Bfp.Wep.Beo.Wbp.Bbo.Wfo.Ben.Wbq.Bcn": "黑C6:这里后面的定式较简明,比芈氏飞刀容易得多。",
+"S0.Weq.Bfp.Wep.Beo.Wbp.Bbo.Wfo.Ben.Wbq.Bcn.Wgo": "白G5:虽然也有一定变化量,但比较清晰。",
+"S0.Wfr": "白F2:黑若不想进入芈氏飞刀,可选退、顶、长;只要一方不愿,飞刀就下不成。",
+"S0.Wfr.Bep": "黑E4:白往外长或扳起,黑简明应对即可;黑若顶,也不会太差。",
+"S0.Wfr.Beq.Wer.Bgq": "黑G3:还原成已有的定式。",
+"S0.Wfr.Beq.Wer.Bgq.Wgr.Bhq": "黑H3:这个也不会太大,相当于黑扳后长;黑另有单长的变化,也没问题。",
+"S0.Wfr.Bgq": "黑G3:白若顶则还原;白不顶而扳粘,黑正常补一手即可,都没问题。",
+"S0.Wfr.Bgq.Wbp.Bbo.Wbq": "白B3:接下来要考虑补在哪一边。",
+"S0.Wfr.Bgr": "黑G2:白应对很简单,不要顶即可,顶了之后基本刹不住车;可改走单退,这是避开芈氏飞刀的简单办法。",
+"S0.Wfr.Bgr.Weq.Bfp": "黑F4:白此时若想避开芈氏飞刀,看下面的变化。",
+"S0.Wfr.Bgr.Weq.Bfp.Wep.Beo": "黑E5:若还想断外面,那么断下面的变化已无法避免。",
+"S0.Wfr.Bgr.Weq.Bfp.Wep.Beo.Wbp.Bbo.Wfo.Ben.Wbq.Bcn": "黑C6:白扳这一下略亏,要看外面的变化;一般白也还行,但须走对,如用夹会好一点。",
+"S0.Wfr.Bgr.Wer": "白E2:黑不管怎么补,看下面。",
+"S0.Wfr.Bgr.Wer.Bgq": "黑G3:要么粘要么虎,是正常的补法。",
+"S0.Wfr.Bgr.Wer.Bgq.Wep.Beq": "黑E3:白可先扳一手,随后再扳粘。",
+"S0.Wfr.Bgr.Wer.Bgp": "黑G4:白可以刺,也可直接扳后扳粘。",
+"S0.Wfr.Bgr.Wer.Bgp.Wep.Beq.Wbp.Bbo.Wbq": "白B3:注意这里扳一手之后,黑若走虎,白可径直长出,在这一边粘住也大致相当。",
+"S0.Wfr.Bgr.Wer.Bgp.Wep.Beq.Wbp.Bbo.Wbq.Beo": "黑E5:黑若吃这一子,白就断打。",
+"S0.Wfr.Bgr.Wer.Bgp.Wep.Beq.Wbp.Bbo.Wbq.Bcn.Weo": "白E5:黑的外势因此无从施展。",
+"S1": "白点角之后,黑不必飞:可以单长,也可扳后连扳。黑若想走芈氏飞刀才飞;不想走就别飞,改选扳或长。",
+"S1.Bep": "黑E4:都一样,已经避开芈氏飞刀。",
+"S1.Beq.Wer.Bfr": "黑F2:这样的定式都是非常简明的变化。",
+"S1.Beq.Wer.Bfr.Wfq.Bep.Wgr.Bdr.Wfs.Bcr": "黑C2:单长可直接避开芈氏飞刀,不论白之后是爬、跳还是飞。",
+"S0.Wfr.Bgr.Wer.Bgp.Wep.Beq.Wbp.Bbo.Wbq.Beo.Wco": "白C5断打：黑若去吃一子，白就断打，从这一边出头。",
+"S0.Wfr.Bgr.Wer.Bgq.Wep.Beq.Wbp.Bbo.Wbq": "白B3粘：白先扳一下再粘上，这样定型没有问题。"
+}
+}

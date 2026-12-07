@@ -1,18 +1,18 @@
 """Before re-running the analysis of a group whose tree was corrected (treefix), keep the answers of the nodes that did not change.
 
-  python seed_part.py KEY [KEY ...] [--dry-run]
+  python seed_part.py KEY [KEY ...] [--dry-run] [--keep-region]
 
 Builds the corrected tree exactly as stageB will (build_tree + apply_treefix of D:\\tmp\\work\\orch2.py), compares it with
 the tree the current a2.json was made for (g_<group>.n.json) and writes <a2>.part for the new tree with the old answers
 of every branch node whose position, move and region are unchanged. analyze2.py resumes from that file and only asks
 KataGo the rest. Forced teacher move entries of children that no longer exist are removed. Nothing is written when
-the search region changed (then every query differs).
+the search region changed (then every query differs), unless --keep-region says the old answers are still good,
+e.g. when the region only grew by column T.
 """
 import copy
 import importlib.util
 import json
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -34,7 +34,7 @@ def main():
     keys = [a for a in sys.argv[1:] if not a.startswith('--')]
     idx = {g['key']: g for g in load_index()}
     import analyze2
-    from treesync import tree_fingerprint
+    from treesync import _idx, tree_fingerprint
     for key in keys:
         G = idx[key] if key in idx else {'work': 'D:/tmp/work', 'season': 1500387, 'name': key}   # a group name works too (after a regroup)
         o = load_orch(G['work'], G['season'])
@@ -48,7 +48,7 @@ def main():
         A = json.load(open(base + '.a2.json', encoding='utf-8'))
         meta = A.get('_meta', {})
         Rn = analyze2.region(Nn)
-        if Rn != meta.get('region'):
+        if Rn != meta.get('region') and '--keep-region' not in sys.argv:
             print(key, 'region changed %s -> %s: no seed, the whole group is analysed again' % (meta.get('region'), Rn))
             continue
         done = {}
@@ -66,10 +66,12 @@ def main():
                     def keep(m):
                         if not m.get('f'):
                             return True
-                        mt = re.fullmatch(r'([A-HJ-T])(\d{1,2})', m['m'])
-                        p = (19 - int(mt.group(2))) * analyze2.C + 'ABCDEFGHJKLMNOPQRST'.index(mt.group(1))
+                        p = _idx(m['m'])   # knows column T, which the row * 18 + col formula gets wrong
                         return (p, e.get('turn')) in kids
                     e['cand'] = [m for m in e['cand'] if keep(m)]
+                    # analyze2 looks at the first entry of a point: a few-visit one before the forced one made it ask again and add a second forced entry
+                    forced = {m['m'] for m in e['cand'] if m.get('f')}
+                    e['cand'] = [m for m in e['cand'] if m.get('f') or m['m'] not in forced]
                 done[q] = e
         part = {'tree_fp': tree_fingerprint(Nn), 'visits': meta.get('visits', [220, 100]), 'report_as': meta.get('report_as'), 'done': done}
         reused = len({q.split('_')[0] for q in done})
