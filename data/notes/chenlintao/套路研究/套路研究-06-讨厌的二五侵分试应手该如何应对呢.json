@@ -1,7 +1,7 @@
 {
 "_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
 "notes": {
-"S0": "二五侵分概览：四连星局面下白走二五侵分试应手，意在黑若顶住则白拆出。黑小飞最能破坏其意图；白若爬，黑可钉住占便宜，否则被白试到硬手会稍显被动。",
+"S0": "二五侵分概览：四连星局面下白走二五侵分试应手，意在黑若顶住则白拆出。黑小飞最能破坏其意图；白若爬，黑可钉住占便宜，否则被白试到应手会稍显被动。",
 "S0.Bpq.Wkq.Bnq": "黑O3：黑跳压制白时，白可抢先在左边进攻；黑若靠住，白也可直接夹击。",
 "S0.Bpq.Wkq.Bnq.Weq.Bfp.Whq": "白H3：这样黑步调偏慢，被二五侵分牵制；原本一手可夹到的位置，现在慢了一拍。",
 "S0.Bpr.Weq.Bfp.Wiq": "白J3：白有了长或挖的变化；黑若再夹击，白就可挖进来。",
@@ -42,7 +42,7 @@
 "S0.Bnq.Wqq.Bqp.Wrq.Bnr.Woq.Bop.Wpq.Bfo": "黑F5：这也是黑较满意的变化，白活得偏小；白必须粘，不粘则黑简单一扳，眼位就死。",
 "S0.Bnq.Wqq.Bqp.Wnr": "白O2：白若飞完再出去，大差不差。",
 "S0.Bnq.Wqq.Bqp.Wnr.Bpq": "黑Q3：与前图接近，差别很小。",
-"S0.Bnq.Wqq.Bqp.Wnr.Bpq.Wmq": "白N3：大致变化相同；黑若扳，黑还是逼住。",
+"S0.Bnq.Wqq.Bqp.Wnr.Bpq.Wmq": "白N3：大致变化相同；白若扳，黑还是逼住。",
 "S0.Bnq.Wqq.Bqp.Wnr.Bpq.Wmq.Bkq.Wnp.Blr.Wlp": "白M4：仍然这样走，这一头黑不用担心被冲断。",
 "S0.Bnq.Wqq.Bqp.Wnr.Bpq.Wmq.Bkq.Wnp.Blr.Wlp.Bjo.Wkp.Bjp.Wjq": "白K3：黑有可能吃住白棋；但老师说就算全吃掉，这头也没有多少棋。",
 "S0.Bnq.Wqq.Bqp.Woq": "白P3：白若再冲，黑可以反冲。",
@@ -51,7 +51,7 @@
 "S0.Bnq.Wqq.Bqp.Woq.Bpq.Wop.Blq.Wqr.Bpr.Wps": "白Q1：但总体黑轻轻松松处理好。",
 "S0.Bnq.Wqq.Bqp.Woq.Bpq.Wop.Blq.Wqr.Bpr.Wps.Bmo.Won.Bql": "黑R8：仍维持了对白的攻势。",
 "S1": "另一种出现方式：黑挂角后守回，白直接走二五侵分的变化。",
-"S1.Weq.Bfp": "黑F4：白若直接夹，黑夹后再一点，黑肯定顶住。",
+"S1.Weq.Bfp": "黑F4：白若直接夹，黑反夹后白再一点，黑肯定顶住。",
 "S1.Weq.Bfp.Wiq.Bkq.Wor.Bpq": "黑Q3：不给白那么多借用，这就是白二五侵分的意图。",
 "S2": "补充：二五侵分在其他局面下的运用，本系列视频中尚未专门讲过。",
 "S2.Bpq.Wdp.Bnc.Wqo.Bnp": "黑O4：这一招同样属于试应手，看对方如何应。",
