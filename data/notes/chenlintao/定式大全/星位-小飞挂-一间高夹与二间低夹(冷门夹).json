@@ -28,7 +28,7 @@
 "Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgq.Wgr.Beq.Wfp.Ber.Wjp": "白K4：白棋走到外面后，黑棋仍须先尖上面，次序不能颠倒。",
 "Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo": "黑G5先尖上再尖下：次序必须是先上后下，颠倒了就没有这个手段。",
 "Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo.Wfn": "白F6：白棋在F5上方向上长一步;老师接着说,黑棋先尖上之后,仍留有再尖下面的手段。",
-"Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo.Wfn.Bgq.Wgr.Bfp": "黑F4打劫：这里可能出现很大的劫争，双方都不容易把握局部。",
+"Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo.Wfn.Bgq.Wgr.Bfp": "黑F4：切开F3与F5。这里可能出现很大的劫争，双方都不容易把握局部。",
 "Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo.Wfn.Bgq.Wgr.Bfp.Wep.Beq": "黑E3：这个劫黑棋的负担稍重一些，双方都难以掌握。",
 "Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo.Wfn.Bgq.Wgr.Bfp.Wep.Beq.Wgp": "白G4：白棋提劫之后是铁厚的形状，所以劫对黑棋偏重，局部双方都难把握。",
 "Bhp.Wfo.Bdn.Wdr.Bcq.Whr.Bgo.Wfn.Bgq.Wgr.Beq.Wfp.Ber": "黑E2：这样走仍是白棋更主动。",
