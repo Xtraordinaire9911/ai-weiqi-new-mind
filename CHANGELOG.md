@@ -12,9 +12,9 @@ The planned next version (0.3.0 in Semantic Versioning). This section is not a r
 
 ### 新增 / Added
 
-- 英文界面:桌面版左栏顶部、手机版“更多”里可切换 中文 / English,按钮、提示、组名和逐手讲解都有英文版,围棋术语统一用一份对照表(定式 joseki、星位 star point、三三 3-3 point、小飞挂 small knight approach、夹击 pincer、征子 ladder、引征 ladder breaker 等),英文译文由两人独立抽样审校。README 和左栏写明两位讲解老师的段位与荣誉。
+- 英文界面:桌面版左栏顶部、手机版“☰ 定式目录”里可切换 中文 / English,按钮、提示、组名和逐手讲解都有英文版,围棋术语统一用一份对照表(定式 joseki、星位 star point、三三 3-3 point、小飞挂 small knight approach、夹击 pincer、征子 ladder、引征 ladder breaker 等),英文译文已全部通读,有疑问的由第二人复核。README 和左栏写明两位讲解老师的段位与荣誉。
 
-  English interface: a 中文 / English switch at the top of the left panel (under 更多 on a phone). Buttons, hints, group names and the per move notes all have an English version, Go terms follow one glossary (joseki, star point, 3-3 point, small knight approach, pincer, ladder, ladder breaker and so on), and a sample of the English text was checked by two independent reviewers. The README and the left panel give both teachers' ranks and titles.
+  English interface: a 中文 / English switch at the top of the left panel (in the ☰ 定式目录 drawer on a phone). Buttons, hints, group names and the per move notes all have an English version, Go terms follow one glossary (joseki, star point, 3-3 point, small knight approach, pincer, ladder, ladder breaker and so on), and all of the English text was read through, with a second reader on every doubtful entry. The README and the left panel give both teachers' ranks and titles.
 
 - 逐手讲解:陈林涛三个系列和胡耀宇一课中老师讲到的着法,配有我们自己写的简短说明(没有可靠依据的留空),按手数逐步给出理由,不再只显示“讲解文字已省略”。老师原话仍只在私有数据里。
 
@@ -24,15 +24,27 @@ The planned next version (0.3.0 in Semantic Versioning). This section is not a r
 
   New lesson: 胡耀宇's 芈氏飞刀, listed between 定式大全 and 套路研究, with named start positions and key points.
 
-- 征子演示:从变化开头就提示这条变化里有几处征子,按“演示征子”后用半透明粉色子画出被征方的逃跑路线直到边线。引征按局面判断,实战里真的走出来的短征子也会识别,没走完的征子一直可以演示。
+- 征子演示:只显示会影响选择的征子,也就是远处有没有子会改变结果、从而影响选哪个变化的征子;死在近处边角的不再列出。变化开头就有提示,按“演示征子”后用半透明粉色子画出逃跑路线。
 
-  Ladder display: from the start of a branch the viewer says how many ladders the line contains, and 演示征子 draws the escape path of the chased stones in translucent pink up to the edge. Ladder breakers are judged from the position, short ladders that are actually played are detected, and a ladder that is still pending can be shown for as long as it matters.
+  Ladder display: only ladders that matter to the choice are shown, meaning those where a distant stone changes the result and so the branch to pick. Ladders that end in the nearby corner or side are no longer listed. The hint appears from the start of a branch, and 演示征子 draws the escape path in translucent pink.
 
 - 切换语言或刷新页面后停留在原来的组、原来的变化和手数,演示征子和训练模式的开关也保留(网址里记下组和局面)。
 
   Switching the language or reloading the page keeps the same group, branch and move, and keeps 演示征子 and training mode on if they were on (the group and position are kept in the address).
 
 ### 修复 / Fixed
+
+- 棋盘下方手顺的编号、棋子上的数字和“第N手”现在一致,起手局面和脱先不再占号。
+
+  The numbers in the move path, on the stones and in the move line now agree; start positions and tenuki no longer use up a number.
+
+- 中文讲解又复核了一轮,改正数百处黑白说反、招法名称不对等错误,并补写 776 手。
+
+  The Chinese notes were reviewed again: several hundred mistakes such as swapped colours and wrong move names are fixed, and 776 more moves have a note.
+
+- 打包的网站补上了英文和征子需要的文件。
+
+  The packaged site now includes the files that English and the ladders need.
 
 - 手机上找不到左栏:以前要先点“更多”再点“目录”。现在顶部一直有“☰ 定式目录”按钮和当前组名,点开是整屏高的抽屉,语言、老师、搜索、全部分组、版本和算力都在里面,返回键、点外面或 ✕ 都能关闭。横屏补上了说明条、手顺和当前手数;触摸屏上的说明改成“长按 / 点一下”;长按出现的说明框不再被棋盘挡住。棋子上的数字重新居中。
 
