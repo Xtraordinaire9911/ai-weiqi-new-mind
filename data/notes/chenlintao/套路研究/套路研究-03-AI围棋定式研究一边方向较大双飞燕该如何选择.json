@@ -98,6 +98,18 @@
 "Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bdo.Wep": "白E4粘：黑D5冲，白粘住，接着黑B3扳，是正常定式的次序。",
 "Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bdo.Wep.Bbq.Wdr": "白D2虎：黑B3扳时，白以虎应对，黑会再打一手。",
 "Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bdo.Wep.Bbq.Wdr.Bcr": "黑C2打吃：白虎之后黑打吃C3，白只要粘住即可。",
-"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bdo.Wep.Bbq.Wdr.Bcr.Wdq": "白D3粘：黑打吃，白粘住；黑若也粘，白就能舒服地拆边。"
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bdo.Wep.Bbq.Wdr.Bcr.Wdq": "白D3粘：黑打吃，白粘住；黑若也粘，白就能舒服地拆边。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo": "黑Q5长：右下白点三三后R4爬，黑沿四路向上长一路。这个反手点角的次序现在很常见。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bdo.Wep.Bbq.Wdr.Bcr.Wdq.Bbr.Wiq.Bgp.Whp.Bgo.Wgq.Bfn": "黑F6：黑从右边贴住E6，利用白这里的弱点，白暂时只能忍让。不过白限制下边的目的已经达到。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bnc": "黑O17：左下白F4靠住，黑脱先，到右上从Q16飞守角。白可以在G3外扳继续走。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bnc.Wgq.Bdo.Weo.Bdq.Wep.Bbq.Wcr.Bbr": "黑B2：白C2立下，黑从二路挡住。看似和正常定式差不多，白其实更厚、目更多，抵得上一手棋。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wfp.Bgp.Weq.Bfo.Wep.Bgq": "黑G3粘：黑抢着把F3、G4接在一起，不让白拆过来。白补活就舒服，建议直接做眼。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wdq.Biq.Wdk.Bem.Whp": "白H4点：黑普通拆到J3，白抢到D9的夹击后，再点进F3和J3之间，下一步F4靠。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wdq.Biq.Wdk.Bem.Whp.Bhq.Wfp.Bcl.Wck.Bgm.Wgp": "白G4：黑G7跳，白把F4和H4连成一排，补好断点，压住下边的黑F3、H3。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wdq.Biq.Wdk.Bem.Whp.Bhq.Wfp.Bcl.Wck.Bgm.Wgp.Ber": "黑E2尖：白G4连好上面，黑从F3向左下尖，补下边的眼位。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wdq.Biq.Wdk.Bem.Whp.Bhq.Wfp.Bcl.Wck.Bgm.Wgp.Ber.Wjo": "白K5飞：黑下边补活，白从H4往右飞出。之后全看中盘战斗，适合计算力强的人。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wdq.Bgp.Wiq.Bgn.Who.Bgo.Wer.Bkq.Wkp.Blp.Wjp.Blq": "黑M3粘：白抢先在这头靠压，黑把L3和M4接住，白得以回头从左边E7冲出，白较主动。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bcp.Wcq.Bco.Wdq.Bgp.Wiq.Bgn.Who.Bgo.Wer.Bkq.Wkp.Blp.Wjp.Blq.Wem.Bdl.Wel.Bdk.Wek.Bdj.Whm.Bhn.Wim.Bgm.Wgl.Bhq.Wir": "白J2：黑H3靠是小手筋，白立下不去断，下边留有后门。战斗很复杂，白还算安心。",
+"Bpd.Wdp.Bpp.Wdd.Bfq.Wqq.Bpq.Wqp.Bpo.Wrn.Bcn.Wdn.Bdm.Wen.Bco.Wcp.Bgp.Weq.Bem.Wfp.Bfo.Wep.Bfm.Wgq.Bhq.Wfr.Bcf.Wfc.Bef.Wcj.Bch": "黑C12跳：黑从C14逼近白C10。白仍有飞刺和出头，黑难以攻击，布局到这里白算成功。"
 }
 }

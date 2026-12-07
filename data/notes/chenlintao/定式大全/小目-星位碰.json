@@ -100,6 +100,25 @@
 "Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Wdm.Beo.Wfo.Bfp.Wer.Bfq.Wiq.Bhp.Wip.Bho.Wio": "白J5：白连着压缩黑两下之后，另一头还有一连串弃子手筋。",
 "Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Wdm.Beo.Wfo.Bfp.Wer.Bhp.Wco": "白C5断：断了以后白一边可以跳出，一边威胁吃角，黑只能紧气。",
 "Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bhp.Whr": "白H2：如果这一头是黑子，白可以稳一点在此蹲住。",
-"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bhp.Wfr.Bgq.Wdr.Bcr.Wiq.Bgr.Weo": "白E5：白先点一下再出来战斗，次序好，不给黑转换的机会。"
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bhp.Wfr.Bgq.Wdr.Bcr.Wiq.Bgr.Weo": "白E5：白先点一下再出来战斗，次序好，不给黑转换的机会。",
+"Bcp.Wdp.Bdq.Weq.Bcq.Wdo.Ber": "黑E2扳：白E3扳住D3的头，黑从二路扳出。形状近似三三被尖冲，黑不必往左爬，这样比较满意。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Weo": "白E5拐：黑G3点在棋形要点上，白从E4拐到D5右边，黑会跟着长得更壮，所以白不如考虑转身。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Wdm.Beo.Wfo.Ber.Wci": "白C11：黑E2冷静地从下边渡过。白转身到左边，和D7呼应，换了方向。",
+"Bcp.Wdp.Bdq.Weq.Bdo.Wep.Bcq.Wfn.Bgq.Wdm.Beo.Wfo.Bfp.Wer.Bfq.Wiq.Bhp.Wip": "白J4长：白J3夹击后，黑H4出头，白跟着往上长。黑出头被压缩，白左边还有弃子手筋，白好。",
+"Bcp.Wdp.Bdq.Weq.Bep.Wdo.Bfq.Wer.Bcq.Wfp.Beo.Wgq.Bfo.Wfr": "白F2提：吃掉F3，黑换得E5、F5走到外面。黑要有配合才可以考虑，比如左边有中国流的子。",
+"Bcp.Wdp.Bdq.Weq.Bep.Wdo.Bfq.Wer.Bcq.Wfr": "白F2拐：从E2拐住F3，使它只剩两气。黑没有配合就有点危险；有配合，白可能改为弃子。",
+"Bcp.Wdp.Bdq.Weq.Bep.Wdo.Bfq.Wer.Bcq.Wfr.Beo.Wco.Bdn.Wbo.Bcn.Wgq.Bbn.Wpp": "白Q4：黑B6围住左边，白脱先到右下占星位。",
+"Bcp.Wdp.Bdo.Wcq.Bbq.Wco.Bbp.Wcn.Bdn.Wcm.Bdm.Wcl.Bdq.Wep.Bgp.Wcr.Beq.Weo": "白E5长：黑G4远远罩过来，下得比较飘，白从E4贴着D5往外长出。",
+"Bcp.Wdp.Bdo.Wcq.Bbq.Wco.Bbp.Wcn.Bdn.Wcm.Bdm.Wcl.Bdq.Wep.Bgp.Wcr.Beq.Weo.Bfp.Wfn": "白F6尖：黑F4挡住，白从E5斜着走出中央，和角上黑棋形成转换。战斗正常是白有利。",
+"Bcp.Wdp.Bdo.Wcq.Bbq.Wdq.Bbo": "黑B5虎：白D3粘住，黑补B3与C4之间的断点。左边有中国流的子时，黑这个形状也还可以。",
+"Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq": "白B3立：黑C2打吃C3，白立到二路。黑这样断打不成立，就算征子有利，白也有弃子的办法。",
+"Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Wdr.Beq.Wer.Bfq.Wbr.Bgp": "黑G4尖：从F3斜出罩住D4、E4。白弃掉这几子，以后有利用也能引征，黑不太满意。",
+"Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq": "白E3打吃：从E4拐下打吃D3。黑C5只顾接自己，白征子不利就直接吃下边，黑不行。",
+"Bcp.Wdp.Bdo.Wcq.Bdq.Wep.Bcr.Wbq.Bco.Weq.Bdr.Wbr": "白B2拐：贴住C2收气，黑D2逃不掉，只能滚打弃子。白形虽笨，黑实空损失太大。",
+"Bcp.Wdp.Bdo.Wcq.Bco.Wdq": "白D3粘：把C3和D4接好，角完全归白。黑C5粘得太小，普通配合不足以补偿这个大角。",
+"Bcp.Wdp.Bdo.Wcq.Bco.Wdq.Bfo": "黑F5跳：丢掉角后从D5往右跳，想靠外面得到补偿。角太大，一般黑还是非常亏。",
+"Bcp.Wdp.Bco.Wdo.Bdq.Weq": "白E3扳：黑D3顶进来，白从D4扳住它的头，这样就还原成小雪崩的形状。",
+"Bcp.Wdp.Bco.Wdo.Bdn.Wcq": "白C3扳：黑D6扳在上边一头，白就从D4扳到C4下面，抢进角里。",
+"Bcp.Wdp.Bco.Wdo.Bdn.Wcq.Bcm.Wdq": "白D3粘：补好C3和D4的断点，角归白。黑让出角只走上边，一般不建议，要看实战特殊情况。"
 }
 }

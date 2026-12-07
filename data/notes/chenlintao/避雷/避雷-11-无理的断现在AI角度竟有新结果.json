@@ -35,6 +35,7 @@
 "S0.Wpd.Bdd.Wpp.Bfc.Wfr.Bcr.Wbq.Bbr.Wbp.Bfq.Wgq.Bgp.Wco.Bgr.Whq.Bes": "黑E1：白也可满意，但操作难度大：黑实地到手，白棋还没处理好。看个人风格，讲解者自己可能不会选白。",
 "S0.Wpd.Bdd.Wpp.Bfc.Wfr.Bcr.Wbq.Bbr.Wep": "白E4：只能选择打后再长。",
 "S0.Wpd.Bdd.Wpp.Bfc.Wfr.Bcr.Wbq.Bbr.Wep.Bfq.Wgq.Bfp.Weo": "白E5：弃子；黑若吃白就夹住，白还行；黑若拐则转换。",
-"S0.Wpd.Bdd.Wpp.Bfc.Wfr.Bcr.Wbq.Bbr.Wep.Bfq.Wgq.Bfp.Weo.Bgp.Wbp": "白B4：白征子不利时这样走；征子有利当然也可，但那时对方会补回去。"
+"S0.Wpd.Bdd.Wpp.Bfc.Wfr.Bcr.Wbq.Bbr.Wep.Bfq.Wgq.Bfp.Weo.Bgp.Wbp": "白B4：白征子不利时这样走；征子有利当然也可，但那时对方会补回去。",
+"S0.Wbp.Bep.Wfr.Bbq": "黑B3断打：切开B4，打吃C3、D3。白吃一边、黑吃角，形成转换，大致五五开，黑略好。"
 }
 }

@@ -76,6 +76,12 @@
 "Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bnp": "黑O4:现在还早,这里只是推荐一个套路。",
 "Bqd.Wdp.Bpq.Wdd.Bnd.Wqo.Bnp.Wpk": "白Q9:黑补一手时,白可坚定地拆一手。",
 "S0.Wlo.Blp.Wko.Bmp.Wpj": "白Q10拆：黑走了N4，白就不必再挂，先拆过来。",
-"S0.Wlo.Blp.Wko.Bmp.Wpj.Bfc.Whp.Bhq.Wip.Biq.Wkp.Bkq": "黑L3挡：黑若挡住，被白在K5打一下，也没什么办法。"
+"S0.Wlo.Blp.Wko.Bmp.Wpj.Bfc.Whp.Bhq.Wip.Biq.Wkp.Bkq": "黑L3挡：黑若挡住，被白在K5打一下，也没什么办法。",
+"S0.Wlo.Bnn.Wlq.Bpj.Woq": "白P3靠：黑Q10补右边，白靠住Q3，从下边搜角。黑要扳下来应，其实并不好走。",
+"S0.Wlo.Bnn.Wlq.Bpj.Woq.Bnq.Wpp.Bpr.Wor": "白P2：黑Q2立，白先往二路长。次序不对，应该先断在R3，否则P3、P2两子会先死。",
+"S0.Wlo.Bnn.Wlq.Bpj.Woq.Bnq.Wpp.Bpr.Wor.Bop": "黑P4断：黑趁机把Q4与P3切开，P3、P2只剩两气要先死。可见白应先断R3。",
+"S0.Wlo.Bnn.Wlq.Bpj.Woq.Bnq.Wpp.Bpr.Wqq.Brq.Wor.Bqr": "黑R2提：白先断了R3，黑把它吃掉。角虽拿住，黑形却别扭，还是不太好。",
+"Bqd": "黑R16：新摆一个开局来作对比，黑先占右上小目。",
+"Bqd.Wdp.Bpq": "黑Q3：白占左下星位，黑再占右下小目，与右上R16一起构成右边布局。"
 }
 }

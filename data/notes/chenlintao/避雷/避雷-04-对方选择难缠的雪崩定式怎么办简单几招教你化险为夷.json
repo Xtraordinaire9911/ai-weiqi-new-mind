@@ -54,6 +54,8 @@
 "S0.Bfq.Wfp.Bgp.Wcq.Bbp.Wcr.Bbo.Wgq.Bhq.Wgr.Bgo": "黑G5：黑弃掉三子的下法。",
 "S0.Bfq.Wfp.Bgp.Wcq.Bbp.Wcr.Bbo.Wgq.Bhq.Wgr.Bgo.Wfr": "白F2：黑这样弃三子，是白占便宜。",
 "S0.Bfq.Wfp.Bgp.Wcq.Bbp.Wcr.Bbo.Wgq.Bhq.Wgr.Bgo.Wfr.Bcn": "黑C6：黑外势虽然还算厚，但白实地拿得很多，所以雪崩整体不推荐。",
-"S1": "此局面是白高挂、黑托、白顶的特殊图，现代基本不用，结论同样是不推荐。"
+"S1": "此局面是白高挂、黑托、白顶的特殊图，现代基本不用，结论同样是不推荐。",
+"S0.Bfq.Wfp.Bgp.Wcq.Bbp.Wcr.Bbq.Wgq.Bdr": "黑D2挡：白外拐，黑以前只能往下挡住C2，把角里两子逼到两气。变化复杂，不太推荐。",
+"S0.Bfp.Wcq.Bbp.Wcr.Bbo.Wcn.Bfo.Wen.Bdr": "黑D2挡：白长到E6，黑照样在角里挡住C2，进入战斗定式，黑不会差。"
 }
 }

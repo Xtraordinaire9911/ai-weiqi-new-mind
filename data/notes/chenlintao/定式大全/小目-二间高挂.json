@@ -99,6 +99,26 @@
 "S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp": "白B4打吃：黑夹后白先打吃再粘住，变化复杂，需要计算力。",
 "S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo.Weq.Ber.Wfq.Bbp.Wen": "白E6打吃：黑不跑就会被提掉，跑出来又要被挡下。",
 "S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo.Weq.Ber.Wfq.Bbp.Wen.Bfo.Wbq.Bfr.Whq.Bap": "黑A4立：黑立下吃角比较好，不过白外面的利用也很多。",
-"S0.Bfo.Wdp.Bdo.Weo.Ben.Wep.Bco.Wcq.Bbq.Wbr": "白B2连扳：黑若征子不利，白就有连扳的可能。"
+"S0.Bfo.Wdp.Bdo.Weo.Ben.Wep.Bco.Wcq.Bbq.Wbr": "白B2连扳：黑若征子不利，白就有连扳的可能。",
+"S1": "左下只留黑C4小目：撤掉二间高挂的F4，重新比较白E4高挂、D4碰和Q4先占右下几种走法。",
+"S0.Bhq.Wdp.Bcq.Wdn.Bdo.Weo.Bco": "黑C5粘：D5被打吃，黑接回C4。黑往里长走成这样，右边H3一子位置很怪，不太满意。",
+"S0.Bhq.Wdp.Bdq.Wco.Bbp.Wbo.Beq.Wep.Bfq.Wgp.Bgq.Wdk": "白D9拆：下面白已连成一排，白再到左边拆开，两边都走到了，白更舒服。",
+"S0.Bhq.Wdo.Bdp.Wep.Bco": "黑C5：白D5飞压后E4挡，黑从角里先贴一下D5。角上很舒服，外面再作战也不怕。",
+"S0.Bfo.Wdp.Bdo.Weo.Ben.Wep.Bco.Wcq.Bbq.Wcr.Bfn.Whp.Bdj": "黑D10：白H4补好下边，黑到左边拆。黑扳外面走成这样，还是白更舒服。",
+"S0.Bfo.Wdp.Bdo.Weo.Ben.Wep.Bco.Wcq.Bbq.Wbr.Bcr.Wdq.Bar.Wfn.Bgo": "黑G5长：F5被打吃，黑向右逃出。战斗很乱也勉强，白简单处理就满意，黑不推荐这样下。",
+"S0.Bfo.Wdq.Bdp.Wep.Beo.Wcq.Bgp.Wfr.Bgr.Wgq.Bhq.Wfq.Bgo": "黑G5粘：黑把F5和G4接上补断点。白已经简单拿住角地，大同小异，白可以接受。",
+"S0.Bfo.Weo.Bep": "黑E4断：黑切开F4和E5。等于黑先单关跳、白碰、黑扳、白硬断，所以白E5扳过分。",
+"S1.Wpp": "白Q4：白先占右下角，是用手割来想：假设黑E4单关跳守角，白再碰上去硬断，肯定过分。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo": "黑E5：白D5长，黑从E4往上打出来。白随后断E3，黑即使吃角，外面也太重。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo.Weq.Ber": "黑E2打吃：白E3断，黑从二路打住它。也许能吃角，但外面E4、E5很重，跑不跑都难受。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bep.Wdo.Beo.Weq.Ber.Wfq.Bbp.Wen.Bfo.Wbq.Bfr.Whq.Bap.Wco.Baq.Wbs.Bar": "黑A2立：黑在一路立下吃角，可目数不大。白外面利用多，两边好走，黑中间偏重，推荐白。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp.Bco.Wbq.Bfr.Wfq.Ber.Wcn.Bbo.Wdo.Bbn.Wcm": "白C7长：黑B6爬，白沿三路往上长一路，把左边黑棋封在里面，黑还要回手补棋。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp.Bco.Wbq.Bfr.Wfq.Ber.Wcn.Bbo.Wdo.Bbn.Wcm.Bcs.Wck.Bbm.Wbl": "白B8扳：黑B7爬一下，白在前面扳住。黑借此留下断点再补回角，白补棋可补得很飘逸。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp.Bco.Wbq.Bfr.Wfq.Ber.Wcn.Bbo.Wdo.Bbn.Wcm.Bcs": "黑C1扳：白C7封住外面，黑补下边，从一路扳住C2，收紧角里四颗白子，让它们只剩两气。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp.Bco.Wbq.Bfr.Wfq.Bgr.Wep.Bbo.Wer": "白E2：黑单长，白有粘的好手，再插到D2、F2中间。两边虽都能活，黑却比白重得多。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bdr.Wcr.Bbr.Wbp.Bco.Wbq.Bfr.Wfq.Bgr.Wep.Bbo.Wer.Bes.Weq.Bds.Wfs.Bgs": "黑G1提：黑提掉F1一子，黑棋勉强都能安顿。白活得虽小，可外面黑更重，基本就是这样。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bep.Wdo.Beq.Weo.Bbq.Wcr.Bbr.Wco.Bbp.Wfq.Bdr": "黑D2打吃：黑从下边打住C3、C2，角归黑。但地方偏小，白外面完整又厚，白满意。",
+"S0.Bpd.Wcq.Bdq.Wdp.Bep.Wdo.Beq.Weo.Bbq.Wcr.Bbr.Wco.Bbp.Wfq": "白F3：黑B4补左边，白从F4往下长，堵住E3向右的出路，黑三子只剩两气。",
+"S0.Bpd.Wcq.Bdq": "黑D3扳：黑脱先后白C3托角，黑从下边扳住它，白随即D4断，局面变复杂。"
 }
 }

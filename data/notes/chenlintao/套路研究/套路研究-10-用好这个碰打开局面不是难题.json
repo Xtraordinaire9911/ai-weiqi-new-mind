@@ -103,6 +103,19 @@
 "S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn": "白Q6打吃：白接连打吃，把黑打起来，是这里的基本形。",
 "S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn.Boo.Wnp.Bmp.Wno": "白O5：黑N4单打，白也不怕，断到这边即可。",
 "S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Bln": "黑M6扳：黑长过后再扳，有点过分，白直接站出来就行。",
-"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wmq.Bpr.Wlp.Bnp.Wjq.Biq.Wjr.Bjn": "黑K6：黑若补外面，白先手做活，再转去补左边，白稍满意。"
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wmq.Bpr.Wlp.Bnp.Wjq.Biq.Wjr.Bjn": "黑K6：黑若补外面，白先手做活，再转去补左边，白稍满意。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wpr.Boq.Wmq.Bnp.Wor.Bnr": "黑O2挡：白P2先爬一下，黑从O3往下立，把它挡住，双方接着拼气。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wpr.Boq.Wmq.Bnp.Wor.Bnr.Wmr": "白N2：紧在O2左边，从外侧收黑气；黑只能跟着收气，却吃不掉白棋。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wmq.Bpr.Wlp.Bnp.Wjq.Biq.Wjr.Bir": "黑J2挡：K2伸到二路，黑强行拦住；可黑自己外面破碎，用强难以成立。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Brr.Wkp.Bjp.Wmq.Bkq.Wpr.Boq.Wnr": "白O2：从下面紧住O3一串，黑只剩两气又冲不出去，若硬反击，角上要死光。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Bpr.Wro.Brr.Wkm.Bkq": "黑L3飞：白L5只剩一口气，黑不急着提，飞下来把下边连成一片。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo.Wmn.Blo.Wqq.Brq.Wln.Bkn.Wko.Bjo.Wqr.Bpr.Wro.Brr.Wkm.Bkp": "黑L4提：把L5提掉，左右黑子连上；黑角地还行，但白利用了上边，效率更高。",
+"S0.Wpp.Bpq.Wqo.Bop.Wpo.Brp.Woo.Bno.Wnn.Bmo": "黑N5长：白O6扳头，黑从O5往左长出；接下来若还想扳，就过分了。",
+"S0.Wpp.Bpq.Wqo.Bpo.Wop.Boq.Wrp.Bqq.Wpn.Bro.Wqn.Brn.Wrm.Brq": "黑S3打吃：从下面吃住S4，只得一点官子；白外面借此加厚，黑效率一般。",
+"S0.Wpp.Bqo.Wqq.Bpo.Wpq.Bop.Wnr.Bmr.Wor": "白P2粘：把O2连回角里，黑想硬杀也杀不掉，白在局部活好，比较舒服。",
+"S0.Wpp.Bpo.Wqq.Bop.Wpq.Bro.Wnr.Bmr.Wor.Bmq.Wrp.Bqo": "黑R5粘：S4打吃R4，黑接成一片；白这样硬活不是不行，但不如弃子简明。",
+"S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn.Boo.Wnp": "白O4长：P4、Q4被打吃，白往左长出，走到这里是基本形。",
+"S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn.Boo.Wnp.Bqn.Wno.Bro.Wmq.Bmr.Wlr.Blq.Wmp.Bnr": "黑O2粘：黑把N2接回O3，下边被限制住；白已转到更大的方向，比较舒服。",
+"S0.Wpp.Bpo.Wqq.Bpq.Wop.Boq.Wqo.Brp.Wpn.Boo.Wnp.Bmp.Wno.Bon": "黑P6长：O5断打P5、Q5，黑往上长出；白不怕，接着拐吃下边是先手。"
 }
 }

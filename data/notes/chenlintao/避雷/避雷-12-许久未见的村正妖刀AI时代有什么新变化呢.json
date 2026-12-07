@@ -57,6 +57,20 @@
 "S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq": "白O3挂角：手割对比时，相当于黑占星位，白来小飞挂。",
 "S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn": "黑R6小飞：手割对比中，白挂角后黑以小飞应。",
 "S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn.Wno": "白O5跳：手割对比中，黑小飞应之后白向上跳。",
-"S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn.Wno.Bpr.Wpl.Bmp.Wnp.Bon.Woo.Bpo": "黑Q5顶：手割对比中，白冲一手，黑在此顶住，随后黑脱先。"
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn.Wno.Bpr.Wpl.Bmp.Wnp.Bon.Woo.Bpo": "黑Q5顶：手割对比中，白冲一手，黑在此顶住，随后黑脱先。",
+"S5.Bgp.Wfq.Bfp.Wgq": "白G3爬：黑在上面压，白沿三路爬一手，之后再托退或脱先都行。",
+"S4.Ben.Wep": "白E4退：黑E6扳后白退回一手。靠上去本身已先亏，退算是亏得少的一种。",
+"S4.Ben.Wdp.Bfo.Wep.Bcn.Wfn": "白F6断：白粘成方方一团后，切断E6与F5作战。过去很难接受，AI也认为黑明显稍好。",
+"S4.Ben.Wep.Bfn.Wdn": "白D6断：黑F6长，白切开D5与E6作战。黑要好一些，但白勉强能下。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wdn.Bcn.Wdm.Bfr.Wgr.Bdr": "黑D2打吃：黑从二路打吃D3，把角上的白子简明吃掉。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wdn.Bcn.Wdm.Bfr.Wgr.Bdr.Wfs.Ber.Wgq": "白G3粘：黑E2接上F2，白也把F3与G2连好，补住外面的断点。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wdn": "白D6断：两种走法之一，白不在角上扳，直接切开D5与E6。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn.Wno.Bpr.Wpl.Bmp.Wnp.Bon": "黑P6：把妖刀的图搬到右下手割，黑先在N4刺一下，再从R6跳到这里，等白来冲。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn.Wno.Bpr.Wpl.Bmp.Wnp.Bon.Woo.Bpo.Wpm.Bqf.Wor.Boq.Wpq.Bqq": "黑R3提：手割图中，白挤进Q3交换，黑从三路把这一子提掉。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wer.Bdr.Wfr.Bcq.Wdn.Bcn.Wdm.Bnc.Wnq.Bqn.Wno.Bpr.Wpl.Bmp.Wnp.Bon.Woo.Bpo.Wpm.Bqf.Wor.Boq.Wpq.Bqq.Wnr.Bop": "黑P4粘：黑接通P3与Q4，手割还原完成。局部白多一手却没有多得，效率偏低。",
+"S3.Bdp.Wfq.Bep.Wfp": "白F4粘：黑E4长出，白把F3与F5接上，同时挡住E4和G4的联络。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wdn.Bcn.Wdm": "白D7粘：黑C6打吃D6，白把它与D8接上。",
+"S3.Bdp.Wfq.Bep.Wfp.Beq.Wdn.Bcn.Wdm.Bfr.Wgr.Bdr.Wfs.Ber": "黑E2粘：白F1打吃，黑把F2接回。角上实空特别多，这里的价值很大。",
+"S5.Bgp.Wco.Bcn": "黑C6扳：白C5托，黑扳住，有还原托退定式的意思；黑之后还能尖、虎，选择很多。"
 }
 }

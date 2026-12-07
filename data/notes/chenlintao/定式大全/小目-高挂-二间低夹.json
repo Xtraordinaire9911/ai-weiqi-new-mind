@@ -117,6 +117,18 @@
 "Bhq.Wdn.Bcn.Wdm.Bcm.Wdl": "白D8长：黑爬一般不太好，白简单长就可以满意。",
 "Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wdm.Bem.Wbo": "白B5：黑在外面再压之后，白转到角上，大致会形成打劫。",
 "Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wbo.Bgo.Wbp.Bdr.Wer.Bbr.Wgr.Bgq.Wbq.Bcr.Wfr.Bhr.Wgp.Bhp.Wfo.Bcn.Wfn.Bco.Wem.Bcm": "黑C7：白去夹击下面，黑再从这里杀出来，结果黑不错。",
-"Bhq.Wdn.Beq.Wfq.Bdq.Wfp": "白F4：等于黑托退以后又夹击，黑这样走有点过凶。"
+"Bhq.Wdn.Beq.Wfq.Bdq.Wfp": "白F4：等于黑托退以后又夹击，黑这样走有点过凶。",
+"Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wbo.Bgo.Wbp.Bdr.Wer.Bbr.Wfo.Bfn.Wgp.Bho.Wds.Bcr.Whp.Bip": "黑J4挡：白H4冲，黑硬挡住。白断就打吃，下面虽能活，左边两子棋筋却保不住，黑满意。",
+"Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wdm.Bem.Wbo.Bgo": "黑G5跳：黑压过上边，再从E5跳到G5，封住E4、F4的头。角上大致会成打劫。",
+"Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wdm.Bem.Wbo.Bgo.Wdq.Bcq": "黑C3长：白D3下来收气，黑从C4往下长，顶住D3延气。",
+"Bhq.Wdn.Beo.Wdo.Bdp.Wfp.Ben.Wdm.Bem.Wbo.Bgo.Wdq.Bcq.Wdr.Bcr": "黑C2立：白D2跟着下来，黑再立到二路延气。角上不必拼劫，弃掉换外面的厚势也行。",
+"Bhq.Wcq.Bdq.Wdp.Bcr": "黑C2打吃：白D4断，黑扳在下面打吃C3。这以前算小骗招，白弃角轻灵走到外面就好。",
+"Bhq.Wcq.Bdq.Wdp.Bcr.Wbq.Bbp.Wdr": "白D2断：黑B4挡住，白切断C2与D3，打吃D3，直接在角上求活。",
+"Bhq.Wcq.Bdq.Wdp.Bcr.Wbq.Bbp.Wdr.Beq.Wbr": "白B2打吃：黑E3长出，白从角里打吃C2，把角活好。黑分成两块，总有一块没活，黑不对。",
+"Bhq.Wgo.Bdq.Weq.Bcn": "黑C6跳：白E3挡，黑从C4向上跳。等于小飞挂后尖顶再跳，而白先飞了G5，大致两分。",
+"Bhq.Wgo.Bho.Whn.Bio.Wgp.Bdq": "黑D3尖：黑H5、J5靠出去之后，回头尖在D3补角。外面让白先走，成复杂战斗。",
+"Bhq.Wdm.Beo.Wfo.Ben.Wdp.Bcn.Wcq.Bco.Whp.Biq": "黑J3长：白H4压住H3，黑沿三路长出。白接着把角补活，黑这样走没什么收获，白稍有利。",
+"Bhq.Wpd.Bdn": "黑D6飞：白脱先占Q16，黑从C4飞起来罩住E4。白再来托角已不舒服，所以高挂被夹一般不脱先。",
+"Bhq.Wpd.Bdn.Wcq.Bbq.Wdq": "白D3长：黑B3扳，白把C3往右长。角上虽然破了点空，却没有根，整块反被牵制受攻。"
 }
 }

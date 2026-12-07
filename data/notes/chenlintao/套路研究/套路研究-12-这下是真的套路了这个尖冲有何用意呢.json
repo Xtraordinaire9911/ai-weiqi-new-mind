@@ -82,6 +82,15 @@
 "S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq.Wor.Bop.Wnr.Bmr.Wmq.Blr.Wlq": "白M3压：断过之后简单压住，再往外面扳。",
 "S0.Wmo.Bno.Woq.Bop.Wpp.Bqq.Wnq.Bmq.Wmr.Bmp": "黑N4粘：黑若粘住，白就M2长出，黑角上迟早还欠一手。",
 "S0.Wmo.Bmp.Wlp.Blq.Wkq.Bkp.Wlo.Bjq.Wkr.Blr.Wjr.Biq.Woq.Bop.Wpp.Bqq.Wnr.Bir": "黑J2：黑补外面，白就在角上简单扳、长，黑只好跟着补。",
-"S0.Wmo.Bmp.Wlp.Blq.Wkq.Bkp.Wlo.Bjq.Wkr.Blr.Wjr.Biq.Woq.Bop.Wpp.Bqq.Wnr.Bir.Wpr.Bqr.Wrp.Brq": "黑S3：角上黑只能补回，外面还要被白先手利用。"
+"S0.Wmo.Bmp.Wlp.Blq.Wkq.Bkp.Wlo.Bjq.Wkr.Blr.Wjr.Biq.Woq.Bop.Wpp.Bqq.Wnr.Bir.Wpr.Bqr.Wrp.Brq": "黑S3：角上黑只能补回，外面还要被白先手利用。",
+"S0.Wmo.Bmp.Wlp.Blq.Wkq.Bkp.Wlo.Bjq.Wkr.Blr.Wjr.Biq.Woq": "白P3靠：上面两头看似必吃其一，黑简单应付就能不差，所以白转到Q3左边靠。整套下法都围绕这个靠。",
+"S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq": "黑R3粘：白Q4断开，黑把Q3与R4接好，还想吃住P3。这样应对稍显贪心，白会在P2立下。",
+"S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq.Wor.Bop.Wnr": "白O2拐：黑P4断吃，白从P2往左拐到O3下面，先紧外围。白打算把这几子弃得漂亮，走到外面。",
+"S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq.Wor.Bop.Wnr.Blq.Wmr": "白N2长：黑M3退得宽，想吃大一点，白就在二路再往左单走一手，弃子前多加利用。",
+"S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq.Wor.Bop.Wnr.Blq.Wmr.Blr.Wrp": "白S4扳：白从R5绕到R4右边扳，黑S3跟着扳，白反而没有舒服的收气手段，不如单立S5。",
+"S0.Wmo.Bno.Woq.Bnq.Wpp.Bqq.Wor.Bop.Wnr.Blq.Wmr.Blr.Wro.Bpr.Wrr.Bmq.Wrq.Bms.Wrp": "白S4接：把S3、S2与R5连通，收紧Q3、R4一块。白弃掉左边几子走通右边，黑吃得多但目数没增加，白稍满意。",
+"S0.Wmo.Bno.Woq.Bop.Wpp.Bqq.Wnq.Bmq.Wmr.Blq": "黑M3退：白N2扳在下面，黑N3往左退。白爬出这两下让外面黑棋更重，两边都还要做活。",
+"S0.Wmo.Bno.Woq.Bop.Wpp.Bqq.Wnq.Bmq.Wmr.Blq.Wpr.Bqr.Wlr.Bkq.Wkr.Bjq.Wor": "白P2接：把Q2与P3连好，角里的R2也被隔住。白在二路已爬到L2，左边还有扳的手段，这样不会亏。",
+"S0.Wmo.Bmp.Wno": "白O5压：黑N4冲下，白从N5往右压在O4头上。黑再M4长，等于白一路帮黑走出，白可能还稍亏。"
 }
 }

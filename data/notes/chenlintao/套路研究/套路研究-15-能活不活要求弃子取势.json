@@ -101,6 +101,18 @@
 "Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm.Wqn.Bsn.Wnp.Bnq.Wmq.Bmr.Wpl.Bpk.Wqk.Brk.Wqj.Bpm.Wol.Bqm.Wmp.Blr.Wom.Bon": "黑P6扳：被白拐住后黑扳出，白可以打完继续封锁。",
 "Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wpn.Brp.Wnp.Bnq.Wmq.Bmr.Wlr.Bnr.Wlq.Bpr.Wfp.Bop": "黑P4：黑要吃这里，白完全可以弃掉，价值并不大。",
 "Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wnp.Bmr.Wnq.Bnr": "黑O2：白冲过来，黑应一手，白再P4粘，目的是先走厚。",
-"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wnp.Bmr.Wnq.Bnr.Wop.Bor.Wrp": "白S4：外面走厚以后，白回到角里活棋，黑威胁不到白形。"
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wnp.Bmr.Wnq.Bnr.Wop.Bor.Wrp": "白S4：外面走厚以后，白回到角里活棋，黑威胁不到白形。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Brp": "黑S4粘：白S2立，黑把R4和S3粘上；不太推荐，白只要简明弃子就行。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wpn.Brp.Wnp.Bmr.Wmq.Bnr.Wlr.Blq.Wqm.Brm.Wpl.Bqk": "黑R9长：白Q8先压一手，黑从R8往上长；交换过后，白封锁线暂时不怕冲。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wpn.Brp.Wnp.Bmr.Wmq.Bnr.Wlr.Blq.Wqm.Brm.Wpl.Bqk.Wkr.Bop.Wno.Boo.Wnn.Bon.Wrn.Bqn.Wpm.Brl.Wnm.Bom.Wol.Bnl": "黑O8断：从P7斜上断开P8和O7，右边白七子剩两气；黑选择战斗，还挺复杂。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wpn.Brp.Wnp.Bmr.Wmq.Bnr.Wlr.Blq.Wqm.Brm.Wpl.Bqk.Wkr.Bop.Wno.Boo.Wnn.Bon.Wrn.Bqn.Wpm.Brl.Wnm.Bom.Wol.Bnl.Wpj.Bnq.Wmp.Bnk.Woj.Bpr.Wnj": "白O10：黑Q2在下边动手，白从P10往左长，挡住O9的头，选择战斗。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bqo.Wpn.Brp.Wnp.Bmr.Wmq.Bnr.Wlr.Blq.Wqm.Brm.Wpl.Bqk.Wkr.Bop.Wno.Boo.Wnn.Bon.Wrn.Bqn.Wpm.Brl.Wnm.Bom.Wol": "白P8：黑P7冲出，白从Q8往左挡住它的头；战斗还比较乱。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wnp.Bnq.Wrn": "白S6：黑下边O3爬，白到右边二路贴住S5；这是先手，仍能把黑封进去。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wnp.Bnq.Wrn.Brm": "黑S7：白S6贴住S5，黑从R8斜下夹住它另一边，使S6剩两气。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wnp.Bnq.Wmq": "白N3：黑爬到O3，白从O4斜下挡住它；黑爬与飞差别不大，白后面还能粘回。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wnp.Bnq.Wmq.Bmr.Wop.Blq.Wmp.Bkr.Wrm.Bsr.Wnr.Bor.Wqo.Brp": "黑S4粘：R5断打R4，黑粘上连成一串；这里有陷阱，黑直接紧气会杀不过白。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm.Wqn.Bsn.Wnp.Bnq.Wmq.Bmr.Wpl.Bpk.Wqk.Brk.Wqj.Bpm.Wol.Bqm.Wmp.Blr.Wom.Bon.Wqo.Brp.Wnn.Brj.Wqi": "白R11长：黑S10扳，白从R10往上长，在三路压住黑，完成封锁。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm.Wqn.Bsn.Wnp.Bnq.Wmq.Bmr.Wpl.Bpk.Wqk.Brk.Wqj.Bpm.Wol.Bqm.Wmp.Blr.Wom.Bon.Wqo.Brp.Wnn.Brj.Wqi.Bri.Wkq.Bkr.Wjq.Bjr.Wqh.Brh.Wiq": "白J3长：白借两边先手，沿三路压过来，把黑全封在低位，白更满意一点。",
+"Bqp.Wpp.Brq.Wqr.Boq.Wrr.Bro.Wrn.Brm": "黑S7：白S6贴在S5头上，黑从R8斜下夹住它，使S6剩两气。"
 }
 }

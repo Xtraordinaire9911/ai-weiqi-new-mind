@@ -218,6 +218,24 @@
 "Bip.Wco.Bbo": "黑B5扳：白靠虽然也能下，但接近两分，不如简单的托。",
 "Bip.Wen.Bcn": "黑C6跳：白小跳时黑简单走这里，夹的那一子位置还好。",
 "Bip.Wcq.Bbq.Wdq.Bcm.Wbr.Bbp": "黑B4：白自己活好就行，黑这样走挺无聊。",
-"Bip.Wcq.Bbq.Wdq.Bbo.Wcn": "白C6点：角上已能活棋，白若想战斗，也可以先在这里点一下。"
+"Bip.Wcq.Bbq.Wdq.Bbo.Wcn": "白C6点：角上已能活棋，白若想战斗，也可以先在这里点一下。",
+"Bhp.Wdm.Beo.Wfo.Ben.Wdp.Bdo.Wcq.Bbq.Wco.Bbp.Wcn.Bfp.Wfq.Bgp.Wcr.Bbr.Wer.Bcs.Wdq.Bds.Whr": "白H2飞：黑在角里做活，白从F3小飞到二路，下边走出去，还是黑不行。",
+"Bip.Wcq.Bbq.Wdq": "白D3退：黑B3扳，白把C3往右长回；托退只求简明活棋，黑J4这子难配合。",
+"Bip.Wcq.Bbq.Wdq.Bbo.Wcn.Bdo.Wgq": "白G3飞：先在C6点一下，再从E4小飞到下边；黑J4这一子很难配合起来。",
+"Bip.Wco.Bbo.Wdo.Bbn.Wcq.Bbq.Wdp.Bbp": "黑B4粘：白D4打吃C4，黑粘上连通B3和B5；白靠压的下法接近两分，白好得有限。",
+"Bpd.Wdm.Beq.Wdq.Bdp.Wcq.Bfq.Wbp": "白B4扳：从C3斜上扳到C4左边，使C4、D4剩两气；就算白征子有利，黑动出来也很复杂。",
+"Bpd.Wdm.Beq.Wfq.Bdq": "黑D3退：白F3挡住外面，黑从E3往里长，角上走好，黑挺满意。",
+"Bpd.Wdn.Beq.Wdq.Bdp.Wcq.Bbq.Wbr.Bbp.Wer.Bfq.Wfr": "白F2爬：黑F3长，白从E2贴着往右爬；黑两头都能处理，白扳断不用担心。",
+"Bpd.Wco.Bdo.Wdp.Bcn": "黑C6扳：黑D5扳出后再打吃C5；这样过分，白处理很轻松，黑自身还不好补。",
+"Bpd.Wco.Bdp.Wdo.Beq": "黑E3扳：从D4斜下扳到E4下面；黑被按在角里，白外头能走得很厚。",
+"Bpd.Wco.Bbo.Wdo.Bbn.Wcq.Bbq.Wdp.Bbp": "黑B4粘：白D4打吃C4，黑粘回B3和B5；黑被压低，白走外面或立下都舒服。",
+"Bpd.Wco.Bbo.Wdo.Bcn.Wbn.Bbp": "黑B4粘：白B6断在外面，黑补上C4和B5；白可走外面，征子有利就征，不利就退。",
+"Bpd.Wco.Bbo.Wdo.Bcn.Wbp.Bbq.Wbn.Bap": "黑A4提：白若断里面，黑提掉B4，里面活得好好的，所以白该断外面。",
+"Bpd.Wcq.Bbq.Wdq.Bbo": "黑B5虎：B3扳后虎住角上的断点；白简单拆出去，能拆三，挺满意。",
+"Bpd.Wcq.Bgq.Wdp.Bco": "黑C5长：黑G3反夹，白D4顶住，黑从C4往上长；白再虎，黑两边偏薄。",
+"Bpd.Wcq.Bpp.Wcl.Bbq.Wdq.Bbo": "黑B5虎：白D3退，黑虎住B4；白已有C8宽夹，黑再动手，白好战斗很多。",
+"Bpd.Wcq.Bpp.Wcl.Bbq.Wdq": "白D3退：黑B3扳，白往右长回；黑先前又脱先，白有C8宽夹，战斗轻松。",
+"Bpd.Wcq.Bpp.Wcl.Bbq.Wdq.Bcn": "黑C6跳：从C4往上跳，顶着C8的夹击出来；白夹得宽，这个战斗白好下。",
+"Bpd.Wcq.Bpp.Wbp.Bdq.Wdp": "白D4断打：黑D3隔断在下面，白切开C4和D3并打吃C4；黑留着利用，白不太舒服。"
 }
 }
