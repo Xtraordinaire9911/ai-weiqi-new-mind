@@ -4,11 +4,9 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and the version numbers follow [Semantic Versioning 2.0.0](https://semver.org/). When to bump the version during the 0.x phase is described in section 7 of [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
-## [0.3] - 未发布 / Unreleased
+## 未发布 / [Unreleased]
 
-计划中的下一个版本(语义化版本 0.3.0)。在维护者测试并同意 develop 合并到 main 之前,这一节不算正式发布。
-
-The planned next version (0.3.0 in Semantic Versioning). This section is not a release until the maintainer has tested develop and approved the merge into main.
+## [0.3] - 2026-12-07
 
 ### 新增 / Added
 
@@ -38,9 +36,9 @@ The planned next version (0.3.0 in Semantic Versioning). This section is not a r
 
   The numbers in the move path, on the stones and in the move line now agree; start positions and tenuki no longer use up a number.
 
-- 中文讲解又复核了一轮,改正数百处黑白说反、招法名称不对等错误,并补写 776 手。
+- 中文讲解又复核了一轮,改正数百处黑白说反、招法名称不对等错误,并补齐老师讲到而没有说明的约 2460 手。
 
-  The Chinese notes were reviewed again: several hundred mistakes such as swapped colours and wrong move names are fixed, and 776 more moves have a note.
+  The Chinese notes were reviewed again: several hundred mistakes such as swapped colours and wrong move names are fixed, and about 2460 moves the teacher talks about that had no note now have one.
 
 - 打包的网站补上了英文和征子需要的文件。
 
@@ -238,5 +236,7 @@ First snapshot. Earlier changes were not versioned and cannot be rebuilt, so the
 
   Serious mistakes found along the way: (1) KataGo scores are from Black's point of view and were not converted, so the "best" move was wrong; (2) stone colors in variation previews were swapped; (3) the teacher's moves were not shown; (4) caching served an old page; (5) the whole board winrate is meaningless under a local search and was removed.
 
-[Unreleased]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/compare/v0.1...develop
+[Unreleased]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/compare/v0.3...develop
+[0.3]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/releases/tag/v0.3
+[0.2]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/releases/tag/v0.2
 [0.1]: https://github.com/Xtraordinaire9911/ai-weiqi-new-mind/releases/tag/v0.1
