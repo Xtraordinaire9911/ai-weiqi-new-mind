@@ -240,7 +240,9 @@
     const { b, last } = boardOf(n), talk = !!(mentions && mentions(n));
     if (!last) return [];
     const all = atPosition(b, last, l => real(l) || edgeLadder(l)).filter(l => decides(b, l));
-    const own = all.filter(l => played(l) || talk);
+    // A note that mentions a ladder means the one the line goes on to run in: when the next move starts one of them, the others stay out.
+    const runs = all.filter(l => n.c.some(c => same(moveOf(c), l.path[0])));
+    const own = all.filter(l => played(l) || (talk && (!runs.length || runs.includes(l))));
     cand.set(n, all.filter(l => !own.includes(l)).map(l => { l.same = known.has(sigOf(b, l)); return l; })); // kept aside: shown when another line teaches the same ladder
     return own.concat(changedBy(b, last).filter(l => decides(b, l)));
   }
