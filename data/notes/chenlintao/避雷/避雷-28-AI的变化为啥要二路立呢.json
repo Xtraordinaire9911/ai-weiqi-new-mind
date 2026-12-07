@@ -22,7 +22,7 @@
 "S0.Bgq.Wfp.Bqf.Wbq.Bbr": "黑B2：黑打完脱先，白扳后黑在B2勉强应对，白一断黑只能往里补；所以打完绝不能脱先。",
 "S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr": "白G2断：白从内侧断，黑若再打，里面三子会死，不可行。",
 "S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr.Ber": "黑E2粘：黑粘住内侧，白也长出；黑本想打后出头，结果适得其反。",
-"S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr.Ber.Whr": "白H2长：外面反被白断下，白很厚，黑这个子不好随便动；白角上的粘还是绝对先手，否则黑扳就杀死白。",
+"S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr.Ber.Whr": "白H2长：外面反被白断下，白很厚，黑这个子不好随便动；白角上的粘还是绝对先手，否则白扳就杀死黑。",
 "S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr.Ber.Whr.Boc.Wbp": "白B4粘：这手是绝对先手，黑棋绝不能被下成这样。",
 "S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr.Ber.Whr.Boc.Wbp.Bar": "黑A2：白从一头二路到另一头二路连成通天外势，非常舒服，黑后续几乎没有反击手段。",
 "S0.Bgq.Wfp.Bqf.Wbq.Bbr.Wgr.Ber.Whr.Boc.Wbp.Bar.Wci": "白C11：黑很难反击，这个子不好动出；黑若压这头，白就挤掉，又是铁厚。",
@@ -38,7 +38,7 @@
 "S0.Bqf.Wbq.Bbr.Wgr.Ber": "黑E2：定式里没有这样走法，因为这样应对实在太委屈。",
 "S1": "本图：点三三后白挡、黑爬、白飞、黑顶扳都正常，此时白可脱先；下边价值不大时白可连扳，黑一般要断打出来。",
 "S1.Wgr.Bgq.Wfp.Bhr": "黑H2：白连扳入角，黑需要补住这个断点。",
-"S1.Wgr.Bgq.Wfp.Bhr.Wbq.Bgs": "黑G1：黑挤掉后白打吃，这是视场合使用的定式。",
+"S1.Wgr.Bgq.Wfp.Bhr.Wbq.Bgs": "黑G1：黑提掉后白打吃，这是视场合使用的定式。",
 "S1.Wgr.Bgq.Wfp.Bhr.Wbq.Bgs.Wcr.Bdr.Wds.Ber": "黑E2：下边不大时白可选此法；与前面黑打完脱先、白扳黑虎的图相比，白等于多补了一手，务必分清。"
 }
 }

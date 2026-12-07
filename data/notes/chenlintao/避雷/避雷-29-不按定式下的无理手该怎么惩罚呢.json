@@ -1,9 +1,9 @@
 {
 "_about": "Per move notes in our own words (CC BY-NC-SA 4.0). Keys: move path from the root, see pipeline/startnotes.py.",
 "notes": {
-"Bgq": "黑G3横顶：黑不走二路扳，也不扳断，而是横顶后再断，这是业余棋友常用的骗招思路，本课讲如何惩罚。",
+"Bgq": "黑G3一间低夹：白托角后，黑不走二路扳，也不扳断，而是横顶再断，是业余常用的骗招，本课讲如何惩罚。",
 "Bgq.Wcq.Bdp.Wdq.Beq": "黑E3：小目高挂、一间低夹、托角后的经典骗招。白有四选：二路打、三路打、长、二路扳。二路打只能原地活，长也不好，正解是低位先扳。",
-"Bgq.Wcq.Bdp.Wdq.Beq.Wer.Bfq.Wbp.Bbo.Wbq": "白B3：选择B位（三路打）的变化，不少棋友会这样想，黑的外势看起来并不特别厚。",
+"Bgq.Wcq.Bdp.Wdq.Beq.Wer.Bfq.Wbp.Bbo.Wbq": "白B3：白只能原地活棋，黑的外势虽不特别厚，但白活得太委屈。",
 "Bgq.Wcq.Bdp.Wdq.Beq.Wer.Bfq.Wbp.Bbo.Wbq.Bcn.Weo.Bdn": "黑D6：这样白虽能活，但活得太委屈，开局就被黑封在里面；AI下不算很差，但肯定不是最好。",
 "Bgq.Wcq.Bdp.Wdq.Beq.Wfq": "白F3打：这是白选择打吃的变化；下面接着看黑往下挡的结果。",
 "Bgq.Wcq.Bdp.Wdq.Beq.Wfq.Ber.Wfr": "白F2扳：白在这里扳，黑挡住，形成这个图。",

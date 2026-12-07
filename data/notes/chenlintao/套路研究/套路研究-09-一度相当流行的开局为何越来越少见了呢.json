@@ -3,9 +3,9 @@
 "notes": {
 "S0": "本组讲错小目二间跳布局,白高挂、黑托退后黑逼住。逼住以前因打入严厉而流行,现在白有简明应对(先点一手),所以少见。",
 "S0.Wfc.Bpl": "黑Q8:白脱先后黑继续逼住,下一手白R8应对。",
-"S0.Wfc.Bpl.Wql": "白R8:白选择普通的脱过,黑可在R9应对。",
+"S0.Wfc.Bpl.Wql": "白R8:白选择普通的托过,黑可在R9应对。",
 "S0.Wfc.Bpl.Wql.Bqk.Wpk.Brl.Wqm.Bqj.Wol.Bpi": "黑Q11:黑一面进攻,白整块棋飘了起来,一面加固了自己的根据地,黑很舒服。",
-"S0.Wqh.Bqg.Wqi": "白R11:黑若能抢到先手,就防住了白飞入;白之后再想点就可能点不着,黑有肩冲或力跳。",
+"S0.Wqh.Bqg.Wqi": "白R11:黑若能抢到先手,就防住了白飞入;白之后再想点就可能点不着,黑有肩冲或立、跳。",
 "S0.Wqh.Bqg.Wqi.Bpg.Wpc.Bnb": "黑O18:这是强杀白角的下法,白会有些危险,但硬杀并不成立。",
 "S0.Wpc": "白Q17点:这是试应手,并非唯一下法。黑挡住则白再托退;黑反击则白可动出,硬杀不成;黑若挡角,白下一手可飞。",
 "S0.Wpc.Bpd.Wqh": "白R12:要当心黑直接尖住。但走到这里,点的目的已达到,总之不亏。",
@@ -55,7 +55,7 @@
 "S1.Bqh.Wfc.Bpl.Wql.Bqk.Wpk.Brl.Wqm.Bqj.Wpi.Bol.Wqi.Bri.Wrh.Brj.Wrg": "白S13:黑做活的话,白加入仍让白满意,哪怕是弃子也满意;黑也不好动,所以白不怕。",
 "S1.Bqh.Wfc.Bpl.Wql.Bqk.Wpk.Brl.Wqm.Bqj.Wpi.Bol.Wqi.Bri.Wrh.Brj.Wrg.Bsk.Wpg": "白Q13:有人担心下面白这块棋怎么办。",
 "S1.Bqh.Wfc.Bpl.Wql.Bqk.Wpk.Brl.Wqm.Bqj.Wpi.Bol.Wqi.Bri.Wrh.Brj.Wrg.Bsk.Wpg.Bnn": "黑O6:这块白棋没死干净,白在这一头已有获利,但怎样把这些子用上难度很大,需要棋力和计算力。",
-"S1.Bqh.Wfc.Bql": "黑R8:黑位置高时,白简单脱过即可。",
+"S1.Bqh.Wfc.Bql": "黑R8：黑右边的子低在三路时，白棋可以跟着走，黑位置偏低。",
 "S1.Bqh.Wfc.Bql.Wpl.Bqk.Wpk.Bqj.Wpi": "白Q11:黑位置太低,而且之后会变得更低。"
 }
 }
