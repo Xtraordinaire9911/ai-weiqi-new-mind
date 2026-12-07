@@ -95,6 +95,23 @@
 "S3.Wdm": "白D7：此手有点怪，但也并非不行。",
 "S1.Wdn.Bjq": "黑K3夹击：黑夹过来时，白在K4靠出是局部的手筋。",
 "S0.Bcq.Wdq.Bdr.Wer": "白E2：黑点角不难应付，白从二路连回，随后补强自己。",
-"S0.Bjq.Wjp.Bkp.Wip.Bkq.Wjn.Bcp.Wdo.Bdq": "黑D3断：先托后断，就还原成黑托断、白单长的变化。"
+"S0.Bjq.Wjp.Bkp.Wip.Bkq.Wjn.Bcp.Wdo.Bdq": "黑D3断：先托后断，就还原成黑托断、白单长的变化。",
+"S2.Bcq.Wdq.Bcp.Wdo.Bdr.Wer": "白E2：从D3斜下挡住黑D2，让黑活角。白一间低夹就是想转换，得到先手后抢右边分投。",
+"S1.Wdn.Bip.Wiq.Bjp": "黑K4长：黑尖冲后把J4往右长。白不必冲断，简单地在下边求活就可以。",
+"S1.Wdn.Bjq.Wjp.Bkp.Wip.Bkq.Wjn.Bfm.Wko.Bdl": "黑D8飞：黑从F7飞到左边，罩住D6。白顾着中间出头，左边先被封住，不太满意。",
+"S0.Bjq.Wjp.Bkp.Wip": "白J4：K4的头被黑L4顶住，白从K4往左退一步，与下边的H3斜着连上。",
+"S0.Bjq.Wjp.Bkp.Wip.Bkq.Wjn.Bel.Wem.Bfm.Wfl.Bgm.Wek.Bgl.Wdl.Bjl.Wko.Bkm": "黑L7：从K8斜下罩住白K6、L5，继续强攻。白能治孤到什么程度，要看后面的计算。",
+"S0.Bjq.Wjp.Bkp.Wip.Bkq.Wjn.Bel.Wem.Bfm.Wfl.Bgm.Wek.Bgl.Wdl.Bjl.Wko": "白L5：黑从K8罩下来，白扳在L4头上，把K4、K6连成一块。黑接着还有飞的好点。",
+"S0.Bjq.Wjp.Bkp.Wip.Bkq.Wjn.Bel.Wdl.Bek.Wdk.Bej.Wko": "白L5：左边爬过两手后，白回来补住中间，扳在L4头上。双方各补一手，白一般更满意。",
+"S0.Bdq.Wcq.Bcp.Wdo.Bbq.Wcr.Bbr.Wdr.Beq": "黑E3粘：D3被打吃，黑接到F3上。可是角里C4、B3仍有断点，硬吃白子吃不成。",
+"S0.Bdq.Wcq.Bcp.Wdo.Bbq.Wcr.Bbr.Wdr.Beq.Wbp": "白B4断打：切断C4和B3，打吃C4。白用缓征的手法应对，黑硬吃反而崩溃。",
+"S0.Bdq.Wcq.Bcp.Wdo.Bbq.Wcr.Bdr": "黑D2挡：黑从D3往下挡住C2，白就转去吃角，黑被分断，所得不多。",
+"S0.Bdq.Wcq.Bcp.Wdo.Bcr": "黑C2打吃：白退到D5，黑从下边打住C3。白简单应对就行，白比较满意。",
+"S0.Bcq.Wdq.Bdr.Wer.Bcr.Wfr.Bbo": "黑B5飞：黑从C3沿左边飞出，在角里做活。黑虽然掏了角，但所得有限。",
+"S0.Bdo.Wco.Bcp.Wcq.Bbp.Wep.Beo.Wbq.Bcn.Wbo.Bbn.Wap": "白A4提：提掉B4、C4两子。上边虽被黑走到，但D7正好在点的位置，白形很漂亮。",
+"S0.Bdo.Wco.Bcp.Wcq.Bbp.Wep.Bdn.Wbq.Bbo.Wcm.Bcn": "黑C6提：提掉C5。白上一手立在C7，会给黑留下扳的余地，不如跳一手好。",
+"S0.Bdo.Wco.Bcp.Wcq.Bbp.Wep.Bdn.Wbq.Bbo.Wbm.Bcm.Wcl.Bcn": "黑C6提：提掉C5，接回被打吃的C7。黑一般不会这样接，上面吃得不大，这里还不是真眼。",
+"S0.Bdo.Wco.Bcp.Wcq.Bbp.Wep.Bdn.Wbq.Bbo.Wfp.Bcm.Wcl.Bdl": "黑D8断打：白先冲过再走C8，黑就断开C8和D7，打吃D7。所以白不能先冲。",
+"S0.Bip.Wiq.Bjp.Whp": "白H4：黑沿用尖冲的老下法，白从H3往上冲，贴住J4。大跳的D7速度更快，白不错。"
 }
 }

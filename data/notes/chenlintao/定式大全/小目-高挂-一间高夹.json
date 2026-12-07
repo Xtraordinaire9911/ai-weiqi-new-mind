@@ -108,6 +108,10 @@
 "Bgp.Wpd.Bcn": "黑C6：白脱先后黑拆，白仍有托断一类手段。一间高夹到这里基本讲完，余下零散的复杂变化不算定式范畴，靠实战计算灵活处理。",
 "Bgp.Wpd.Bcn.Wcq.Bbq.Wdq": "白D3：黑跳之后白仍然能托，黑这样走就不太对。",
 "Bgp.Wpd.Bcn.Wcq.Bbq.Wdq.Bbr.Wgq": "白G3：白去腾挪，黑对白压力不够。",
-"Bgp.Wpd.Bcn.Wcq.Bbq.Wdq.Bbr.Wgq.Bhq.Whp": "白H4：黑有一点点无聊。"
+"Bgp.Wpd.Bcn.Wcq.Bbq.Wdq.Bbr.Wgq.Bhq.Whp": "白H4：黑有一点点无聊。",
+"Bgp.Wcq.Bbq.Wdq.Bbo.Wen.Bcn.Wgq.Bhq": "黑H3扳：白G3从下面托住G4，黑在右边扳住，不让白沿三路走出去。",
+"Bgp.Wen.Bcn.Wcq.Bbq.Wdq.Bbr.Wiq": "白J3夹：黑B2在角里长，白不跟着应，直接从右边夹击G4，战斗白有利。",
+"Bgp.Wdm.Bdp.Weq.Beo.Wfo.Bfp.Wfn": "白F6长：白从F5再往上长，E3一边先放着。这里白多以弃子为主，硬要做活会吃亏。",
+"Bgp.Wpd.Bip.Wcq.Bbq.Wdq.Bbo.Wen.Bdm.Wem.Bel.Wfl.Bek.Wfk.Bej": "黑E10长：白F9继续往外跑，黑在左侧跟着长一手，跟住白的头。双方都可接受。"
 }
 }

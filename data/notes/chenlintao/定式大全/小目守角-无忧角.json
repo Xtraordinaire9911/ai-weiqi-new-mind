@@ -78,6 +78,20 @@
 "Beq.Wfp.Bfq.Wco.Bdo": "黑D5扳：扳完黑棋大致还得忍回去，若不忍，断打之后是白棋明显获利。",
 "Beq.Wfp.Bfq.Wco.Bdo.Wdn.Ben.Wdp.Beo.Wep.Bdq.Wcq.Bbp.Wgp": "白G4：形状和大飞守角里的某个形相通，黑目看似多，但白棋在这头利用不少。",
 "Beq.Wfp.Bfq.Wco.Bdo.Wdn.Bcn.Wbo.Bbn.Wdp.Beo.Wbp.Bep": "黑E4：黑棋若在这里忍住，外面虽厚，但白棋先手活角，目数获利不小。",
-"Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq.Bcr.Wfp.Bdr.Wgp": "白G4：黑棋两头都撑住了，获利明显更大，左边的目数不少。"
+"Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq.Bcr.Wfp.Bdr.Wgp": "白G4：黑棋两头都撑住了，获利明显更大，左边的目数不少。",
+"Beq.Wco.Bdo.Wcn.Bdn.Wcl.Bcm": "黑C7挖：白C8跳出，黑挖在C6与C8中间，想把白切成两段。",
+"Beq.Wco.Bdo.Wcn.Bdn.Wbp": "白B4扳：黑压着取势，白从二路扳进角里。黑要是退让就亏，大致在外面扳住。",
+"Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm": "白B7扳：黑C7扳住头，白也从二路扳，C6、C5两子往左边伸展。",
+"Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq": "白D3：黑F5补了外面，白从D4往下冲，插到C3与E3之间，把角上两侧黑子分开。",
+"Beq.Wco.Bdo.Wcn.Bdn.Wbp.Bcm.Wbm.Bbl.Wdm.Bcl.Wdp.Bcq.Wep.Bfo.Wdq.Bcr.Wfp": "白F4：白从E4往右长，顶住F5找出路。黑两头都撑得住，左边目数不少，获利更大。",
+"Beq.Wfp.Bep.Wfo": "白F5长：黑E4贴，白向上长一手，显得偏重。这里不怕受攻，白跳一间速度更快。",
+"Beq.Wfp.Bep.Wfn.Bfo.Wgo": "白G5打吃：黑在F5挖，白从右边打吃。黑粘之后，白粘或虎都行，黑挖粘一般不赚。",
+"Beq.Wfp.Bfq.Wco.Bdo.Wdn.Bcn.Wbo.Bbn": "黑B6：白B5扳，黑不退让，从C6往下挡住。白可断在D4，打完明显获利，黑棋形要散。",
+"Beq.Wfp.Bfq.Wco.Bdo.Wdn.Ben.Wdp.Beo.Wep.Bdq.Wcq.Bbp": "黑B4：C4被打吃，黑往左长出，想吃角里的C3。黑目看着多，但外面被白走厚，黑效率不高。",
+"Beq.Wbp.Bbo.Wco.Bbn.Wdp.Bcq": "黑C3长：白D4打吃，黑把C4往下长出。外扳后这样打完再长，是对付托角最满意的应法。",
+"Beq.Wbp.Bbo.Wco.Bbn.Wdp.Bcq.Wdq.Bcr": "黑C2长：白D3冲下，黑再往下长一手。白冲到下边的几子要整理，会被黑攻击，不好。",
+"Beq.Wbp.Bbo.Wco.Bbn.Wdp.Bcq.Wdq.Bcr.Wdr.Bgq.Wfo": "白F5飞：白从D4飞出整理。可是压会被扳成愚形，眼位也难做，这块始终是负担。",
+"Beq.Wbp.Bco.Wcq": "白C3：黑C5长在外面，白从B4再往角里钻。强行下去只是打劫活，白应轻灵走外面才对。",
+"Beq.Wgq.Bpq": "黑Q3：设定下边G3已有白子，黑先占右下角。这时应法可以灵活，忍回去也不亏。"
 }
 }

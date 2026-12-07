@@ -22,7 +22,9 @@
 "Bdd.Wpp.Bgq.Wfo.Beq.Wcp": "白C4：将来大致设想白点到这里。",
 "Bdd.Wpp.Bgq.Wfo.Beq.Wco.Bcp": "黑C4：黑围得很扎实，白这两子怎么用，需要一定棋力才能用好。",
 "Bdd.Wpp.Bgq.Wbo.Bcp": "黑C4：面对白B5二五侵分，老师认为没太大必要，可下但不如别的下法好用。",
-"Bdd.Wpp.Bgq.Wiq": "白J3：假设这头有子，将来有可能点进去。"
+"Bdd.Wpp.Bgq.Wiq": "白J3：假设这头有子，将来有可能点进去。",
+"Bdd.Wpp.Bgq.Wcq.Bcp": "黑C4挡：白点三三，黑挡在左边，白按老定式求活，比点角之前稍亏，但最多差一目左右。",
+"Bdd.Wpp.Bgq.Wiq.Bfc": "黑F17飞：白在左下走了J3，黑脱先，从D16小飞守住左上角。"
 },
 "start": {
 "path": "Bdd.Wpp.Bgq"

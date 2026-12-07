@@ -90,6 +90,21 @@
 "S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bnq.Won": "白P6扳：黑只是爬而没走出手筋，白扳一下再长，黑就不对劲了。",
 "S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wqn.Bro.Wrn.Bsp.Wpm.Bpl.Wrr.Bsr.Wsn.Bso.Wss": "白T1扑：扑后角上是二手劫，白要花好几手才能消劫，黑反而不急。",
 "S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr": "黑S2：黑大致要把角吃住，白便可轻灵地飞到二路。",
-"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Bnq": "黑O3爬：这里爬不太好，白可以再飞一手。"
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Bnq": "黑O3爬：这里爬不太好，白可以再飞一手。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wrn.Brp.Wnq.Bqn.Wor.Bpr.Wop.Bqs.Wqo.Bro": "黑S5断：黑从二路挤进来，切开R5与S6；白可在外面杀出，黑也不太好。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Bnq.Wrn.Bro.Wqo.Brp.Wqm.Brr": "黑S2立：从角里紧住R2、R3两子，目数有限；白只需往外补一手，处理很轻松。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wnp.Brr.Wqm.Bqo.Wpl.Bpk.Wqk.Brl": "黑S8长：R9打吃R8，黑立下延气，与左边断打配合起来战斗，黑不怕。",
+"S1.Wpo.Bqm.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wqo.Brp.Wro.Brr": "黑S2立：紧住R2、R3，把它们吃在角里；白断打之后走成这种弃子，一般不合算。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wro.Bqn.Wrr.Bon.Wrn": "白S6爬：沿二路贴着R6再爬，使黑这三子只剩两气；黑处处受利用，吃了也不舒服。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wro.Bqn.Wrr.Bno.Won.Bol.Wnn": "白O6：黑O5拦住，白从P6往左贴出求跑；黑正好靠追攻把两头走强。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wro.Bqn": "黑R6长：S5打吃R4、R5，黑往上长出逃到三气；这里战法要想得深些。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro": "黑S5打吃：白S2去吃角，黑从二路打住S4，把右边封住，白外面并不那么舒服。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Woo.Bon.Wno.Bnn.Wmo.Blq": "黑M3拆：黑在六路压过两下，再从P3沿下边拆开，下面一侧也安顿好。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Woo.Bon.Wno.Bnn.Wmo.Blq.Wmn.Bkp": "黑L4尖：白N6在中间补出，黑由M3斜着往上一步，把下边走好。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Woo.Bon.Wno.Bnn.Wmo.Blq.Wmn.Bkp.Wml.Bhq": "黑H3拆：黑继续沿下边向左展开，两头都处理扎实；白中间却不是真厚。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Woo.Bon.Wno.Bnn.Wmo": "白N5长：黑在六路连压，白沿五路弯出长头，角虽活但偏小，黑并不差。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bnq.Won.Bpm": "黑Q7长：黑没走出手筋，只是爬着应，被P6扳住再往上长，位置不太对劲。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wrr.Bro.Wsq.Bpn.Wnp.Bmp.Wno.Bnq.Wmo.Blp.Wlo.Bjp.Wko.Biq": "黑J3尖：白在五路一路压，黑由K4尖下走好下边，相对更主动一点。",
+"S0.Wqq.Bqp.Wpp.Brq.Wqr.Boq.Wrp.Bqo.Wro": "白S5爬：打吃R4、R5并沿二路爬出，先打、再拐、再挡，是比较推荐的走法。"
 }
 }

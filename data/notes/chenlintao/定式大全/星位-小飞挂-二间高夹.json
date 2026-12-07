@@ -154,6 +154,11 @@
 "Wdm.Bfp.Wep.Beo.Weq.Bdo.Wdq.Bcq.Whq.Bgp.Wgq": "白G3：白棋征子不利时不能走这手，否则黑棋直接打后粘，白棋不好。",
 "Wdm.Bfp.Wep.Beo.Weq.Bdo.Wdq.Bcq.Whq.Bgp.Wgq.Bhp.Wjr.Bdk": "黑D9：黑棋采取夹击，白棋则走角上，大体相当。",
 "Wpd.Beq": "黑E3尖顶：白棋脱先后黑棋尖顶，若白棋不应，黑棋压住，高位位置挺舒服。",
-"Wpd.Beq.Wfp.Bdn": "黑D6：黑棋二间夹击，高夹位置恰好，白棋不太满意。综观全课，点角日趋简明，二间夹效率逊于一间低夹与三间夹，但仍可下；被夹一方宜简明定型，回避对方偏爱的下法。"
+"Wpd.Beq.Wfp.Bdn": "黑D6：黑棋二间夹击，高夹位置恰好，白棋不太满意。综观全课，点角日趋简明，二间夹效率逊于一间低夹与三间夹，但仍可下；被夹一方宜简明定型，回避对方偏爱的下法。",
+"Wfo.Bdn.Wcq.Bdq.Wdr.Ber.Wcr.Bfr.Whq.Beq": "黑E3接：把D3、D4和下边E2、F2连上，贴住F3，白F3只剩两气。",
+"Wcn.Bdn.Wdm.Ben.Wcq.Bco.Wdq.Bcm": "黑C7断：切开C6和D7，打吃C6。白用点角换走D3一带，这是标准的五五开。",
+"Wcn.Bfp.Wgp.Bfo.Wdq.Bcq.Weq.Bcp.Wio.Bjo.Who.Bhr.Wjp.Bgq.Wiq.Bfr.Wjn": "白K6打吃：从J5扳过去打吃K5。白角上不肯委屈，只能到右边转换，黑较扎实，稍有利。",
+"Wcn.Bem.Wen": "白E6靠：黑E7盖住，白贴在下面，和C6连着出头。这是高双飞燕的旧下法，AI看也是五五开。",
+"Wdm.Bfp.Wep.Beo.Weq.Bdo.Wdq.Bcq.Whq.Bgp.Wgr.Bhp": "黑H4接：白H3、G2在下边跳着做活，黑忍住，把G4和J4接好。白活角，黑攻击别处，大致差不多。"
 }
 }

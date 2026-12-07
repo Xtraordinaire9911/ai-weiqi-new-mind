@@ -58,6 +58,13 @@
 "S0.Weq.Bfr": "黑F2退：黑退后白要D2挡住，黑可以直接夹，白得小心。",
 "S0.Weq.Bfr.Wdr.Bcr.Wcs": "白C1扳：白若扳在这头来吃，其实并没有吃干净。",
 "S0.Weq.Bfr.Wdr.Bcr.Wcs.Bcq.Wdq.Bbs.Wds.Bbo.Wip.Bhp.Who.Bjr": "黑K2托：托过之后白若断，黑有退的应手，白反而可能出危险。",
-"S0.Weq.Bfr.Wdr.Bcr.Wcs.Bcq.Wdq.Bbs.Wds.Bbo.Wip.Bhp.Who.Bjr.Wkr.Bgo.Wgp": "白G4断：白若断，黑在J2一退，白可能都要死。"
+"S0.Weq.Bfr.Wdr.Bcr.Wcs.Bcq.Wdq.Bbs.Wds.Bbo.Wip.Bhp.Who.Bjr.Wkr.Bgo.Wgp": "白G4断：白若断，黑在J2一退，白可能都要死。",
+"S0.Wcq.Bho.Wfn.Bbo.Wbp.Bdo.Wcp.Bfq.Weq.Bgp.Wfr": "白F2打吃：白从二路断开E2与F3，吃住下面，可上面的子也会被黑吃，不能满意。",
+"S0.Wcq.Bho.Wqc.Bqd.Wpc.Bod.Wnb": "白O18飞：白在右上沿二路飞出；黑抢得先手，就能回左下扳打，用打劫压缩白棋。",
+"S0.Wcq.Bho.Wqc": "白R17点角：左下不好处理，白索性脱先，到右上点三三；后面操作仍难一些。",
+"S0.Weq.Bfr.Wdr.Bcr.Wes.Bcq.Wdq": "白D3粘：白不打劫，把D2、E3与D4连好，吃住下边黑子；黑弃掉它们，拿住角地。",
+"S1.Bcq.Wcp.Beq.Wdq.Bdr": "黑D2：从下面兜住D3，想把C3与E3连起来；但点角走到这里，黑并不好。",
+"S1.Bcq": "黑C3点角：不走大飞，直接点到三三，白应过之后黑不太好，所以不推荐。",
+"S1.Beq": "黑E3点：点到白D4、F4下面，可黑形不好补，以后跳出又会被挖，不推荐。"
 }
 }
